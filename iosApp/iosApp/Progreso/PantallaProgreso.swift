@@ -19,7 +19,7 @@ struct PantallaProgreso<Historial: View>: View {
                 .accessibilityElement(children: .combine)
                 .accessibilityAddTraits(.isHeader)
                 .padding(.top, 8)
-                Retratos(ganados: estado.retratos, faltan: Int(estado.faltan))
+                Retratos(ganados: estado.retratos, faltan: estado.faltan)
                 NavigationLink("Ver historial", destination: historial)
                     .buttonStyle(.bordered)
                     .controlSize(.large)
@@ -37,7 +37,7 @@ struct PantallaProgreso<Historial: View>: View {
 /// Primero los ganados y después sus huecos.
 private struct Retratos: View {
     let ganados: [RetratoGanado]
-    let faltan: Int
+    let faltan: [RetratoPendiente]
 
     private let columnas = Array(repeating: GridItem(.flexible(), spacing: 9), count: 3)
 
@@ -54,12 +54,18 @@ private struct Retratos: View {
                     .accessibilityLabel(retrato.descripcion)
                     .accessibilityAddTraits(.isImage)
             }
-            ForEach(0..<faltan, id: \.self) { _ in
+            ForEach(faltan, id: \.hablado) { retrato in
                 Color.clear
                     .aspectRatio(0.7, contentMode: .fit)
                     .padding(7)
                     .overlay {
-                        Text("Falta uno").font(.subheadline).lineLimit(1).minimumScaleFactor(0.4).padding(8)
+                        Text("\(retrato.meta)\n\(retrato.cuanto)")
+                            .font(.subheadline)
+                            .multilineTextAlignment(.center)
+                            .lineLimit(2)
+                            .minimumScaleFactor(0.4)
+                            .padding(8)
+                            .accessibilityLabel(retrato.hablado)
                     }
                     .overlay {
                         Rectangle().strokeBorder(Color(.tenue), style: StrokeStyle(lineWidth: 3, dash: [6, 4]))

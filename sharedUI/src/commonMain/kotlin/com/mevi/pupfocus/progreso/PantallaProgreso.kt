@@ -21,6 +21,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
@@ -39,8 +41,10 @@ import com.mevi.pupfocus.componentes.orillaPunteada
 import com.mevi.pupfocus.navegacion.Destino
 import com.mevi.pupfocus.navegacion.MenuInferior
 import com.mevi.pupfocus.presentacion.progreso.DiaDeLaSemana
+import com.mevi.pupfocus.presentacion.progreso.LugarDeRetrato
 import com.mevi.pupfocus.presentacion.progreso.ProgresoConSesiones
 import com.mevi.pupfocus.presentacion.progreso.RetratoGanado
+import com.mevi.pupfocus.presentacion.progreso.RetratoPendiente
 import com.mevi.pupfocus.tema.PupFocusTema
 import com.mevi.pupfocus.tema.Tema
 
@@ -85,19 +89,22 @@ fun PantallaProgreso(estado: ProgresoConSesiones, alVerHistorial: () -> Unit, al
 
 /** Primero los ganados y después sus huecos. */
 @Composable
-private fun Retratos(ganados: List<RetratoGanado>, faltan: Int) {
-    val lugares: List<RetratoGanado?> = ganados + List(faltan) { null }
+private fun Retratos(ganados: List<RetratoGanado>, faltan: List<RetratoPendiente>) {
+    val lugares: List<LugarDeRetrato> = ganados + faltan
     Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
         lugares.chunked(POR_FILA).forEach { fila ->
             Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
                 fila.forEach { retrato ->
                     val marco = Modifier.weight(1f).aspectRatio(PROPORCION_RETRATO)
-                    if (retrato == null) FaltaUno(marco) else Image(
-                        painter = imagen("retrato", retrato.id),
-                        contentDescription = retrato.descripcion,
-                        modifier = marco.background(retrato.marco()).padding(7.dp),
-                        contentScale = ContentScale.Crop,
-                    )
+                    when (retrato) {
+                        is RetratoGanado -> Image(
+                            painter = imagen("retrato", retrato.id),
+                            contentDescription = retrato.descripcion,
+                            modifier = marco.background(retrato.marco()).padding(7.dp),
+                            contentScale = ContentScale.Crop,
+                        )
+                        is RetratoPendiente -> Hueco(retrato, marco)
+                    }
                 }
             }
         }
@@ -115,17 +122,20 @@ private fun RetratoGanado.marco(): Color = when (id) {
 }
 
 @Composable
-private fun FaltaUno(modifier: Modifier) {
+private fun Hueco(retrato: RetratoPendiente, modifier: Modifier) {
     Box(modifier.orillaPunteada(Tema.colores.tenue, grosor = 3.dp).padding(8.dp), contentAlignment = Alignment.Center) {
         BasicText(
-            text = "Falta uno",
+            text = "${retrato.meta}\n${retrato.cuanto}",
+            modifier = Modifier.clearAndSetSemantics { contentDescription = retrato.hablado },
             style = TextStyle(
                 color = Tema.colores.texto,
                 fontFamily = Tema.letras.texto,
                 fontWeight = FontWeight.SemiBold,
                 textAlign = TextAlign.Center,
             ),
-            maxLines = 1,
+            // Sin partir palabras: si la letra es muy grande, se encoge.
+            softWrap = false,
+            maxLines = 2,
             autoSize = TextAutoSize.StepBased(minFontSize = 8.sp, maxFontSize = 15.sp, stepSize = 0.5.sp),
         )
     }
@@ -156,7 +166,7 @@ private fun Muestra(deNoche: Boolean) = PupFocusTema(deNoche) {
             tiempo = "7h 55m",
             semana = "LMXJVSD".toList().zip(listOf(0.6f, 0.8f, 0.4f, 1f, 0.8f, 0.2f, 0f)) { letra, alto -> DiaDeLaSemana("$letra", alto, "") },
             retratos = listOf("gorro", "corbata", "risa", "paliacate", "dormido").map { RetratoGanado(it, "") },
-            faltan = 1,
+            faltan = listOf(RetratoPendiente("Racha de", "10 días")),
             cuantos = "5 / 6",
         ),
         {}, {},

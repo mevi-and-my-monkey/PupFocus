@@ -46,8 +46,19 @@ class PresentadoresDeProgresoTest {
         assertEquals(listOf(0.5f, 0f, 0f, 1f, 0f, 0f, 0f), estado.semana.map { it.altura })
         assertEquals("Jueves, 1h 40m", estado.semana[3].hablado)
         assertEquals("5 / 6", estado.cuantos)
-        assertEquals(1, estado.faltan)
+        assertEquals(listOf(RetratoPendiente("Racha de", "10 días")), estado.faltan)
         assertEquals(listOf("gorro", "corbata", "risa", "paliacate", "dormido"), estado.retratos.map { it.id })
+    }
+
+    @Test
+    fun cadaHuecoDiceComoSeGanaSuRetrato() {
+        val estado = assertIs<ProgresoConSesiones>(progreso(listOf(sesion(lunes, 600))).estado(mediodia(lunes)))
+        assertEquals("2 / 6", estado.cuantos)
+        assertEquals(
+            listOf("Racha de 3 días", "Racha de 5 días", "Un ciclo completo", "Racha de 10 días"),
+            estado.faltan.map { "${it.meta} ${it.cuanto}" },
+        )
+        assertEquals("Falta un retrato: racha de 3 días", estado.faltan.first().hablado)
     }
 
     @Test

@@ -164,6 +164,15 @@ Un lugar se abre al completar el anterior: la recámara en la sesión 11, la coc
 
 Paliacate, corbata y capa van en el cuello, así que ponerse uno quita los otros. El gorro y los lentes se combinan con cualquiera.
 
+| Retrato | Se gana con |
+| --- | --- |
+| Paliacate | Desde el inicio |
+| Riendo | Primera sesión |
+| Dormido | Primer ciclo completo |
+| Gorro, corbata y lentes | La misma racha que su prenda |
+
+En Progreso, cada hueco dice su meta, por ejemplo “Racha de 10 días”. En las imágenes dice “Falta uno”; se cambió para que se sepa cómo ganarlo.
+
 La **racha** sube 1 con la primera sesión completa de cada día, según la fecha del teléfono al terminar. Un día sin sesiones la regresa a 0.
 
 ## Diseño
@@ -293,7 +302,7 @@ La cuenta va al final: la app ya sirve sin ella, y así se puede probar antes co
 - [x] ¿Cómo se recupera una contraseña olvidada? Con el correo de Firebase.
 - [x] ¿Cómo entra en Android quien creó su cuenta con Apple? También con Apple, cuando se prenda.
 - [ ] ¿Se graban los ladridos y el bostezo de Ramón?
-- [ ] ¿Cómo se ganan “Sus retratos” en Progreso?
+- [x] ¿Cómo se ganan “Sus retratos” en Progreso? Con la primera sesión, el primer ciclo completo y la racha. Ver “Premios”.
 
 ## Armar a Ramón
 
