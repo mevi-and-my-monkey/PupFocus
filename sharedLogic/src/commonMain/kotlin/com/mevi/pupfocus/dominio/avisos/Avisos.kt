@@ -8,7 +8,8 @@ import com.mevi.pupfocus.dominio.ciclo.continuar
 import com.mevi.pupfocus.dominio.ciclo.enPausa
 import com.mevi.pupfocus.dominio.ciclo.tramoEn
 
-enum class Sonido { DESCANSO, UN_MINUTO, SESION }
+/** NINGUNO es para cuando los ladridos están apagados. */
+enum class Sonido { DESCANSO, UN_MINUTO, SESION, NINGUNO }
 
 /** Los botones del aviso. */
 enum class AccionDeAviso(val texto: String) {
@@ -52,9 +53,10 @@ private fun terminaLaPausa(cuando: Long, sesion: Int, ciclo: Int) = Aviso(
  * Deja fuera los que ya pasaron y el del tramo que empieza en este momento.
  */
 fun avisosDe(plan: List<Tramo>, ciclo: Int, ahora: Long): List<Aviso> =
-    plan.flatMap { avisosDelTramo(it, ciclo) }.filter { it.cuando > ahora }
+    plan.flatMap { avisosDelTramo(it, ciclo, esElUltimo = it == plan.last()) }.filter { it.cuando > ahora }
 
-private fun avisosDelTramo(tramo: Tramo, ciclo: Int): List<Aviso> = when (tramo.fase) {
+/** Después del último descanso no empieza nada solo: por eso pregunta. */
+private fun avisosDelTramo(tramo: Tramo, ciclo: Int, esElUltimo: Boolean): List<Aviso> = when (tramo.fase) {
     Fase.FOCO -> listOf(
         Aviso(
             cuando = tramo.inicio,
@@ -68,12 +70,13 @@ private fun avisosDelTramo(tramo: Tramo, ciclo: Int): List<Aviso> = when (tramo.
         empiezaDescanso(tramo),
         Aviso(tramo.fin - MINUTO_MS, "Empezamos en 1 minuto", "Ramón ya se está despertando.", Sonido.UN_MINUTO)
             .takeIf { it.cuando > tramo.inicio },
+        terminaElDescanso(tramo).takeIf { esElUltimo },
     )
-    Fase.LARGO -> listOf(
-        empiezaDescanso(tramo),
-        Aviso(tramo.fin, "Ramón ya despertó", "¿Empezamos otra?", Sonido.SESION),
-    )
+    Fase.LARGO -> listOf(empiezaDescanso(tramo), terminaElDescanso(tramo))
 }
+
+private fun terminaElDescanso(tramo: Tramo) =
+    Aviso(tramo.fin, "Ramón ya despertó", "¿Empezamos otra?", Sonido.SESION)
 
 private fun empiezaDescanso(tramo: Tramo): Aviso {
     val minutos = (tramo.fin - tramo.inicio) / MINUTO_MS

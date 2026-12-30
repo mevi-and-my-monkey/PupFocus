@@ -3,21 +3,24 @@ package com.mevi.pupfocus.presentacion.rincon
 import com.mevi.pupfocus.dominio.premios.Lugar
 
 /**
- * Un lugar de la casa. detras y delante son los objetos que se dibujan antes y después de Ramón;
- * si está cerrado, son sus siluetas y Ramón no está.
+ * Un lugar de la casa, listo para dibujarse. detras y delante son los objetos que van antes
+ * y después de Ramón; si está cerrada, son sus siluetas y Ramón no está.
  */
-data class EstadoRincon(
+data class Habitacion(
     val lugar: Lugar,
+    val detras: List<String>,
+    val delante: List<String> = emptyList(),
+    val cerrada: Boolean = false,
+)
+
+data class EstadoRincon(
+    val habitacion: Habitacion,
     val nombre: String,
     val detalle: String,
     val hayAnterior: Boolean,
     val haySiguiente: Boolean,
-    val detras: List<String>,
-    val delante: List<String>,
     val panel: PanelDelRincon,
 ) {
-    val cerrado: Boolean get() = panel is LugarCerrado
-
     /** "Vestirlo" está en el primer lugar, donde no hace falta la flecha de regresar. */
     val seViste: Boolean get() = !hayAnterior
 }

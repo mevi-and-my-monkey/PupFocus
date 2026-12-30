@@ -17,7 +17,7 @@ final class ProgramadorDeNotificaciones: ProgramadorDeAvisos {
         contenido.title = aviso.titulo
         contenido.body = aviso.texto
         // Mientras llegan los ladridos, suena el del sistema.
-        contenido.sound = .default
+        contenido.sound = aviso.sonido == .ninguno ? nil : .default
         contenido.userInfo = [BotonesDeAviso.cuando: aviso.cuando]
         if !aviso.acciones.isEmpty { contenido.categoryIdentifier = BotonesDeAviso.categoria }
 

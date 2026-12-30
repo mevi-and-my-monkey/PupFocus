@@ -28,6 +28,7 @@ import com.mevi.pupfocus.componentes.PanelInferior
 import com.mevi.pupfocus.dominio.premios.Lugar
 import com.mevi.pupfocus.navegacion.Destino
 import com.mevi.pupfocus.presentacion.rincon.EstadoRincon
+import com.mevi.pupfocus.presentacion.rincon.Habitacion
 import com.mevi.pupfocus.presentacion.rincon.LugarAbierto
 import com.mevi.pupfocus.presentacion.rincon.LugarCerrado
 import com.mevi.pupfocus.tema.Crema
@@ -50,7 +51,7 @@ fun PantallaRincon(
     EscenaYPanel(
         actual = Destino.RINCON,
         alElegir = alElegir,
-        fondo = estado.lugar.pared(),
+        fondo = estado.habitacion.lugar.pared(),
         encabezado = {
             EncabezadoDelRincon(
                 titulo = estado.nombre,
@@ -62,7 +63,7 @@ fun PantallaRincon(
                 derecha = { if (estado.haySiguiente) FlechaAdelante("Lugar siguiente", alIrAlSiguiente) },
             )
         },
-        escena = { EscenaDelLugar(estado, it) },
+        escena = { EscenaDelLugar(estado.habitacion, it) },
     ) {
         when (val panel = estado.panel) {
             is LugarAbierto -> Opciones("Toca un objeto para ponerlo o quitarlo", panel.objetos, siluetas = false, alTocar)
@@ -123,8 +124,9 @@ private fun Texto(texto: String, peso: FontWeight = FontWeight.Medium, tamano: I
 private fun Cerrada() = PupFocusTema(deNoche = false) {
     PantallaRincon(
         EstadoRincon(
-            lugar = Lugar.RECAMARA, nombre = "Recámara", detalle = "Cerrada", hayAnterior = true, haySiguiente = true,
-            detras = listOf("luna", "canasta", "camagris", "pato", "gato"), delante = emptyList(),
+            habitacion = Habitacion(
+                Lugar.RECAMARA, detras = listOf("luna", "canasta", "camagris", "pato", "gato"), cerrada = true,
+            ), nombre = "Recámara", detalle = "Cerrada", hayAnterior = true, haySiguiente = true,
             panel = LugarCerrado("Completa la sala para abrirla. Te falta 1 objeto: el librero, en 2 sesiones.", "Ver la sala"),
         ),
         {}, {}, {}, {}, {},

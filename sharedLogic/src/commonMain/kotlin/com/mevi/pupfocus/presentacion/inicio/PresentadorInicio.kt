@@ -1,14 +1,14 @@
 package com.mevi.pupfocus.presentacion.inicio
 
+import com.mevi.pupfocus.casosdeuso.CambioDeAjustes
 import com.mevi.pupfocus.casosdeuso.ControlDelCiclo
+import com.mevi.pupfocus.casosdeuso.PrimerEncuentro
 import com.mevi.pupfocus.casosdeuso.RegistroDeSesiones
 import com.mevi.pupfocus.dominio.ajustes.Ajustes
-import com.mevi.pupfocus.dominio.ajustes.RepositorioDeAjustes
+import com.mevi.pupfocus.dominio.ajustes.Medida
 import com.mevi.pupfocus.dominio.ajustes.planDesde
-import com.mevi.pupfocus.dominio.ajustes.puedeRestarFoco
-import com.mevi.pupfocus.dominio.ajustes.puedeSumarFoco
-import com.mevi.pupfocus.dominio.ajustes.restarFoco
-import com.mevi.pupfocus.dominio.ajustes.sumarFoco
+import com.mevi.pupfocus.dominio.ajustes.puedeRestar
+import com.mevi.pupfocus.dominio.ajustes.puedeSumar
 import com.mevi.pupfocus.dominio.ciclo.Actividad
 import com.mevi.pupfocus.dominio.ciclo.Ciclo
 import com.mevi.pupfocus.dominio.ciclo.Fase
@@ -21,7 +21,6 @@ import com.mevi.pupfocus.dominio.ciclo.tramoEn
 import com.mevi.pupfocus.dominio.premios.premioDe
 import com.mevi.pupfocus.dominio.sesiones.SesionHecha
 import com.mevi.pupfocus.presentacion.texto.SEGUNDO_MS
-import com.mevi.pupfocus.presentacion.texto.contar
 import com.mevi.pupfocus.presentacion.texto.nombre
 import com.mevi.pupfocus.presentacion.texto.tiempoDe
 
@@ -29,9 +28,11 @@ import com.mevi.pupfocus.presentacion.texto.tiempoDe
 class PresentadorInicio(
     private val control: ControlDelCiclo,
     private val registro: RegistroDeSesiones,
-    private val ajustes: RepositorioDeAjustes,
+    private val ajustes: CambioDeAjustes,
+    private val encuentro: PrimerEncuentro,
 ) {
-    private var elegida = Actividad.ESTUDIAR
+    /** null mientras no elija: entonces es la del último ciclo. */
+    private var elegida: Actividad? = null
     private var pidiendoPermiso = false
     private var desmarcadas = emptySet<String>()
 
@@ -79,19 +80,19 @@ class PresentadorInicio(
         elegida = actividad
     }
 
-    fun sumarMinutos() = ajustes.guardar(ajustes.leer().sumarFoco())
-    fun restarMinutos() = ajustes.guardar(ajustes.leer().restarFoco())
+    fun sumarMinutos() = ajustes.sumar(Medida.FOCO)
+    fun restarMinutos() = ajustes.restar(Medida.FOCO)
 
     /** La primera vez pregunta por los avisos antes de empezar. */
     fun empezar(ahora: Long) {
-        if (ajustes.leer().avisos == null) pidiendoPermiso = true else control.empezar(elegida, ahora)
+        if (ajustes.leer().avisos == null) pidiendoPermiso = true else control.empezar(actividad(), ahora)
     }
 
     /** Con avisos o sin ellos, la sesión empieza. */
     fun responderPermiso(quiereAvisos: Boolean, ahora: Long) {
-        ajustes.guardar(ajustes.leer().copy(avisos = quiereAvisos))
+        ajustes.avisar(quiereAvisos, ahora)
         pidiendoPermiso = false
-        control.empezar(elegida, ahora)
+        control.empezar(actividad(), ahora)
     }
 
     fun pausarOContinuar(ahora: Long) = control.pausarOContinuar(ahora)
@@ -119,9 +120,8 @@ class PresentadorInicio(
     private fun momento(ciclo: Ciclo, tramo: Tramo, ahora: Long): EstadoInicio {
         val falta = ciclo.faltaEn(ahora)
         return when {
-            // El nombre llega en la fase 6.
             tramo.fase == Fase.FOCO ->
-                estadoConcentracion(nombre = "", registro.diasDeRacha(ahora), falta, ciclo.enPausa)
+                estadoConcentracion(encuentro.nombre(), registro.diasDeRacha(ahora), falta, ciclo.enPausa)
             celebrada?.fin == tramo.inicio -> EstadoSesionCompleta(
                 premio = premioDe(registro.contadas())?.let { Premio(it.id, it.alGanarlo) },
             )
@@ -130,14 +130,28 @@ class PresentadorInicio(
         }
     }
 
-    private fun antesDeEmpezar(valores: Ajustes, ahora: Long) = EstadoAntesDeEmpezar(
-        actividades = Actividad.entries.map { OpcionDeActividad(it, it.nombre(), it == elegida) },
-        minutos = valores.foco,
-        puedeRestar = valores.puedeRestarFoco(),
-        puedeSumar = valores.puedeSumarFoco(),
-        resumen = "${contar(valores.ciclo.toLong(), "sesión", "sesiones")} con descansos de ${valores.corto} min.",
-        terminaEn = finDeLasSesiones(valores.planDesde(ahora)) ?: ahora,
-    )
+    /** Con "Empezar automáticamente" apagado, aquí también se espera la siguiente sesión del ciclo. */
+    private fun antesDeEmpezar(valores: Ajustes, ahora: Long): EstadoAntesDeEmpezar {
+        val sesion = control.sesionPorEmpezar(ahora)
+        val actividad = actividad()
+        return EstadoAntesDeEmpezar(
+            actividades = Actividad.entries.map { OpcionDeActividad(it, it.nombre(), it == actividad) },
+            minutos = valores.foco,
+            puedeRestar = valores.puedeRestar(Medida.FOCO),
+            puedeSumar = valores.puedeSumar(Medida.FOCO),
+            resumen = resumen(valores, faltan = valores.ciclo - sesion + 1),
+            terminaEn = finDeLasSesiones(valores.planDesde(ahora, sesion)) ?: ahora,
+        )
+    }
+
+    private fun resumen(valores: Ajustes, faltan: Int): String =
+        if (faltan == 1) {
+            "1 sesión y un descanso de ${valores.largo} min."
+        } else {
+            "$faltan sesiones con descansos de ${valores.corto} min."
+        }
+
+    private fun actividad(): Actividad = elegida ?: control.ultimaActividad() ?: Actividad.ESTUDIAR
 
     private companion object {
         const val RECIEN_MS = 5_000L

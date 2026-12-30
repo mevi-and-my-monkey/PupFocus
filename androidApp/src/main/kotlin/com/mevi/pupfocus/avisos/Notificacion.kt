@@ -11,9 +11,11 @@ import com.mevi.pupfocus.MainActivity
 import com.mevi.pupfocus.R
 import com.mevi.pupfocus.dominio.avisos.AccionDeAviso
 import com.mevi.pupfocus.dominio.avisos.Aviso
+import com.mevi.pupfocus.dominio.avisos.Sonido
 
 private const val VERDE = 0xFF1F4D45.toInt()
 private const val ID = 1
+private const val SIN_SONIDO = NotificationCompat.DEFAULT_LIGHTS or NotificationCompat.DEFAULT_VIBRATE
 private const val INMUTABLE = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
 
 fun mostrarAviso(contexto: Context, aviso: Aviso) {
@@ -29,7 +31,7 @@ fun mostrarAviso(contexto: Context, aviso: Aviso) {
         .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
         // Antes de Android 8 no hay canales y el sonido va aquí.
         .setPriority(NotificationCompat.PRIORITY_HIGH)
-        .setDefaults(NotificationCompat.DEFAULT_ALL)
+        .setDefaults(if (aviso.sonido == Sonido.NINGUNO) SIN_SONIDO else NotificationCompat.DEFAULT_ALL)
         .setContentIntent(abrirLaApp(contexto))
         .setAutoCancel(true)
         .apply { aviso.acciones.forEach { addAction(0, it.texto, alTocar(contexto, it, aviso.cuando)) } }

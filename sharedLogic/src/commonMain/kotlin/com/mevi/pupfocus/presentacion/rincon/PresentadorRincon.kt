@@ -17,7 +17,13 @@ class PresentadorRincon(private val arreglo: ArregloDelRincon, private val regis
         val objetos = objetosDe(lugar)
         val dibujados = objetos.map { it.id }.filter { cerrado || it in puestos }
         return EstadoRincon(
-            lugar = lugar,
+            habitacion = Habitacion(
+                lugar = lugar,
+                detras = dibujados - DELANTE_DE_RAMON,
+                // Sin Ramón no hay a quién tapar.
+                delante = dibujados.filter { it == DELANTE_DE_RAMON && !cerrado },
+                cerrada = cerrado,
+            ),
             nombre = lugar.nombre(),
             detalle = when {
                 cerrado -> if (lugar.esFemenino) "Cerrada" else "Cerrado"
@@ -25,9 +31,6 @@ class PresentadorRincon(private val arreglo: ArregloDelRincon, private val regis
             },
             hayAnterior = vecino(-1) != null,
             haySiguiente = vecino(1) != null,
-            detras = dibujados - DELANTE_DE_RAMON,
-            // Sin Ramón no hay a quién tapar.
-            delante = dibujados.filter { it == DELANTE_DE_RAMON && !cerrado },
             panel = if (cerrado) cerrado(sesiones) else abierto(sesiones, puestos),
         )
     }

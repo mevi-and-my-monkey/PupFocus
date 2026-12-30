@@ -6,11 +6,15 @@ import android.content.Intent
 import com.mevi.pupfocus.PupFocusApp
 import com.mevi.pupfocus.casosdeuso.ControlDelCiclo
 import com.mevi.pupfocus.datos.horaDelTelefono
+import com.mevi.pupfocus.dominio.avisos.Sonido
 
 class AlLlegarElAviso : BroadcastReceiver() {
     override fun onReceive(contexto: Context, intent: Intent) {
         val aviso = intent.aviso() ?: return
-        if (contexto.app.inicioALaVista) sonar(contexto) else mostrarAviso(contexto, aviso)
+        when {
+            !contexto.app.inicioALaVista -> mostrarAviso(contexto, aviso)
+            aviso.sonido != Sonido.NINGUNO -> sonar(contexto)
+        }
     }
 }
 

@@ -35,12 +35,12 @@ fun Titulo(texto: String, modifier: Modifier = Modifier, tamano: TextUnit = 36.s
 
 /** Letras subrayadas que llevan a otra pantalla. */
 @Composable
-fun Enlace(texto: String, alTocar: () -> Unit, modifier: Modifier = Modifier) {
+fun Enlace(texto: String, alTocar: () -> Unit, modifier: Modifier = Modifier, color: Color = Tema.colores.texto) {
     TextButton(onClick = alTocar, modifier = modifier.defaultMinSize(minHeight = 48.dp)) {
         BasicText(
             text = texto,
             style = TextStyle(
-                color = Tema.colores.texto,
+                color = color,
                 fontFamily = Tema.letras.texto,
                 fontWeight = FontWeight.ExtraBold,
                 textDecoration = TextDecoration.Underline,

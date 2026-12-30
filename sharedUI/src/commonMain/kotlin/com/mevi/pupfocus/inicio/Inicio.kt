@@ -1,6 +1,7 @@
 package com.mevi.pupfocus.inicio
 
 import androidx.compose.runtime.Composable
+import com.mevi.pupfocus.avisos.recordarPermisoDeAvisos
 import com.mevi.pupfocus.momentos.PantallaAlVolver
 import com.mevi.pupfocus.momentos.PantallaDescansoCorto
 import com.mevi.pupfocus.momentos.PantallaDescansoLargo
@@ -21,7 +22,7 @@ fun Inicio(modelo: ModeloInicio, alElegir: (Destino) -> Unit) {
     fun hacer(accion: PresentadorInicio.(Long) -> Unit): () -> Unit = { modelo.hacer(accion) }
 
     // Sin permiso del teléfono la sesión empieza igual.
-    val pedirPermiso = pedirPermisoDeAvisos(alResponder = hacer { responderPermiso(quiereAvisos = true, ahora = it) })
+    val permiso = recordarPermisoDeAvisos()
 
     when (val actual = modelo.estado) {
         is EstadoAntesDeEmpezar -> PantallaAntesDeEmpezar(
@@ -33,7 +34,7 @@ fun Inicio(modelo: ModeloInicio, alElegir: (Destino) -> Unit) {
             alElegir = alElegir,
         )
         EstadoPermisoDeAvisos -> PantallaPermisoDeAvisos(
-            alAceptar = pedirPermiso,
+            alAceptar = { permiso.pedir(alResponder = hacer { responderPermiso(quiereAvisos = true, ahora = it) }) },
             alRechazar = hacer { responderPermiso(quiereAvisos = false, ahora = it) },
         )
         is EstadoConcentracion -> PantallaConcentracion(

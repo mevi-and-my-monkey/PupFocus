@@ -69,6 +69,17 @@ private fun Ciclo.sinPausa(plan: List<Tramo>): Ciclo = copy(plan = plan, pausado
 private fun Ciclo.horaDelCiclo(ahora: Long): Long =
     pausadoEn ?: ahora.coerceAtLeast(plan.firstOrNull()?.inicio ?: ahora)
 
+/**
+ * La sesión que espera a que se toque "Empezar", cuando el plan se quedó en un descanso corto.
+ * Si pasa mucho rato, el ciclo se da por terminado.
+ */
+fun Ciclo.sesionQueEspera(ahora: Long): Int? {
+    val ultimo = plan.lastOrNull()?.takeIf { it.fase == Fase.CORTO && !enPausa } ?: return null
+    return (ultimo.sesion + 1).takeIf { ahora - ultimo.fin in 0..<ESPERA_MS }
+}
+
+private const val ESPERA_MS = 60 * MINUTO_MS
+
 interface RepositorioDeCiclo {
     fun leer(): Ciclo?
     fun guardar(ciclo: Ciclo?)

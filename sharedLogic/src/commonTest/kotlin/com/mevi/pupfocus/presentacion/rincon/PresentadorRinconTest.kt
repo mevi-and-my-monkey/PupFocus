@@ -24,7 +24,7 @@ class PresentadorRinconTest {
         assertTrue(sala.seViste && sala.haySiguiente && !sala.hayAnterior)
         assertEquals(listOf("Tapete", "Cuadro", "Planta", "Lámpara", "Cojín", "Librero"), rincon.objetos().map { it.nombre })
         assertEquals(Opcion("librero", "Librero", puesto = false, falta = "2 sesiones"), rincon.objetos().last())
-        assertEquals(listOf("tapete", "cuadro", "planta", "lampara", "cojin"), sala.detras)
+        assertEquals(listOf("tapete", "cuadro", "planta", "lampara", "cojin"), sala.habitacion.detras)
     }
 
     @Test
@@ -32,20 +32,20 @@ class PresentadorRinconTest {
         val rincon = rincon(1)
         rincon.ponerOQuitar("tapete")
         rincon.ponerOQuitar("librero")
-        assertTrue(rincon.estado().detras.isEmpty())
+        assertTrue(rincon.estado().habitacion.detras.isEmpty())
         assertEquals("1 de 6 objetos", rincon.estado().detalle)
         rincon.ponerOQuitar("tapete")
-        assertEquals(listOf("tapete"), rincon.estado().detras)
+        assertEquals(listOf("tapete"), rincon.estado().habitacion.detras)
     }
 
     @Test
     fun laRecamaraCerradaComoEnElDiseno() {
         val rincon = rincon(9).also { it.irAlSiguiente() }
         val recamara = rincon.estado()
-        assertTrue(recamara.cerrado && recamara.hayAnterior && !recamara.seViste)
+        assertTrue(recamara.habitacion.cerrada && recamara.hayAnterior && !recamara.seViste)
         assertEquals("Cerrada", recamara.detalle)
-        assertEquals(listOf("luna", "canasta", "camagris", "pato", "gato"), recamara.detras)
-        assertTrue(recamara.delante.isEmpty())
+        assertEquals(listOf("luna", "canasta", "camagris", "pato", "gato"), recamara.habitacion.detras)
+        assertTrue(recamara.habitacion.delante.isEmpty())
         assertEquals(
             LugarCerrado("Completa la sala para abrirla. Te falta 1 objeto: el librero, en 2 sesiones.", "Ver la sala"),
             rincon.cerrado(),
@@ -69,8 +69,8 @@ class PresentadorRinconTest {
     @Test
     fun laCobijaVaDelanteDeRamon() {
         val recamara = rincon(29).also { it.irAlSiguiente() }.estado()
-        assertEquals(listOf("cobija"), recamara.delante)
-        assertEquals(listOf("luna", "canasta", "camagris", "pato", "gato"), recamara.detras)
+        assertEquals(listOf("cobija"), recamara.habitacion.delante)
+        assertEquals(listOf("luna", "canasta", "camagris", "pato", "gato"), recamara.habitacion.detras)
     }
 
     @Test

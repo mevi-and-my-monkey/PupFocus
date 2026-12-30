@@ -28,14 +28,20 @@ enum class EnCirculo(
     internal val ramon: @Composable (Modifier) -> Unit,
 ) {
     SALUDA(246f, 242f, 23f, 202f, 13f, 57f, { RamonSaluda(it) }),
+    BIENVENIDA(277f, 228f, -56f, 212f, 0f, 37f, { RamonSaluda(it) }),
+    PASO(266f, 248f, -15f, 255f, 0f, 46f, { RamonSentado(it) }),
     CELEBRA(323f, 260f, -63f, 240f, -1f, 10f, { RamonCelebra(it) }),
     AL_VOLVER(209f, 196f, -13f, 197f, 3f, 51f, { RamonSentado(it) }),
 }
 
+private const val ANCHO_DEL_DISENO = 320f
+
+/** Con crece, se agranda junto con el ancho de la pantalla. */
 @Composable
-fun RamonEnSuCirculo(encuadre: EnCirculo, modifier: Modifier = Modifier) {
+fun RamonEnSuCirculo(encuadre: EnCirculo, modifier: Modifier = Modifier, crece: Boolean = false) {
     BoxWithConstraints(modifier, contentAlignment = Alignment.BottomCenter) {
-        val escala = (maxHeight.value / encuadre.alto).coerceIn(0f, 1f)
+        val maxima = if (crece) maxWidth.value / ANCHO_DEL_DISENO else 1f
+        val escala = (maxHeight.value / encuadre.alto).coerceIn(0f, maxima)
         Box(
             Modifier
                 .wrapContentSize(Alignment.BottomCenter, unbounded = true)

@@ -1,5 +1,6 @@
 package com.mevi.pupfocus.rincon
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -14,16 +15,20 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.mevi.pupfocus.componentes.imagen
 import com.mevi.pupfocus.dominio.premios.Lugar
-import com.mevi.pupfocus.presentacion.rincon.EstadoRincon
+import com.mevi.pupfocus.presentacion.rincon.Habitacion
 import com.mevi.pupfocus.ramon.EnSuCama
 import com.mevi.pupfocus.ramon.RamonCelebra
 import com.mevi.pupfocus.ramon.RamonDuerme
@@ -39,36 +44,50 @@ private val BajoElPanel = 10.dp
 
 /**
  * La escena mide 320 × 336 dp y crece hasta llenar el ancho, apoyada abajo.
- * Con poco alto se encoge: el fondo se estira a los lados y los objetos quedan al centro.
+ * Con poco alto se encoge: queda al centro y la orilla del fondo sigue a los lados.
  */
 @Composable
-fun EscenaDelLugar(estado: EstadoRincon, modifier: Modifier = Modifier) {
-    val fondo = estado.lugar.fondo()
+fun EscenaDelLugar(habitacion: Habitacion, modifier: Modifier = Modifier) {
+    val fondo = habitacion.lugar.fondo()
     BoxWithConstraints(modifier, contentAlignment = Alignment.BottomCenter) {
         val escala = minOf(maxWidth.value / ANCHO, (maxHeight + BajoElPanel).value / ALTO)
         // Debajo de la escena, lo que asoma en las esquinas del panel.
         Box(Modifier.fillMaxWidth().height(40.dp).offset(y = 40.dp).background(fondo.piso))
-        Image(
-            painter = imagen("lugar", "${estado.lugar.name.lowercase()}_${if (Tema.deNoche) "noche" else "dia"}"),
-            contentDescription = null,
-            modifier = Modifier.offset(y = BajoElPanel).fillMaxWidth().height(ALTO.dp * escala),
-            contentScale = ContentScale.FillBounds,
-        )
+        val imagen = imagen("lugar", "${habitacion.lugar.name.lowercase()}_${if (Tema.deNoche) "noche" else "dia"}")
+        Canvas(Modifier.offset(y = BajoElPanel).fillMaxWidth().height(ALTO.dp * escala)) {
+            conOrillas(imagen, ancho = (ANCHO.dp * escala).toPx())
+        }
         Box(Modifier.offset(y = BajoElPanel).requiredSize(ANCHO.dp * escala, ALTO.dp * escala)) {
-            if (estado.cerrado) Siluetas(estado.detras) else Habitado(estado, escala)
+            if (habitacion.cerrada) Siluetas(habitacion.detras) else Habitado(habitacion, escala)
         }
     }
 }
 
+/** La imagen al centro, sin deformarse. A los lados se repite su orilla: es la misma imagen, muy estirada. */
+private fun DrawScope.conOrillas(imagen: Painter, ancho: Float) {
+    val lado = (size.width - ancho) / 2
+    if (lado > 0f) {
+        val estirada = Size(lado * ESTIRAR_LA_ORILLA, size.height)
+        // Un pixel de más, para que no se note la unión.
+        clipRect(right = lado + 1f) { with(imagen) { draw(estirada) } }
+        clipRect(left = size.width - lado - 1f) {
+            translate(left = size.width - estirada.width) { with(imagen) { draw(estirada) } }
+        }
+    }
+    translate(left = lado) { with(imagen) { draw(Size(ancho, size.height)) } }
+}
+
+private const val ESTIRAR_LA_ORILLA = 100
+
 @Composable
-private fun BoxScope.Habitado(estado: EstadoRincon, escala: Float) {
-    estado.detras.forEach { Objeto(it) }
-    when (estado.lugar) {
+private fun BoxScope.Habitado(habitacion: Habitacion, escala: Float) {
+    habitacion.detras.forEach { Objeto(it) }
+    when (habitacion.lugar) {
         Lugar.SALA -> RamonDuerme(enSuLugar(62f, 162f, 196f, escala))
         // La cobija sube y baja con él.
         Lugar.RECAMARA -> Box(Modifier.fillMaxSize().respiraDormido(EnSuCama)) {
             RamonDuerme(enSuLugar(62f, 158f, 196f, escala), respira = false)
-            estado.delante.forEach { Objeto(it) }
+            habitacion.delante.forEach { Objeto(it) }
         }
         Lugar.COCINA -> RamonSentado(enSuLugar(72f, 20f, 170f, escala))
         Lugar.PATIO -> RamonCelebra(enSuLugar(66f, 20f, 170f, escala))

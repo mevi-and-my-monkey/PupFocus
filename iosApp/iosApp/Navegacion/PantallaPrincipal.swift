@@ -1,10 +1,11 @@
 import SharedLogic
 import SwiftUI
 
-struct PantallaPrincipal: View {
+struct PantallaPrincipal<Ajustes: View>: View {
     let inicio: ModeloInicio
     /// Dice si Inicio está a la vista: ahí el aviso no hace falta, porque la pantalla ya lo cuenta.
     let alVerInicio: (Bool) -> Void
+    let ajustes: Ajustes
 
     @Environment(\.scenePhase) private var fase
     @State private var lugar = Lugar.inicio
@@ -13,7 +14,11 @@ struct PantallaPrincipal: View {
     @State private var progreso: Modelo<PresentadorProgreso, any EstadoProgreso>
     @State private var historial: Modelo<PresentadorHistorial, EstadoHistorial>
 
-    init(dependencias: Dependencias, inicio: ModeloInicio, alVerInicio: @escaping (Bool) -> Void) {
+    init(
+        dependencias: Dependencias, inicio: ModeloInicio, alVerInicio: @escaping (Bool) -> Void,
+        @ViewBuilder ajustes: () -> Ajustes
+    ) {
+        self.ajustes = ajustes()
         self.inicio = inicio
         self.alVerInicio = alVerInicio
         _rincon = State(initialValue: Modelo(dependencias.rincon) { p, _ in p.estado() })
@@ -35,7 +40,7 @@ struct PantallaPrincipal: View {
                     .alDia(progreso, novedades: inicio.novedades)
                     .alDia(historial, novedades: inicio.novedades)
             }
-            Tab("Ajustes", systemImage: "gearshape.fill", value: .ajustes) { PantallaPendiente(titulo: "Ajustes") }
+            Tab("Ajustes", systemImage: "gearshape.fill", value: .ajustes) { ajustes }
         }
         .tint(Color(.accion))
         .environment(\.atuendo, ropa.estado.atuendo)
@@ -55,18 +60,5 @@ struct PantallaPrincipal: View {
     private struct Momento: Equatable {
         let visible: Bool
         let acciones: Int
-    }
-}
-
-/// Solo el título, mientras llega la fase de cada lugar.
-private struct PantallaPendiente: View {
-    let titulo: String
-
-    var body: some View {
-        NavigationStack {
-            Color(.pared)
-                .ignoresSafeArea()
-                .navigationTitle(titulo)
-        }
     }
 }

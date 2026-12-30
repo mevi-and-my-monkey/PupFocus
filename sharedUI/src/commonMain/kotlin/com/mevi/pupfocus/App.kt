@@ -7,11 +7,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.LifecycleStartEffect
+import com.mevi.pupfocus.ajustes.Ajustes
+import com.mevi.pupfocus.ajustes.recordarAjustes
+import com.mevi.pupfocus.componentes.BarraDelTelefono
 import com.mevi.pupfocus.inicio.Inicio
 import com.mevi.pupfocus.inicio.recordarInicio
 import com.mevi.pupfocus.navegacion.Destino
-import com.mevi.pupfocus.navegacion.PantallaPendiente
 import com.mevi.pupfocus.navegacion.recordarModelo
+import com.mevi.pupfocus.pasos.PrimerosPasos
 import com.mevi.pupfocus.progreso.Progreso
 import com.mevi.pupfocus.ramon.LocalAtuendo
 import com.mevi.pupfocus.rincon.Rincon
@@ -20,8 +23,15 @@ import com.mevi.pupfocus.tema.PupFocusTema
 /** alVerInicio dice si Inicio está a la vista: ahí el aviso no hace falta, porque la pantalla ya lo cuenta. */
 @Composable
 fun App(dependencias: Dependencias, alVerInicio: (Boolean) -> Unit = {}) {
-    PupFocusTema {
-        val inicio = recordarInicio(dependencias.inicio)
+    val inicio = recordarInicio(dependencias.inicio)
+    val ajustes = recordarAjustes(dependencias.ajustes, inicio.acciones)
+    val pasos = recordarModelo(dependencias.pasos, novedades = 0) { estado() }
+    PupFocusTema(deNoche = ajustes.estado.modoNoche) {
+        BarraDelTelefono()
+        if (!pasos.estado.terminados) {
+            PrimerosPasos(pasos)
+            return@PupFocusTema
+        }
         var destino by rememberSaveable { mutableStateOf(Destino.INICIO) }
         LifecycleStartEffect(destino) {
             alVerInicio(destino == Destino.INICIO)
@@ -35,7 +45,7 @@ fun App(dependencias: Dependencias, alVerInicio: (Boolean) -> Unit = {}) {
                 Destino.PROGRESO -> Progreso(
                     dependencias.progreso, dependencias.historial, inicio.novedades, alElegir = { destino = it },
                 )
-                Destino.AJUSTES -> PantallaPendiente(destino, alElegir = { destino = it })
+                Destino.AJUSTES -> Ajustes(ajustes, alCambiar = { inicio.hacer {} }, alElegir = { destino = it })
             }
         }
     }

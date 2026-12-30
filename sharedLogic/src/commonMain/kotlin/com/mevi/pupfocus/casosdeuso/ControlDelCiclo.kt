@@ -1,9 +1,10 @@
 package com.mevi.pupfocus.casosdeuso
 
 import com.mevi.pupfocus.dominio.ajustes.RepositorioDeAjustes
-import com.mevi.pupfocus.dominio.ajustes.planDesde
+import com.mevi.pupfocus.dominio.ajustes.planAlEmpezar
 import com.mevi.pupfocus.dominio.avisos.AccionDeAviso
 import com.mevi.pupfocus.dominio.avisos.ProgramadorDeAvisos
+import com.mevi.pupfocus.dominio.avisos.Sonido
 import com.mevi.pupfocus.dominio.avisos.avisosDe
 import com.mevi.pupfocus.dominio.ciclo.Actividad
 import com.mevi.pupfocus.dominio.ciclo.Ciclo
@@ -15,6 +16,7 @@ import com.mevi.pupfocus.dominio.ciclo.enPausa
 import com.mevi.pupfocus.dominio.ciclo.pausar
 import com.mevi.pupfocus.dominio.ciclo.reiniciarTramo
 import com.mevi.pupfocus.dominio.ciclo.saltarTramo
+import com.mevi.pupfocus.dominio.ciclo.sesionQueEspera
 import com.mevi.pupfocus.dominio.ciclo.tramoEn
 import com.mevi.pupfocus.dominio.ciclo.volverAlDescanso
 
@@ -33,8 +35,15 @@ class ControlDelCiclo(
 
     fun empezar(actividad: Actividad, ahora: Long) {
         registro.ponerAlDia(ahora)
-        guardar(cicloNuevo(actividad, ahora), ahora)
+        guardar(cicloDesde(sesionPorEmpezar(ahora), actividad, ahora), ahora)
     }
+
+    /** 1, salvo que un ciclo esté esperando su siguiente sesión. */
+    fun sesionPorEmpezar(ahora: Long): Int =
+        ciclos.leer()?.alDia(ahora)?.sesionQueEspera(ahora)?.takeIf { it <= ajustes.leer().ciclo } ?: 1
+
+    /** La del último ciclo; null si se terminó antes. */
+    fun ultimaActividad(): Actividad? = ciclos.leer()?.actividad
 
     fun pausarOContinuar(ahora: Long) = cambiarSesion(ahora) {
         if (it.enPausa) it.continuar(ahora) else it.pausar(ahora)
@@ -48,10 +57,15 @@ class ControlDelCiclo(
 
     /** Empieza la siguiente sesión en este momento; después del descanso largo, otro ciclo. */
     fun saltarDescanso(ahora: Long) = cambiar(ahora) { ciclo ->
-        when (ciclo.tramoEn(ahora)?.fase) {
-            Fase.CORTO -> ciclo.saltarTramo(ahora)
-            Fase.LARGO -> cicloNuevo(ciclo.actividad, ahora)
-            else -> ciclo
+        val descanso = ciclo.tramoEn(ahora)
+        when {
+            descanso == null || descanso.fase == Fase.FOCO -> ciclo
+            descanso != ciclo.plan.last() -> ciclo.saltarTramo(ahora)
+            // Aquí termina el plan: sigue otra sesión del mismo ciclo o uno nuevo.
+            else -> {
+                val sigue = if (descanso.fase == Fase.CORTO) descanso.sesion + 1 else 1
+                cicloDesde(sigue.takeIf { it <= ajustes.leer().ciclo } ?: 1, ciclo.actividad, ahora)
+            }
         }
     }
 
@@ -69,9 +83,9 @@ class ControlDelCiclo(
     /** Los teléfonos borran los avisos al reiniciarse o al forzar el cierre: aquí se vuelven a poner. */
     fun reprogramarAvisos(ahora: Long) = programarAvisos(enCurso(ahora), ahora)
 
-    private fun cicloNuevo(actividad: Actividad, ahora: Long): Ciclo {
+    private fun cicloDesde(sesion: Int, actividad: Actividad, ahora: Long): Ciclo {
         val valores = ajustes.leer()
-        return Ciclo(valores.planDesde(ahora), valores.ciclo, actividad)
+        return Ciclo(valores.planAlEmpezar(ahora, sesion), valores.ciclo, actividad)
     }
 
     /** Un toque que llega cuando la sesión ya terminó no debe cambiar el descanso. */
@@ -90,8 +104,9 @@ class ControlDelCiclo(
     }
 
     private fun programarAvisos(ciclo: Ciclo?, ahora: Long) {
-        val avisa = ciclo != null && ajustes.leer().avisos == true
-        programador.programar(if (avisa) avisosDe(ciclo, ahora) else emptyList())
+        val valores = ajustes.leer()
+        val avisos = if (ciclo != null && valores.avisos == true) avisosDe(ciclo, ahora) else emptyList()
+        programador.programar(if (valores.ladridos) avisos else avisos.map { it.copy(sonido = Sonido.NINGUNO) })
     }
 
     private companion object {

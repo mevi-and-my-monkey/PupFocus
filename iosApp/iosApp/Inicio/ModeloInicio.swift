@@ -1,6 +1,5 @@
 import Observation
 import SharedLogic
-import UserNotifications
 
 /// Une el presentador compartido con SwiftUI. Aquí no hay reglas: solo pide el estado y manda acciones.
 @MainActor
@@ -12,9 +11,11 @@ final class ModeloInicio {
     /// Cambia cuando se anota una sesión, porque también cambian el rincón y el progreso.
     private(set) var novedades = 0
     private let presentador: PresentadorInicio
+    private let permiso: PermisoDeAvisos
 
-    init(presentador: PresentadorInicio) {
+    init(presentador: PresentadorInicio, permiso: PermisoDeAvisos) {
         self.presentador = presentador
+        self.permiso = permiso
         estado = presentador.estado(ahora: RelojKt.horaDelTelefono())
     }
 
@@ -25,9 +26,9 @@ final class ModeloInicio {
         acciones += 1
     }
 
-    /// Abre la pregunta de Apple. Sin permiso del teléfono la sesión empieza igual.
+    /// Sin permiso del teléfono la sesión empieza igual.
     func aceptarAvisos() async {
-        _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])
+        await permiso.pedir()
         hacer { p, ahora in p.responderPermiso(quiereAvisos: true, ahora: ahora) }
     }
 

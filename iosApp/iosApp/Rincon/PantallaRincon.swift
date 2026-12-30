@@ -10,7 +10,7 @@ struct PantallaRincon: View {
 
     var body: some View {
         EscenaYPanel(detalle: estado.detalle, alineado: .leading) {
-            EscenaDelLugar(estado: estado)
+            EscenaDelLugar(habitacion: estado.habitacion)
         } panel: {
             if let abierto = estado.panel as? LugarAbierto {
                 Opciones(
@@ -21,7 +21,7 @@ struct PantallaRincon: View {
                 Cerrado(panel: cerrado, alIrAlAnterior: alIrAlAnterior)
             }
         }
-        .background(estado.lugar.pared.ignoresSafeArea())
+        .background(estado.habitacion.lugar.pared.ignoresSafeArea())
         .navigationTitle(estado.nombre)
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
@@ -105,8 +105,10 @@ private struct Cerrado: View {
     NavigationStack {
         PantallaRincon(
             estado: EstadoRincon(
-                lugar: .recamara, nombre: "Recámara", detalle: "Cerrada", hayAnterior: true, haySiguiente: true,
-                detras: ["luna", "canasta", "camagris", "pato", "gato"], delante: [],
+                habitacion: Habitacion(
+                    lugar: .recamara, detras: ["luna", "canasta", "camagris", "pato", "gato"], delante: [], cerrada: true
+                ),
+                nombre: "Recámara", detalle: "Cerrada", hayAnterior: true, haySiguiente: true,
                 panel: LugarCerrado(
                     explicacion: "Completa la sala para abrirla. Te falta 1 objeto: el librero, en 2 sesiones.",
                     boton: "Ver la sala"
