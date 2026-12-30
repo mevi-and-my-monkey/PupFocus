@@ -33,6 +33,7 @@ final class ModeloInicio {
     func seguirElReloj() async {
         while !Task.isCancelled {
             let ahora = RelojKt.horaDelTelefono()
+            presentador.alPasarElTiempo(ahora: ahora)
             estado = presentador.estado(ahora: ahora)
             try? await Task.sleep(for: .milliseconds(presentador.esperaHastaElCambio(ahora: ahora)))
         }

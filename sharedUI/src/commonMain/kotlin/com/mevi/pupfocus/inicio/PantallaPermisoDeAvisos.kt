@@ -3,30 +3,21 @@ package com.mevi.pupfocus.inicio
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -40,9 +31,11 @@ import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.mevi.pupfocus.componentes.BotonDeTexto
 import com.mevi.pupfocus.componentes.BotonPrincipal
 import com.mevi.pupfocus.componentes.PanelInferior
-import com.mevi.pupfocus.ramon.RamonSaluda
+import com.mevi.pupfocus.ramon.EnCirculo
+import com.mevi.pupfocus.ramon.RamonEnSuCirculo
 import com.mevi.pupfocus.tema.Crema
 import com.mevi.pupfocus.tema.Dia
 import com.mevi.pupfocus.tema.PupFocusTema
@@ -70,7 +63,7 @@ fun PantallaPermisoDeAvisos(alAceptar: () -> Unit, alRechazar: () -> Unit) {
             // Renglones parejos, como en el diseño.
             style = TextStyle(lineBreak = LineBreak.Heading),
         )
-        RamonEnSuCirculo(Modifier.weight(1f).fillMaxWidth())
+        RamonEnSuCirculo(EnCirculo.SALUDA, Modifier.weight(1f).fillMaxWidth())
         PanelInferior {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()).padding(20.dp),
@@ -88,41 +81,10 @@ fun PantallaPermisoDeAvisos(alAceptar: () -> Unit, alRechazar: () -> Unit) {
                 )
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     BotonPrincipal("Sí, avísame", alAceptar)
-                    TextButton(alRechazar, Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                        Text(
-                            text = "Ahora no",
-                            color = Crema,
-                            fontFamily = Tema.letras.texto,
-                            fontWeight = FontWeight.ExtraBold,
-                            fontSize = 16.sp,
-                        )
-                    }
+                    BotonDeTexto("Ahora no", alRechazar)
                 }
             }
         }
-    }
-}
-
-/** Alto que ocupa la escena en el diseño; con menos espacio se encoge. */
-private const val ALTO_DE_LA_ESCENA = 246f
-
-@Composable
-private fun RamonEnSuCirculo(modifier: Modifier) {
-    BoxWithConstraints(modifier, contentAlignment = Alignment.BottomCenter) {
-        val escala = (maxHeight.value / ALTO_DE_LA_ESCENA).coerceIn(0f, 1f)
-        Box(
-            Modifier
-                .wrapContentSize(Alignment.BottomCenter, unbounded = true)
-                .offset(y = 23.dp * escala)
-                .requiredSize(242.dp * escala)
-                .background(Tema.colores.halo, CircleShape),
-        )
-        RamonSaluda(
-            Modifier
-                .wrapContentSize(Alignment.BottomCenter, unbounded = true)
-                .offset(x = 13.dp * escala, y = 57.dp * escala)
-                .width(202.dp * escala),
-        )
     }
 }
 

@@ -13,14 +13,13 @@ import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.text.BasicText
-import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -28,7 +27,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mevi.pupfocus.componentes.PanelInferior
-import com.mevi.pupfocus.dominio.ciclo.Fase
+import com.mevi.pupfocus.componentes.Temporizador
+import com.mevi.pupfocus.momentos.HojaTerminarAntes
 import com.mevi.pupfocus.navegacion.Destino
 import com.mevi.pupfocus.presentacion.inicio.EstadoConcentracion
 import com.mevi.pupfocus.presentacion.inicio.estadoConcentracion
@@ -40,9 +40,11 @@ fun PantallaConcentracion(
     estado: EstadoConcentracion,
     alReiniciar: () -> Unit,
     alPausarOContinuar: () -> Unit,
-    alSaltar: () -> Unit,
+    alPausarUnRato: () -> Unit,
+    alTerminar: () -> Unit,
     alElegir: (Destino) -> Unit,
 ) {
+    var terminando by rememberSaveable { mutableStateOf(false) }
     Box(Modifier.fillMaxSize().background(Tema.colores.pared)) {
         if (Tema.deNoche) Estrellas(Modifier.fillMaxSize())
         Column(Modifier.fillMaxSize()) {
@@ -52,13 +54,24 @@ fun PantallaConcentracion(
                 ),
             ) {
                 Encabezado(estado)
-                Temporizador(estado)
+                Temporizador(estado.tiempo, Tema.colores.texto, TextAlign.Center)
             }
             EscenaDeRamon(Encuadre.CONCENTRACION, Modifier.weight(1f).fillMaxWidth())
             PanelInferior(Destino.INICIO, alElegir) {
-                ControlesDelCiclo(estado.enPausa, alReiniciar, alPausarOContinuar, alSaltar)
+                ControlesDelCiclo(estado.enPausa, alReiniciar, alPausarOContinuar, alSaltar = { terminando = true })
             }
         }
+    }
+    if (terminando) {
+        HojaTerminarAntes(
+            explicacion = estado.alTerminarAntes,
+            alSeguir = { terminando = false },
+            alPausar = {
+                terminando = false
+                alPausarUnRato()
+            },
+            alTerminar = alTerminar,
+        )
     }
 }
 
@@ -79,26 +92,6 @@ private fun Encabezado(estado: EstadoConcentracion) {
     }
 }
 
-@Composable
-private fun Temporizador(estado: EstadoConcentracion) {
-    BasicText(
-        text = estado.tiempo,
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 24.dp)
-            .semantics { contentDescription = estado.tiempoHablado },
-        style = TextStyle(
-            color = Tema.colores.texto,
-            fontFamily = Tema.letras.titulo,
-            textAlign = TextAlign.Center,
-            // Números del mismo ancho, para que el reloj no brinque al cambiar.
-            fontFeatureSettings = "tnum",
-        ),
-        maxLines = 1,
-        autoSize = TextAutoSize.StepBased(minFontSize = 40.sp, maxFontSize = 88.sp),
-    )
-}
-
 @Preview
 @Composable
 private fun DeDia() = Muestra(deNoche = false)
@@ -109,5 +102,5 @@ private fun DeNoche() = Muestra(deNoche = true)
 
 @Composable
 private fun Muestra(deNoche: Boolean) = PupFocusTema(deNoche) {
-    PantallaConcentracion(estadoConcentracion("Sam", 5, Fase.FOCO, 1_067_000), {}, {}, {}, {})
+    PantallaConcentracion(estadoConcentracion("Sam", 5, 1_067_000), {}, {}, {}, {}, {})
 }

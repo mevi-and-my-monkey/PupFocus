@@ -6,6 +6,8 @@ final class BotonesDeAviso: NSObject, UNUserNotificationCenterDelegate {
     static let categoria = "sesion"
     static let cuando = "cuando"
 
+    /// Con Inicio a la vista, el aviso solo suena: la pantalla ya cuenta lo mismo.
+    @MainActor var inicioALaVista = false
     private let control: ControlDelCiclo
 
     init(control: ControlDelCiclo) {
@@ -39,6 +41,6 @@ final class BotonesDeAviso: NSObject, UNUserNotificationCenterDelegate {
     func userNotificationCenter(
         _ center: UNUserNotificationCenter, willPresent notification: UNNotification
     ) async -> UNNotificationPresentationOptions {
-        [.banner, .list, .sound]
+        inicioALaVista ? [.sound] : [.banner, .list, .sound]
     }
 }

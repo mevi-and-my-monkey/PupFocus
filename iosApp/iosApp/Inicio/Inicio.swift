@@ -1,23 +1,11 @@
 import SharedLogic
 import SwiftUI
 
+/// Dibuja el momento actual.
 struct Inicio: View {
     let modelo: ModeloInicio
 
-    @Environment(\.scenePhase) private var fase
-
     var body: some View {
-        contenido
-            .task(id: Momento(visible: fase != .background, acciones: modelo.acciones)) {
-                if fase != .background { await modelo.seguirElReloj() }
-            }
-            .onChange(of: fase, initial: true) {
-                if fase == .active { modelo.hacer { p, ahora in p.alAbrirLaApp(ahora: ahora) } }
-            }
-    }
-
-    @ViewBuilder
-    private var contenido: some View {
         switch modelo.estado {
         case let estado as EstadoAntesDeEmpezar:
             PantallaAntesDeEmpezar(
@@ -37,16 +25,28 @@ struct Inicio: View {
                 estado: estado,
                 alReiniciar: { modelo.hacer { p, ahora in p.reiniciar(ahora: ahora) } },
                 alPausarOContinuar: { modelo.hacer { p, ahora in p.pausarOContinuar(ahora: ahora) } },
-                alSaltar: { modelo.hacer { p, ahora in p.saltar(ahora: ahora) } }
+                alPausarUnRato: { modelo.hacer { p, ahora in p.pausarUnRato(ahora: ahora) } },
+                alTerminar: terminar
+            )
+        case let estado as EstadoSesionCompleta:
+            PantallaSesionCompleta(
+                estado: estado, alSeguir: saltarDescanso, alDescansar: { modelo.hacer { p, _ in p.tomarDescanso() } }
+            )
+        case let estado as EstadoDescansoCorto:
+            PantallaDescansoCorto(estado: estado, alSaltar: saltarDescanso)
+        case let estado as EstadoDescansoLargo:
+            PantallaDescansoLargo(estado: estado, alEmpezarOtro: saltarDescanso, alTerminar: terminar)
+        case let estado as EstadoAlVolver:
+            PantallaAlVolver(
+                estado: estado,
+                alMarcar: { sesion in modelo.hacer { p, _ in p.marcarODesmarcar(sesion: sesion) } },
+                alContar: { modelo.hacer { p, _ in p.contarMarcadas() } }
             )
         default:
             EmptyView()
         }
     }
 
-    /// Al volver a la app, o después de una acción, el reloj se vuelve a consultar de inmediato.
-    private struct Momento: Equatable {
-        let visible: Bool
-        let acciones: Int
-    }
+    private func saltarDescanso() { modelo.hacer { p, ahora in p.saltarDescanso(ahora: ahora) } }
+    private func terminar() { modelo.hacer { p, ahora in p.terminar(ahora: ahora) } }
 }

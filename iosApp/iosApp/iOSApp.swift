@@ -15,7 +15,7 @@ struct iOSApp: App {
 
     var body: some Scene {
         WindowGroup {
-            PantallaPrincipal(inicio: inicio)
+            PantallaPrincipal(inicio: inicio) { botones.inicioALaVista = $0 }
         }
     }
 }

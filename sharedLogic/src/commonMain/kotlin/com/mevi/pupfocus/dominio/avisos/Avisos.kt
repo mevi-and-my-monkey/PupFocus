@@ -1,8 +1,12 @@
 package com.mevi.pupfocus.dominio.avisos
 
+import com.mevi.pupfocus.dominio.ciclo.Ciclo
 import com.mevi.pupfocus.dominio.ciclo.Fase
 import com.mevi.pupfocus.dominio.ciclo.MINUTO_MS
 import com.mevi.pupfocus.dominio.ciclo.Tramo
+import com.mevi.pupfocus.dominio.ciclo.continuar
+import com.mevi.pupfocus.dominio.ciclo.enPausa
+import com.mevi.pupfocus.dominio.ciclo.tramoEn
 
 enum class Sonido { DESCANSO, UN_MINUTO, SESION }
 
@@ -24,6 +28,24 @@ interface ProgramadorDeAvisos {
     /** Cambia todos los avisos programados por estos. Con una lista vacía solo los cancela. */
     fun programar(avisos: List<Aviso>)
 }
+
+/** En pausa no hay avisos, salvo que la pausa termine sola: entonces avisa y después siguen los del plan. */
+fun avisosDe(ciclo: Ciclo, ahora: Long): List<Aviso> {
+    val sigueEn = ciclo.pausaHasta
+    return when {
+        !ciclo.enPausa -> avisosDe(ciclo.plan, ciclo.sesiones, ahora)
+        sigueEn == null -> emptyList()
+        else -> listOfNotNull(ciclo.tramoEn(ahora)?.let { terminaLaPausa(sigueEn, it.sesion, ciclo.sesiones) }) +
+            avisosDe(ciclo.continuar(sigueEn).plan, ciclo.sesiones, sigueEn)
+    }
+}
+
+private fun terminaLaPausa(cuando: Long, sesion: Int, ciclo: Int) = Aviso(
+    cuando = cuando,
+    titulo = "¡A concentrarse!",
+    texto = "Ya terminó la pausa. Sigue tu sesión $sesion de $ciclo.",
+    sonido = Sonido.SESION,
+)
 
 /**
  * Los avisos que faltan del ciclo, para programarlos juntos.

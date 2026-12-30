@@ -1,6 +1,7 @@
 package com.mevi.pupfocus.presentacion.inicio
 
 import com.mevi.pupfocus.dominio.ciclo.Actividad
+import com.mevi.pupfocus.presentacion.texto.Tiempo
 
 /** Lo que muestra Inicio: antes de empezar, el permiso o el momento del ciclo en curso. */
 sealed interface EstadoInicio
@@ -17,6 +18,17 @@ data class EstadoAntesDeEmpezar(
 
 /** Ramón pregunta si puede avisar, la primera vez que se toca "Empezar". */
 data object EstadoPermisoDeAvisos : EstadoInicio
+
+/** Al terminar una sesión con la app abierta. premio es null cuando no toca ninguno. */
+data class EstadoSesionCompleta(val premio: Premio?) : EstadoInicio
+
+/** id es el del objeto, para encontrar su imagen. */
+data class Premio(val id: String, val nombre: String)
+
+data class EstadoDescansoCorto(val tiempo: Tiempo) : EstadoInicio
+
+/** Lleva una huella por cada sesión del ciclo que se completó. */
+data class EstadoDescansoLargo(val tiempo: Tiempo, val sesiones: Int) : EstadoInicio
 
 /** Va antes de la hora ya escrita por el teléfono: "a la 1:00", pero "a las 11:36". */
 fun terminasA(hora: String): String =

@@ -2,10 +2,17 @@ package com.mevi.pupfocus.dominio.premios
 
 enum class Lugar { SALA, RECAMARA, COCINA, PATIO }
 
-data class Objeto(val id: String, val nombre: String, val lugar: Lugar, val sesion: Int)
+/** alGanarlo es el nombre que se lee en "Sesión completa". */
+data class Objeto(
+    val id: String,
+    val nombre: String,
+    val lugar: Lugar,
+    val sesion: Int,
+    val alGanarlo: String = nombre,
+)
 
 val OBJETOS = listOf(
-    Objeto("tapete", "Tapete", Lugar.SALA, 1), Objeto("lampara", "Lámpara", Lugar.SALA, 3),
+    Objeto("tapete", "Tapete", Lugar.SALA, 1), Objeto("lampara", "Lámpara", Lugar.SALA, 3, "Lámpara cálida"),
     Objeto("planta", "Planta", Lugar.SALA, 5), Objeto("cuadro", "Cuadro", Lugar.SALA, 7),
     Objeto("cojin", "Cojín", Lugar.SALA, 9), Objeto("librero", "Librero", Lugar.SALA, 11),
     Objeto("camagris", "Cama gris", Lugar.RECAMARA, 14), Objeto("cobija", "Cobija", Lugar.RECAMARA, 17),

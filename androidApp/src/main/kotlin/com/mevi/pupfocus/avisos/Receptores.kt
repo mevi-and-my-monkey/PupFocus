@@ -9,7 +9,8 @@ import com.mevi.pupfocus.datos.horaDelTelefono
 
 class AlLlegarElAviso : BroadcastReceiver() {
     override fun onReceive(contexto: Context, intent: Intent) {
-        intent.aviso()?.let { mostrarAviso(contexto, it) }
+        val aviso = intent.aviso() ?: return
+        if (contexto.app.inicioALaVista) sonar(contexto) else mostrarAviso(contexto, aviso)
     }
 }
 
@@ -30,5 +31,5 @@ class AlReiniciar : BroadcastReceiver() {
     }
 }
 
-private val Context.control: ControlDelCiclo
-    get() = (applicationContext as PupFocusApp).dependencias.control
+private val Context.app get() = applicationContext as PupFocusApp
+private val Context.control: ControlDelCiclo get() = app.dependencias.control

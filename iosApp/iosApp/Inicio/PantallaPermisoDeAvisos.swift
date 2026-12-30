@@ -5,27 +5,19 @@ struct PantallaPermisoDeAvisos: View {
     let alRechazar: () -> Void
 
     var body: some View {
-        VStack(spacing: 0) {
-            ViewThatFits(in: .vertical) {
-                VStack(spacing: 0) {
-                    titulo
-                    RamonEnSuCirculo().frame(minHeight: 100)
-                }
+        MitadDeArriba {
+            VStack(spacing: 0) {
                 titulo
-                // Con letra muy grande el título se desliza.
-                ScrollView { titulo }
+                RamonEnSuCirculo.saluda
             }
-            .frame(maxHeight: .infinity, alignment: .top)
-            respuesta
         }
-        .background(Color(.pared).ignoresSafeArea())
-        .toolbar(.hidden, for: .tabBar)
+        .hojaFija(color: Color(.verde)) { respuesta }
     }
 
     private var titulo: some View {
         Text("¿Te aviso cuando acabe?")
             .font(.custom("YoungSerif-Regular", size: 38, relativeTo: .largeTitle))
-            .fixedSize(horizontal: false, vertical: true)
+            .minimumScaleFactor(0.5)
             .foregroundStyle(Color(.texto))
             .accessibilityAddTraits(.isHeader)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -35,24 +27,15 @@ struct PantallaPermisoDeAvisos: View {
 
     private var respuesta: some View {
         VStack(spacing: 16) {
-            ViewThatFits(in: .vertical) {
-                explicacion
-                ScrollView { explicacion }
-            }
+            ScrollView { explicacion.padding(.top, 24) }
+                .scrollBounceBehavior(.basedOnSize)
             VStack(spacing: 8) {
                 BotonPrincipal(texto: "Sí, avísame", accion: alAceptar)
-                Button("Ahora no", action: alRechazar)
-                    .font(.headline)
-                    .controlSize(.large)
-                    .buttonStyle(.borderless)
-                    .tint(Color(.crema))
-                    .frame(minHeight: 44)
+                BotonDeTexto(texto: "Ahora no", accion: alRechazar)
             }
         }
         .padding(.horizontal, 20)
-        .padding(.top, 20)
         .padding(.bottom, 8)
-        .panelInferior()
     }
 
     private var explicacion: some View {
@@ -63,27 +46,6 @@ struct PantallaPermisoDeAvisos: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(Color(.crema))
                 .padding(.horizontal, 4)
-        }
-    }
-}
-
-/// Medidas del diseño desde el centro de abajo; con menos espacio, todo se encoge.
-private struct RamonEnSuCirculo: View {
-    private let alto: CGFloat = 246
-
-    var body: some View {
-        GeometryReader { espacio in
-            let escala = min(1, espacio.size.height / alto)
-            ZStack(alignment: .bottom) {
-                Circle()
-                    .fill(Color(.halo))
-                    .frame(width: 242 * escala, height: 242 * escala)
-                    .offset(y: 23 * escala)
-                RamonSaluda()
-                    .frame(width: 202 * escala, height: 202 * escala / RamonSentado.proporcion)
-                    .offset(x: 13 * escala, y: 57 * escala)
-            }
-            .frame(width: espacio.size.width, height: espacio.size.height, alignment: .bottom)
         }
     }
 }

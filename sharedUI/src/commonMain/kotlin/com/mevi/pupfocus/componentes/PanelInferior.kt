@@ -37,12 +37,17 @@ fun PanelInferior(actual: Destino, alElegir: (Destino) -> Unit, contenido: @Comp
 
 /** El mismo panel, para las pantallas que no llevan menú. */
 @Composable
-fun PanelInferior(contenido: @Composable ColumnScope.() -> Unit) {
+fun PanelInferior(
+    color: Color = Tema.colores.verde,
+    redondo: Boolean = true,
+    contenido: @Composable ColumnScope.() -> Unit,
+) {
+    val esquina = if (redondo) 26.dp else 0.dp
     Column(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp))
-            .background(Tema.colores.verde)
+            .clip(RoundedCornerShape(topStart = esquina, topEnd = esquina))
+            .background(color)
             .windowInsetsPadding(
                 WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal),
             ),

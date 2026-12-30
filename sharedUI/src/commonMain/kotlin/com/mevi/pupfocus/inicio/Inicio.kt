@@ -1,55 +1,32 @@
 package com.mevi.pupfocus.inicio
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.compose.LocalLifecycleOwner
-import androidx.lifecycle.repeatOnLifecycle
-import com.mevi.pupfocus.datos.horaDelTelefono
+import com.mevi.pupfocus.momentos.PantallaAlVolver
+import com.mevi.pupfocus.momentos.PantallaDescansoCorto
+import com.mevi.pupfocus.momentos.PantallaDescansoLargo
+import com.mevi.pupfocus.momentos.PantallaSesionCompleta
 import com.mevi.pupfocus.navegacion.Destino
+import com.mevi.pupfocus.presentacion.inicio.EstadoAlVolver
 import com.mevi.pupfocus.presentacion.inicio.EstadoAntesDeEmpezar
 import com.mevi.pupfocus.presentacion.inicio.EstadoConcentracion
+import com.mevi.pupfocus.presentacion.inicio.EstadoDescansoCorto
+import com.mevi.pupfocus.presentacion.inicio.EstadoDescansoLargo
 import com.mevi.pupfocus.presentacion.inicio.EstadoPermisoDeAvisos
+import com.mevi.pupfocus.presentacion.inicio.EstadoSesionCompleta
 import com.mevi.pupfocus.presentacion.inicio.PresentadorInicio
-import kotlinx.coroutines.delay
 
-/** Une el presentador con las pantallas de Inicio. */
+/** Dibuja el momento actual. */
 @Composable
-fun Inicio(presentador: PresentadorInicio, alElegir: (Destino) -> Unit) {
-    var estado by remember(presentador) { mutableStateOf(presentador.estado(horaDelTelefono())) }
-    // Cada acción crea un número nuevo, que vuelve a calcular cuánto falta para el siguiente cambio.
-    var acciones by remember { mutableStateOf(0) }
-
-    fun hacer(accion: PresentadorInicio.(Long) -> Unit): () -> Unit = {
-        val ahora = horaDelTelefono()
-        presentador.accion(ahora)
-        estado = presentador.estado(ahora)
-        acciones++
-    }
-
-    // Solo avisa cuándo volver a dibujar: el tiempo siempre sale del reloj. Al regresar a la app se repite.
-    val ciclo = LocalLifecycleOwner.current.lifecycle
-    LaunchedEffect(presentador, ciclo, acciones) {
-        ciclo.repeatOnLifecycle(Lifecycle.State.STARTED) {
-            while (true) {
-                val ahora = horaDelTelefono()
-                estado = presentador.estado(ahora)
-                delay(presentador.esperaHastaElCambio(ahora))
-            }
-        }
-    }
+fun Inicio(modelo: ModeloInicio, alElegir: (Destino) -> Unit) {
+    fun hacer(accion: PresentadorInicio.(Long) -> Unit): () -> Unit = { modelo.hacer(accion) }
 
     // Sin permiso del teléfono la sesión empieza igual.
     val pedirPermiso = pedirPermisoDeAvisos(alResponder = hacer { responderPermiso(quiereAvisos = true, ahora = it) })
 
-    when (val actual = estado) {
+    when (val actual = modelo.estado) {
         is EstadoAntesDeEmpezar -> PantallaAntesDeEmpezar(
             estado = actual,
-            alElegirActividad = { actividad -> hacer { elegir(actividad) }() },
+            alElegirActividad = { actividad -> modelo.hacer { elegir(actividad) } },
             alRestar = hacer { restarMinutos() },
             alSumar = hacer { sumarMinutos() },
             alEmpezar = hacer { empezar(it) },
@@ -63,8 +40,25 @@ fun Inicio(presentador: PresentadorInicio, alElegir: (Destino) -> Unit) {
             estado = actual,
             alReiniciar = hacer { reiniciar(it) },
             alPausarOContinuar = hacer { pausarOContinuar(it) },
-            alSaltar = hacer { saltar(it) },
+            alPausarUnRato = hacer { pausarUnRato(it) },
+            alTerminar = hacer { terminar(it) },
             alElegir = alElegir,
+        )
+        is EstadoSesionCompleta -> PantallaSesionCompleta(
+            estado = actual,
+            alSeguir = hacer { saltarDescanso(it) },
+            alDescansar = hacer { tomarDescanso() },
+        )
+        is EstadoDescansoCorto -> PantallaDescansoCorto(actual, alSaltar = hacer { saltarDescanso(it) })
+        is EstadoDescansoLargo -> PantallaDescansoLargo(
+            estado = actual,
+            alEmpezarOtro = hacer { saltarDescanso(it) },
+            alTerminar = hacer { terminar(it) },
+        )
+        is EstadoAlVolver -> PantallaAlVolver(
+            estado = actual,
+            alMarcar = { sesion -> modelo.hacer { marcarODesmarcar(sesion) } },
+            alContar = hacer { contarMarcadas() },
         )
     }
 }

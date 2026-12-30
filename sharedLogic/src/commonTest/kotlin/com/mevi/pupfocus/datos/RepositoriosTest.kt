@@ -4,6 +4,8 @@ import com.mevi.pupfocus.dominio.ajustes.Ajustes
 import com.mevi.pupfocus.dominio.ciclo.Actividad
 import com.mevi.pupfocus.dominio.ciclo.Ciclo
 import com.mevi.pupfocus.dominio.ciclo.planCiclo
+import com.mevi.pupfocus.dominio.premios.Racha
+import com.mevi.pupfocus.dominio.sesiones.SesionHecha
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -15,7 +17,7 @@ class RepositoriosTest {
 
     @Test
     fun elCicloSeGuardaCompletoYSeBorra() {
-        val ciclo = Ciclo(planCiclo(5, 25, 5, 15, 4), 4, Actividad.TRABAJAR, pausadoEn = 99)
+        val ciclo = Ciclo(planCiclo(5, 25, 5, 15, 4), 4, Actividad.TRABAJAR, pausadoEn = 99, pausaHasta = 120, vistoHasta = 80)
         ciclos.guardar(ciclo)
         assertEquals(ciclo, ciclos.leer())
         ciclos.guardar(null)
@@ -37,5 +39,24 @@ class RepositoriosTest {
         assertEquals(Ajustes(), ajustes.leer())
         almacen.valores["ciclo"] = """{"actividad":"BAILAR","sesiones":4,"plan":[]}"""
         assertNull(ciclos.leer())
+    }
+
+    @Test
+    fun unCicloGuardadoAntesDeAnotarSesionesCuentaDesdeSuInicio() {
+        almacen.valores["ciclo"] = """{"actividad":"LEER","sesiones":1,"plan":[
+            {"fase":"FOCO","sesion":1,"inicio":7,"fin":9}]}"""
+        assertEquals(7, ciclos.leer()?.vistoHasta)
+    }
+
+    @Test
+    fun lasSesionesYLaRachaSeGuardan() {
+        val hechas = listOf(true, false, null).mapIndexed { i, cuenta ->
+            SesionHecha("$i", Actividad.LEER, 0, 25 * 60_000, 25, cuenta)
+        }
+        SesionesEnAlmacen(almacen).guardar(hechas)
+        assertEquals(hechas, SesionesEnAlmacen(almacen).leer())
+        assertEquals(Racha(0, 0), RachaEnAlmacen(almacen).leer())
+        RachaEnAlmacen(almacen).guardar(Racha(3, 20_000))
+        assertEquals(Racha(3, 20_000), RachaEnAlmacen(almacen).leer())
     }
 }

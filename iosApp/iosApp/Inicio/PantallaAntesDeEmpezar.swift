@@ -88,10 +88,7 @@ struct PantallaAntesDeEmpezar: View {
         .panelInferior()
     }
 
-    /// Con el formato de 12 o 24 horas del teléfono.
-    private var hora: String {
-        Date(timeIntervalSince1970: Double(estado.terminaEn) / 1000).formatted(date: .omitted, time: .shortened)
-    }
+    private var hora: String { horaLocal(estado.terminaEn) }
 }
 
 #Preview {

@@ -2,12 +2,17 @@ package com.mevi.pupfocus.dominio.ciclo
 
 enum class Actividad { ESTUDIAR, TRABAJAR, LEER }
 
-/** El ciclo que está en curso. Con pausadoEn, el tiempo está detenido a esa hora. */
+/**
+ * El ciclo que está en curso. Con pausadoEn, el tiempo está detenido a esa hora; con pausaHasta, sigue solo.
+ * Las sesiones que terminaron después de vistoHasta todavía no se anotan.
+ */
 data class Ciclo(
     val plan: List<Tramo>,
     val sesiones: Int,
     val actividad: Actividad,
     val pausadoEn: Long? = null,
+    val pausaHasta: Long? = null,
+    val vistoHasta: Long = plan.firstOrNull()?.inicio ?: 0,
 )
 
 val Ciclo.enPausa: Boolean get() = pausadoEn != null
@@ -17,11 +22,23 @@ fun Ciclo.tramoEn(ahora: Long): Tramo? = tramoActual(plan, horaDelCiclo(ahora))
 
 fun Ciclo.faltaEn(ahora: Long): Long = tramoEn(ahora)?.let { it.fin - horaDelCiclo(ahora) } ?: 0
 
-fun Ciclo.pausar(ahora: Long): Ciclo =
-    if (enPausa || tramoEn(ahora) == null) this else copy(pausadoEn = horaDelCiclo(ahora))
+/** Sin minutos, espera hasta que la persona continúe. */
+fun Ciclo.pausar(ahora: Long, minutos: Int? = null): Ciclo =
+    if (tramoEn(ahora) == null) {
+        this
+    } else {
+        copy(pausadoEn = horaDelCiclo(ahora), pausaHasta = minutos?.let { ahora + it * MINUTO_MS })
+    }
 
 fun Ciclo.continuar(ahora: Long): Ciclo =
-    if (pausadoEn == null) this else copy(plan = recorrer(plan, pausadoEn, ahora), pausadoEn = null)
+    if (pausadoEn == null) this else sinPausa(recorrer(plan, pausadoEn, ahora))
+
+/** Si la pausa ya terminó sola, el plan sigue desde esa hora aunque la app haya estado cerrada. */
+fun Ciclo.alDia(ahora: Long): Ciclo =
+    if (pausaHasta != null && ahora >= pausaHasta) continuar(pausaHasta) else this
+
+/** Sesiones que terminaron y todavía no se anotan. */
+fun Ciclo.terminadasEn(ahora: Long): List<Tramo> = sesionesTerminadas(plan, vistoHasta, horaDelCiclo(ahora))
 
 /** Repite el tramo actual desde el principio y recorre los que siguen. */
 fun Ciclo.reiniciarTramo(ahora: Long): Ciclo {
@@ -40,11 +57,13 @@ fun Ciclo.volverAlDescanso(ahora: Long, minutos: Int): Ciclo {
     val sesion = tramoEn(ahora)?.takeIf { it.fase == Fase.FOCO } ?: return this
     val descanso = Tramo(Fase.CORTO, sesion.sesion - 1, ahora, ahora + minutos * MINUTO_MS)
     val resto = recorrer(plan, pausadoEn = sesion.inicio, ahora = descanso.fin)
-    return copy(plan = listOf(descanso) + resto, pausadoEn = null)
+    return sinPausa(listOf(descanso) + resto)
 }
 
 private fun Ciclo.desdeElTramo(tramo: Tramo, ahora: Long): Ciclo =
-    copy(plan = recorrer(plan, pausadoEn = tramo.inicio, ahora = ahora), pausadoEn = null)
+    sinPausa(recorrer(plan, pausadoEn = tramo.inicio, ahora = ahora))
+
+private fun Ciclo.sinPausa(plan: List<Tramo>): Ciclo = copy(plan = plan, pausadoEn = null, pausaHasta = null)
 
 /** En pausa la hora no avanza. Si el reloj del teléfono se atrasa, el ciclo no empieza antes de su inicio. */
 private fun Ciclo.horaDelCiclo(ahora: Long): Long =

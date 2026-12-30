@@ -40,7 +40,7 @@ import pupfocus.sharedui.generated.resources.ramon_parpados
 const val PROPORCION_RAMON = 596f / 1000f
 
 internal val Pies = TransformOrigin(0.5f, 1f)
-private val BaseDeLaCola = TransformOrigin(0.69f, 0.766f)
+internal val BaseDeLaCola = TransformOrigin(0.69f, 0.766f)
 internal val SuaveEntradaYSalida = CubicBezierEasing(0.42f, 0f, 0.58f, 1f)
 private val BrilloDeNoche = ColorFilter.colorMatrix(ColorMatrix().apply { setToScale(0.9f, 0.9f, 0.9f, 1f) })
 
@@ -51,10 +51,7 @@ fun RamonSentado(modifier: Modifier = Modifier) {
     Box(
         modifier
             .aspectRatio(PROPORCION_RAMON)
-            .semantics {
-                contentDescription = "Ramón"
-                role = Role.Image
-            }
+            .esRamon()
             .graphicsLayer {
                 transformOrigin = Pies
                 scaleX = 1f + 0.008f * gestos.respiracion.value
@@ -71,6 +68,12 @@ fun RamonSentado(modifier: Modifier = Modifier) {
         Capa(Res.drawable.ramon_cuerpo_sentado)
         Capa(Res.drawable.ramon_parpados, Modifier.graphicsLayer { alpha = gestos.parpados.value })
     }
+}
+
+/** Lo que dicen los lectores de pantalla. */
+internal fun Modifier.esRamon(): Modifier = semantics {
+    contentDescription = "Ramón"
+    role = Role.Image
 }
 
 @Composable
@@ -114,12 +117,17 @@ private fun gestosVivos(): Gestos {
     )
 }
 
-/** Ida de 1.9 s y regreso igual: la cola del diseño, y media respiración de 3.8 s. */
+/** ida en milisegundos, y regreso igual. Los 1.9 s son la cola del diseño y media respiración de 3.8 s. */
 @Composable
-private fun InfiniteTransition.vaiven(desde: Float, hasta: Float, label: String): State<Float> = animateFloat(
+internal fun InfiniteTransition.vaiven(
+    desde: Float,
+    hasta: Float,
+    label: String,
+    ida: Int = 1_900,
+): State<Float> = animateFloat(
     initialValue = desde,
     targetValue = hasta,
-    animationSpec = infiniteRepeatable(tween(1_900, easing = SuaveEntradaYSalida), RepeatMode.Reverse),
+    animationSpec = infiniteRepeatable(tween(ida, easing = SuaveEntradaYSalida), RepeatMode.Reverse),
     label = label,
 )
 

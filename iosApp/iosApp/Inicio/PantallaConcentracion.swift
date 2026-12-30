@@ -5,14 +5,18 @@ struct PantallaConcentracion: View {
     let estado: EstadoConcentracion
     let alReiniciar: () -> Void
     let alPausarOContinuar: () -> Void
-    let alSaltar: () -> Void
+    let alPausarUnRato: () -> Void
+    let alTerminar: () -> Void
 
     @Environment(\.colorScheme) private var modo
+    @State private var terminando = false
 
     var body: some View {
         VStack(spacing: 0) {
             encabezado
-            temporizador
+            Temporizador(tiempo: estado.tiempo)
+                .foregroundStyle(Color(.texto))
+                .padding(.horizontal, 24)
             EscenaDeRamon(encuadre: .concentracion)
             controles
         }
@@ -22,6 +26,9 @@ struct PantallaConcentracion: View {
                 if modo == .dark { Estrellas() }
             }
             .ignoresSafeArea()
+        }
+        .sheet(isPresented: $terminando) {
+            HojaTerminarAntes(explicacion: estado.alTerminarAntes, alPausar: alPausarUnRato, alTerminar: alTerminar)
         }
     }
 
@@ -47,18 +54,6 @@ struct PantallaConcentracion: View {
         .padding(.top, 8)
     }
 
-    private var temporizador: some View {
-        Text(estado.tiempo)
-            .font(.custom("YoungSerif-Regular", size: 88, relativeTo: .largeTitle))
-            // Números del mismo ancho, para que el reloj no brinque al cambiar.
-            .monospacedDigit()
-            .lineLimit(1)
-            .minimumScaleFactor(0.4)
-            .foregroundStyle(Color(.texto))
-            .padding(.horizontal, 24)
-            .accessibilityLabel(estado.tiempoHablado)
-    }
-
     private var controles: some View {
         HStack(spacing: 20) {
             BotonRedondo(nombre: "Reiniciar", icono: "arrow.counterclockwise", color: Color(.crema), accion: alReiniciar)
@@ -67,7 +62,7 @@ struct PantallaConcentracion: View {
                 icono: estado.enPausa ? "play.fill" : "pause.fill",
                 color: Color(.durazno), grande: true, accion: alPausarOContinuar
             )
-            BotonRedondo(nombre: "Saltar", icono: "forward.end.fill", color: Color(.crema), accion: alSaltar)
+            BotonRedondo(nombre: "Saltar", icono: "forward.end.fill", color: Color(.crema)) { terminando = true }
         }
         .padding(.vertical, 18)
         .frame(maxWidth: .infinity)
@@ -98,17 +93,16 @@ private struct BotonRedondo: View {
 }
 
 #Preview("Día") {
-    PantallaConcentracion(estado: .muestra, alReiniciar: {}, alPausarOContinuar: {}, alSaltar: {})
+    PantallaConcentracion(estado: .muestra, alReiniciar: {}, alPausarOContinuar: {}, alPausarUnRato: {}, alTerminar: {})
 }
 
 #Preview("Noche") {
-    PantallaConcentracion(estado: .muestra, alReiniciar: {}, alPausarOContinuar: {}, alSaltar: {})
+    PantallaConcentracion(estado: .muestra, alReiniciar: {}, alPausarOContinuar: {}, alPausarUnRato: {}, alTerminar: {})
         .preferredColorScheme(.dark)
 }
 
 private extension EstadoConcentracion {
-    static let muestra = EstadoConcentracion(
-        saludo: "A concentrarse, Sam", racha: "5 días", tiempo: "17:47",
-        tiempoHablado: "Faltan 17 minutos y 47 segundos", enPausa: false
+    static let muestra = EstadoConcentracionKt.estadoConcentracion(
+        nombre: "Sam", diasDeRacha: 5, faltanMs: 1_067_000, enPausa: false
     )
 }

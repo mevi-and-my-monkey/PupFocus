@@ -1,8 +1,8 @@
 package com.mevi.pupfocus.casosdeuso
 
+import com.mevi.pupfocus.Dependencias
 import com.mevi.pupfocus.datos.AjustesEnAlmacen
 import com.mevi.pupfocus.datos.AlmacenEnMemoria
-import com.mevi.pupfocus.datos.CicloEnAlmacen
 import com.mevi.pupfocus.dominio.ajustes.Ajustes
 import com.mevi.pupfocus.dominio.avisos.AccionDeAviso.CINCO_MINUTOS_MAS
 import com.mevi.pupfocus.dominio.avisos.AccionDeAviso.HOY_YA_NO
@@ -20,9 +20,12 @@ import kotlin.test.assertTrue
 /** Con 25 y 5 minutos, la sesión 2 empieza en el minuto 30. */
 class AvisosDelCicloTest {
     private val almacen = AlmacenEnMemoria()
-    private val ajustes = AjustesEnAlmacen(almacen).apply { guardar(Ajustes(avisos = true)) }
     private val programador = ProgramadorDePrueba()
-    private val control = ControlDelCiclo(CicloEnAlmacen(almacen), ajustes, programador)
+    private val control = Dependencias(almacen, programador).control
+
+    init {
+        AjustesEnAlmacen(almacen).guardar(Ajustes(avisos = true))
+    }
 
     private fun empezar() = control.empezar(Actividad.ESTUDIAR, 0)
     private fun minutosDeAvisos() = programador.avisos.map { it.cuando / MINUTO_MS }
@@ -45,9 +48,31 @@ class AvisosDelCicloTest {
     }
 
     @Test
+    fun laPausaDeCincoMinutosAvisaYSigueSola() {
+        empezar()
+        control.pausarUnRato(2 * MINUTO_MS)
+        assertEquals(listOf<Long>(7, 30, 34, 35), minutosDeAvisos().take(4))
+        assertEquals("¡A concentrarse!", programador.avisos.first().titulo)
+        assertEquals("Ya terminó la pausa. Sigue tu sesión 1 de 4.", programador.avisos.first().texto)
+        assertEquals(23 * MINUTO_MS, control.enCurso(6 * MINUTO_MS)?.faltaEn(6 * MINUTO_MS))
+        assertEquals(20 * MINUTO_MS, control.enCurso(10 * MINUTO_MS)?.faltaEn(10 * MINUTO_MS))
+        control.reprogramarAvisos(10 * MINUTO_MS)
+        assertEquals(listOf<Long>(30, 34, 35), minutosDeAvisos().take(3))
+    }
+
+    @Test
+    fun laPausaDeCincoMinutosSePuedeTerminarAntes() {
+        empezar()
+        control.pausarUnRato(10 * MINUTO_MS)
+        control.pausarOContinuar(11 * MINUTO_MS)
+        assertEquals(15 * MINUTO_MS, control.enCurso(11 * MINUTO_MS)?.faltaEn(11 * MINUTO_MS))
+        assertEquals(listOf<Long>(26, 30, 31), minutosDeAvisos().take(3))
+    }
+
+    @Test
     fun terminarLaSesionLosCancela() {
         empezar()
-        control.saltar(3 * MINUTO_MS)
+        control.terminar(3 * MINUTO_MS)
         assertTrue(programador.avisos.isEmpty())
     }
 

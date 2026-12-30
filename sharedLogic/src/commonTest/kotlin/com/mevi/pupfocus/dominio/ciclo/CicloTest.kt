@@ -59,4 +59,15 @@ class CicloTest {
     fun siElRelojSeAtrasaNoFaltaMasDeUnaSesion() {
         assertEquals(25 * MINUTO_MS, ciclo.faltaEn(inicio - 60 * MINUTO_MS))
     }
+
+    @Test
+    fun laPausaConHoraDeFinSigueSolaDesdeEsaHora() {
+        val pausado = ciclo.pausar(min(10), minutos = 5)
+        assertEquals(pausado, pausado.alDia(min(14)))
+        assertEquals(15 * MINUTO_MS, pausado.faltaEn(min(14)))
+        val sigue = pausado.alDia(min(18))
+        assertFalse(sigue.enPausa)
+        assertNull(sigue.pausaHasta)
+        assertEquals(12 * MINUTO_MS, sigue.faltaEn(min(18)))
+    }
 }

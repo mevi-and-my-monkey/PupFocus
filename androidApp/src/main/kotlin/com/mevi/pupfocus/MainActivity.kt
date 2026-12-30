@@ -7,16 +7,16 @@ import androidx.activity.enableEdgeToEdge
 import com.mevi.pupfocus.datos.horaDelTelefono
 
 class MainActivity : ComponentActivity() {
-    private val dependencias by lazy { (application as PupFocusApp).dependencias }
+    private val app get() = application as PupFocusApp
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        setContent { App(dependencias) }
+        setContent { App(app.dependencias, alVerInicio = { app.inicioALaVista = it }) }
     }
 
     override fun onStart() {
         super.onStart()
-        dependencias.inicio.alAbrirLaApp(horaDelTelefono())
+        app.dependencias.inicio.alAbrirLaApp(horaDelTelefono())
     }
 }

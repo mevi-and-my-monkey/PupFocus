@@ -3,15 +3,11 @@ import SwiftUI
 /// Ramón saluda meciéndose. Con "reducir movimiento" se queda quieto.
 struct RamonSaluda: View {
     @Environment(\.accessibilityReduceMotion) private var quieto
-    @Environment(\.colorScheme) private var modo
 
     var body: some View {
         ramon
             .aspectRatio(RamonSentado.proporcion, contentMode: .fit)
-            .colorMultiply(modo == .dark ? Color(white: 0.9) : .white)
-            .accessibilityElement()
-            .accessibilityLabel("Ramón")
-            .accessibilityAddTraits(.isImage)
+            .esRamon()
     }
 
     @ViewBuilder

@@ -12,10 +12,6 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.role
-import androidx.compose.ui.semantics.semantics
 import pupfocus.sharedui.generated.resources.Res
 import pupfocus.sharedui.generated.resources.ramon_saluda
 
@@ -26,10 +22,7 @@ fun RamonSaluda(modifier: Modifier = Modifier) {
     Box(
         modifier
             .aspectRatio(PROPORCION_RAMON)
-            .semantics {
-                contentDescription = "Ramón"
-                role = Role.Image
-            }
+            .esRamon()
             .graphicsLayer {
                 transformOrigin = Pies
                 rotationZ = giro.value
