@@ -6,9 +6,7 @@ import com.mevi.pupfocus.dominio.cuenta.Falla
 import com.mevi.pupfocus.dominio.cuenta.ServicioDeCuentas
 
 /**
- * Cuentas y copia de mentira, solo en la memoria, para probar las pantallas antes de conectar Firebase.
- * Todo se olvida al cerrar la app. Con el correo sinred@correo.com, la copia falla como si no hubiera internet.
- * Se borra al llegar el servicio de verdad.
+ * Cuentas y copia de mentira, solo en la memoria, para las pruebas.
  */
 class NubeDeMuestra : ServicioDeCuentas, Nube {
     /** Si no es null, lo siguiente que se pida falla así. */
@@ -54,8 +52,8 @@ class NubeDeMuestra : ServicioDeCuentas, Nube {
         alTerminar(falla)
     }
 
-    override fun leer(cuenta: String, alTerminar: (Map<String, String>, Falla?) -> Unit) =
-        alTerminar(textos[cuenta].orEmpty(), falla ?: Falla.SIN_INTERNET.takeIf { cuenta == SIN_RED })
+    override fun leer(cuenta: String, alLeer: (Map<String, String>, Falla?) -> Unit) =
+        alLeer(textos[cuenta].orEmpty(), falla)
 
     override fun guardar(cuenta: String, textos: Map<String, String>, alTerminar: (Falla?) -> Unit) {
         if (falla == null) this.textos[cuenta] = this.textos[cuenta].orEmpty() + textos
@@ -69,9 +67,5 @@ class NubeDeMuestra : ServicioDeCuentas, Nube {
 
     private fun abrir(correo: String, nombre: String = "") {
         abierta = Cuenta(id = correo, correo, nombre)
-    }
-
-    private companion object {
-        const val SIN_RED = "sinred@correo.com"
     }
 }

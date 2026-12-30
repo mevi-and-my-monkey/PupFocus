@@ -8,7 +8,7 @@ import com.mevi.pupfocus.dominio.cuenta.Falla
  */
 interface Nube {
     /** Todo lo de esa cuenta. Vacío si no hay nada. */
-    fun leer(cuenta: String, alTerminar: (Map<String, String>, Falla?) -> Unit)
+    fun leer(cuenta: String, alLeer: (Map<String, String>, Falla?) -> Unit)
 
     /** Cambia solo esas claves, todas o ninguna. */
     fun guardar(cuenta: String, textos: Map<String, String>, alTerminar: (Falla?) -> Unit)

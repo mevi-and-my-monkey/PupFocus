@@ -270,8 +270,8 @@ private class NubeLenta(private val nube: Nube) : Nube {
 
     fun responder(): Boolean = pendientes.removeFirstOrNull()?.invoke() != null
 
-    override fun leer(cuenta: String, alTerminar: (Map<String, String>, Falla?) -> Unit) {
-        pendientes += { nube.leer(cuenta, alTerminar) }
+    override fun leer(cuenta: String, alLeer: (Map<String, String>, Falla?) -> Unit) {
+        pendientes += { nube.leer(cuenta, alLeer) }
     }
 
     override fun guardar(cuenta: String, textos: Map<String, String>, alTerminar: (Falla?) -> Unit) {

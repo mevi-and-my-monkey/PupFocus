@@ -155,5 +155,9 @@ private fun Falla.problema(): ProblemaDeAcceso? = when (this) {
     Falla.CONTRASENA_DEBIL -> ProblemaDeAcceso(CampoDeAcceso.CONTRASENA, "Esa contraseña es fácil de adivinar. Prueba otra.")
     Falla.MUCHOS_INTENTOS -> ProblemaDeAcceso(null, "Fueron muchos intentos. Espera un poco y prueba otra vez.")
     Falla.SIN_INTERNET -> ProblemaDeAcceso(null, "Sin internet. Prueba otra vez cuando vuelva la conexión.")
+    Falla.SIN_CUENTA_DE_GOOGLE -> ProblemaDeAcceso(
+        campo = null,
+        texto = "No hay una cuenta de Google en este teléfono. Agrégala en sus ajustes o usa tu correo.",
+    )
     Falla.ENTRAR_DE_NUEVO, Falla.OTRA -> ProblemaDeAcceso(null, "Algo salió mal. Prueba otra vez.")
 }

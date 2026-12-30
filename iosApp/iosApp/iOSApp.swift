@@ -1,4 +1,6 @@
 import AppIntents
+import FirebaseCore
+import GoogleSignIn
 import SharedLogic
 import SwiftUI
 
@@ -11,11 +13,11 @@ struct iOSApp: App {
 
     init() {
         let bloqueo = ActividadDelTiempo()
-        // Se cambia por Firebase al conectarlo.
-        let nube = NubeDeMuestra()
+        // Lee GoogleService-Info.plist, que se descarga de Firebase y no se sube a GitHub.
+        FirebaseApp.configure()
         let dependencias = Dependencias(
             almacen: AlmacenIos(), programador: ProgramadorDeNotificaciones(), bloqueo: bloqueo,
-            cuentas: nube, nube: nube
+            cuentas: CuentasDeFirebase(), nube: NubeDeFirestore()
         )
         self.dependencias = dependencias
         _inicio = State(initialValue: ModeloInicio(presentador: dependencias.inicio, permiso: permiso))
@@ -31,6 +33,8 @@ struct iOSApp: App {
     var body: some Scene {
         WindowGroup {
             Raiz(dependencias: dependencias, inicio: inicio, permiso: permiso) { botones.inicioALaVista = $0 }
+                // Google regresa a la app con un enlace.
+                .onOpenURL { GIDSignIn.sharedInstance.handle($0) }
         }
     }
 }

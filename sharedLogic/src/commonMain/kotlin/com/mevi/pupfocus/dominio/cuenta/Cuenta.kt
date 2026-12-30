@@ -22,6 +22,9 @@ enum class Falla {
 
     /** La persona cerró la ventana de Google o de Apple. */
     CANCELADO,
+
+    /** En Android se entra con las cuentas de Google que ya están en el teléfono. */
+    SIN_CUENTA_DE_GOOGLE,
     OTRA,
 }
 
