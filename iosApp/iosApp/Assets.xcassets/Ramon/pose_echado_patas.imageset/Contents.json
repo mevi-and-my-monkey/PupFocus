@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "pose_echado_patas.png",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

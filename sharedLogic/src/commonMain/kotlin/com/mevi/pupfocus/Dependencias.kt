@@ -7,6 +7,7 @@ import com.mevi.pupfocus.casosdeuso.BorradoDeLaCuenta
 import com.mevi.pupfocus.casosdeuso.CambioDeAjustes
 import com.mevi.pupfocus.casosdeuso.ControlDelCiclo
 import com.mevi.pupfocus.casosdeuso.CopiaDelAvance
+import com.mevi.pupfocus.casosdeuso.EleccionDeEscena
 import com.mevi.pupfocus.casosdeuso.PrimerEncuentro
 import com.mevi.pupfocus.casosdeuso.RegistroDeSesiones
 import com.mevi.pupfocus.datos.AjustesEnAlmacen
@@ -20,6 +21,7 @@ import com.mevi.pupfocus.datos.PerfilEnAlmacen
 import com.mevi.pupfocus.datos.RachaEnAlmacen
 import com.mevi.pupfocus.datos.RinconEnAlmacen
 import com.mevi.pupfocus.datos.SesionesEnAlmacen
+import com.mevi.pupfocus.datos.TurnoEnAlmacen
 import com.mevi.pupfocus.dominio.avisos.ProgramadorDeAvisos
 import com.mevi.pupfocus.dominio.bloqueo.PantallaDeBloqueo
 import com.mevi.pupfocus.dominio.cuenta.ServicioDeCuentas
@@ -50,6 +52,7 @@ class Dependencias(
     private val perfiles = PerfilEnAlmacen(almacen)
     private val registro = RegistroDeSesiones(ciclos, sesiones, rachas, calendario)
     private val arreglo = ArregloDelRincon(rincones, registro)
+    private val escenas = EleccionDeEscena(TurnoEnAlmacen(almacen), arreglo)
 
     val control = ControlDelCiclo(ciclos, repositorioDeAjustes, registro, programador, bloqueo)
     private val cambio = CambioDeAjustes(repositorioDeAjustes, control)
@@ -61,10 +64,10 @@ class Dependencias(
         cuentas, enLaNube, CopiaHechaEnAlmacen(almacen), telefono, encuentro, control, calendario,
     )
     private val entrada = AccesoALaCuenta(cuentas, copia, encuentro)
-    private val borrado = BorradoDeLaCuenta(cuentas, enLaNube, copia, telefono, control)
+    private val borrado = BorradoDeLaCuenta(cuentas, enLaNube, copia, telefono, control, escenas)
 
     val pasos = PresentadorPasos(encuentro)
-    val inicio = PresentadorInicio(control, registro, cambio, encuentro)
+    val inicio = PresentadorInicio(control, registro, cambio, encuentro, escenas)
     val rincon = PresentadorRincon(arreglo, registro)
     val ropa = PresentadorRopa(arreglo)
     val progreso = PresentadorProgreso(registro, calendario)

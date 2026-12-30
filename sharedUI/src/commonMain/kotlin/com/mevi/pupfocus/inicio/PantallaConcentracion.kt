@@ -37,6 +37,7 @@ import androidx.compose.ui.zIndex
 import com.mevi.pupfocus.componentes.Letras
 import com.mevi.pupfocus.componentes.PanelInferior
 import com.mevi.pupfocus.componentes.Temporizador
+import com.mevi.pupfocus.dominio.escena.Fondo
 import com.mevi.pupfocus.momentos.HojaTerminarAntes
 import com.mevi.pupfocus.navegacion.Destino
 import com.mevi.pupfocus.presentacion.inicio.EstadoConcentracion
@@ -55,7 +56,8 @@ fun PantallaConcentracion(
 ) {
     var terminando by rememberSaveable { mutableStateOf(false) }
     Box(Modifier.fillMaxSize().background(Tema.colores.pared)) {
-        if (Tema.deNoche) Estrellas(Modifier.fillMaxSize())
+        // Las fugaces traen sus propias estrellas.
+        if (Tema.deNoche && estado.escena.deNoche != Fondo.ESTRELLAS_FUGACES) Estrellas(Modifier.fillMaxSize())
         Column(Modifier.fillMaxSize()) {
             Column(
                 // Por encima de Ramón: si no, TalkBack da por tapados los textos que caen en su imagen.
@@ -67,7 +69,7 @@ fun PantallaConcentracion(
                 Temporizador(estado.tiempo, Tema.colores.texto, TextAlign.Center)
                 EnQueVa(estado)
             }
-            EscenaDeRamon(Encuadre.CONCENTRACION, Modifier.weight(1f).fillMaxWidth())
+            EscenaDeLaSesion(estado.escena, estado.enPausa, Modifier.weight(1f).fillMaxWidth())
             PanelInferior(Destino.INICIO, alElegir) {
                 ControlesDelCiclo(estado.enPausa, alReiniciar, alPausarOContinuar, alSaltar = { terminando = true })
             }

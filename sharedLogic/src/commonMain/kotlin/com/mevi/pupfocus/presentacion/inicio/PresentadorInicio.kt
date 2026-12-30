@@ -2,6 +2,7 @@ package com.mevi.pupfocus.presentacion.inicio
 
 import com.mevi.pupfocus.casosdeuso.CambioDeAjustes
 import com.mevi.pupfocus.casosdeuso.ControlDelCiclo
+import com.mevi.pupfocus.casosdeuso.EleccionDeEscena
 import com.mevi.pupfocus.casosdeuso.PrimerEncuentro
 import com.mevi.pupfocus.casosdeuso.RegistroDeSesiones
 import com.mevi.pupfocus.dominio.ajustes.Ajustes
@@ -32,6 +33,7 @@ class PresentadorInicio(
     private val registro: RegistroDeSesiones,
     private val ajustes: CambioDeAjustes,
     private val encuentro: PrimerEncuentro,
+    private val escenas: EleccionDeEscena,
 ) {
     /** null mientras no elija: entonces es la del último ciclo. */
     private var elegida: Actividad? = null
@@ -139,6 +141,7 @@ class PresentadorInicio(
                 sesion = enQueSesionVa(ciclo, tramo),
                 enPausa = ciclo.enPausa,
                 sigueEn = ciclo.pausaHasta?.let { sigueSolaEn(it - ahora) },
+                escena = escenas.de(ciclo, tramo.sesion),
             )
             celebrada?.fin == tramo.inicio -> EstadoSesionCompleta(
                 premio = premioDe(registro.contadas())?.let { Premio(it.id, it.alGanarlo) },

@@ -8,10 +8,12 @@ import com.mevi.pupfocus.datos.AlmacenEnMemoria
 import com.mevi.pupfocus.dominio.ajustes.Ajustes
 import com.mevi.pupfocus.dominio.ciclo.Actividad
 import com.mevi.pupfocus.dominio.ciclo.MINUTO_MS
+import com.mevi.pupfocus.dominio.escena.Pose
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
+import kotlin.test.assertNotEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -78,6 +80,36 @@ class PresentadorInicioTest {
         inicio.pausarOContinuar(31 * MINUTO_MS)
         assertEquals("Sesión 2 de 4, en pausa", enCurso(40 * MINUTO_MS).sesion)
         assertNull(enCurso(40 * MINUTO_MS).sigueEn)
+    }
+
+    @Test
+    fun laEscenaNoCambiaEnTodaLaSesionYSiEnLaSiguiente() {
+        inicio.elegir(Actividad.LEER)
+        inicio.empezar(0)
+        val primera = enCurso(0).escena
+        assertEquals(Pose.LEE, primera.pose)
+        inicio.pausarOContinuar(10 * MINUTO_MS)
+        assertEquals(primera, enCurso(15 * MINUTO_MS).escena)
+        inicio.pausarOContinuar(20 * MINUTO_MS)
+        cerrarYAbrir()
+        assertEquals(primera, enCurso(21 * MINUTO_MS).escena)
+        inicio.reiniciar(22 * MINUTO_MS)
+        assertEquals(primera, enCurso(23 * MINUTO_MS).escena)
+        val segunda = enCurso(53 * MINUTO_MS).escena
+        assertEquals(Pose.DE_PASEO, segunda.pose)
+        assertNotEquals(primera.deDia, segunda.deDia)
+    }
+
+    @Test
+    fun alTerminarAntesYEmpezarOtraVezCambiaLaEscena() {
+        inicio.elegir(Actividad.LEER)
+        inicio.empezar(0)
+        val primera = enCurso(0).escena
+        inicio.terminar(MINUTO_MS)
+        inicio.empezar(2 * MINUTO_MS)
+        val otra = enCurso(2 * MINUTO_MS).escena
+        assertEquals(Pose.LEE_ECHADO, otra.pose)
+        assertNotEquals(primera.deDia, otra.deDia)
     }
 
     @Test

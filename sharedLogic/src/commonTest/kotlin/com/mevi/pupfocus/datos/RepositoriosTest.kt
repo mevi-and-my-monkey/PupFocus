@@ -4,6 +4,8 @@ import com.mevi.pupfocus.dominio.ajustes.Ajustes
 import com.mevi.pupfocus.dominio.ciclo.Actividad
 import com.mevi.pupfocus.dominio.ciclo.Ciclo
 import com.mevi.pupfocus.dominio.ciclo.planCiclo
+import com.mevi.pupfocus.dominio.escena.Pose
+import com.mevi.pupfocus.dominio.escena.Turno
 import com.mevi.pupfocus.dominio.premios.Prenda
 import com.mevi.pupfocus.dominio.premios.Racha
 import com.mevi.pupfocus.dominio.rincon.Rincon
@@ -19,11 +21,22 @@ class RepositoriosTest {
 
     @Test
     fun elCicloSeGuardaCompletoYSeBorra() {
-        val ciclo = Ciclo(planCiclo(5, 25, 5, 15, 4), 4, Actividad.TRABAJAR, pausadoEn = 99, pausaHasta = 120, vistoHasta = 80)
+        val ciclo = Ciclo(planCiclo(5, 25, 5, 15, 4), 4, Actividad.TRABAJAR, pausadoEn = 99, pausaHasta = 120, vistoHasta = 80, empezo = 3)
         ciclos.guardar(ciclo)
         assertEquals(ciclo, ciclos.leer())
         ciclos.guardar(null)
         assertNull(ciclos.leer())
+    }
+
+    @Test
+    fun elTurnoDeLaEscenaSeGuarda() {
+        val turnos = TurnoEnAlmacen(almacen)
+        assertNull(turnos.leer())
+        val turno = Turno(ciclo = 5, sesion = 2, numero = 7, compania = Pose.LEE, sorpresa = null)
+        turnos.guardar(turno)
+        assertEquals(turno, turnos.leer())
+        almacen.valores["turno"] = "{roto"
+        assertNull(turnos.leer())
     }
 
     @Test

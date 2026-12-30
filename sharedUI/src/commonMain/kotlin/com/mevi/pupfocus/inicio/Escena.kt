@@ -3,6 +3,7 @@ package com.mevi.pupfocus.inicio
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
@@ -11,6 +12,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -18,8 +23,20 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
+import com.mevi.pupfocus.dominio.escena.Escena
+import com.mevi.pupfocus.dominio.escena.Fondo
+import com.mevi.pupfocus.escena.ALTO_DEL_DISENO
+import com.mevi.pupfocus.escena.DONDE_EMPIEZA_EL_PANEL
+import com.mevi.pupfocus.escena.FondoVivo
+import com.mevi.pupfocus.escena.Luciernagas
+import com.mevi.pupfocus.escena.RamonEnPose
+import com.mevi.pupfocus.escena.segundosDeLaEscena
 import com.mevi.pupfocus.ramon.RamonSentado
+import com.mevi.pupfocus.ramon.esRamon
 import com.mevi.pupfocus.tema.Noche
 import com.mevi.pupfocus.tema.Tema
 
@@ -46,13 +63,52 @@ private val SillonBajoElPanel = 26.dp
 
 /** Sol o luna, sillón y Ramón. Todo se apoya abajo: en pantallas altas crece el espacio de arriba. */
 @Composable
-fun EscenaDeRamon(encuadre: Encuadre, modifier: Modifier = Modifier) {
+fun EscenaDeRamon(encuadre: Encuadre, modifier: Modifier = Modifier) =
+    EscenaConSillon(encuadre, modifier) { escala ->
+        RamonSentado(
+            Modifier
+                .wrapContentSize(Alignment.BottomCenter, unbounded = true)
+                .offset(x = encuadre.derecha.dp * escala, y = encuadre.bajoElPanel.dp * escala)
+                .width(encuadre.anchoDeRamon.dp * escala),
+        )
+    }
+
+/** La misma, con lo que le tocó a esta sesión. En pausa todo se detiene. */
+@Composable
+fun EscenaDeLaSesion(escena: Escena, enPausa: Boolean, modifier: Modifier = Modifier) {
+    val segundos = segundosDeLaEscena(enMarcha = !enPausa)
+    val fondo = if (Tema.deNoche) escena.deNoche else escena.deDia
+    val densidad = LocalDensity.current.density
+    var arriba by remember { mutableFloatStateOf(0f) }
+    EscenaConSillon(
+        Encuadre.CONCENTRACION,
+        modifier.esRamon().onGloballyPositioned { arriba = it.positionInRoot().y / densidad },
+        fondo = { FondoVivo(fondo, segundos, letras = { arriba }, Modifier.matchParentSize()) },
+    ) { escala ->
+        RamonEnPose(
+            escena.pose, segundos, enPausa, escala,
+            Modifier
+                .wrapContentSize(Alignment.BottomCenter, unbounded = true)
+                .offset(y = (ALTO_DEL_DISENO - DONDE_EMPIEZA_EL_PANEL).dp * escala),
+        )
+        if (fondo == Fondo.LUCIERNAGAS) Luciernagas(segundos, Modifier.matchParentSize())
+    }
+}
+
+@Composable
+private fun EscenaConSillon(
+    encuadre: Encuadre,
+    modifier: Modifier,
+    fondo: @Composable BoxScope.() -> Unit = {},
+    ramon: @Composable BoxScope.(escala: Float) -> Unit,
+) {
     BoxWithConstraints(modifier, contentAlignment = Alignment.BottomCenter) {
         val ancho = maxWidth
         val escala = (maxHeight.value / encuadre.alto).coerceIn(0f, 1f)
         if (encuadre.conAstro) {
             Astro(Modifier.offset(x = 113.dp * escala, y = (-210).dp * escala).requiredSize(74.dp * escala))
         }
+        fondo()
         Box(
             Modifier
                 .wrapContentSize(Alignment.BottomCenter, unbounded = true)
@@ -61,12 +117,7 @@ fun EscenaDeRamon(encuadre: Encuadre, modifier: Modifier = Modifier) {
                 .height(encuadre.sillon.dp * escala + SillonBajoElPanel)
                 .background(Tema.colores.verdeOscuro, RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp)),
         )
-        RamonSentado(
-            Modifier
-                .wrapContentSize(Alignment.BottomCenter, unbounded = true)
-                .offset(x = encuadre.derecha.dp * escala, y = encuadre.bajoElPanel.dp * escala)
-                .width(encuadre.anchoDeRamon.dp * escala),
-        )
+        ramon(escala)
     }
 }
 

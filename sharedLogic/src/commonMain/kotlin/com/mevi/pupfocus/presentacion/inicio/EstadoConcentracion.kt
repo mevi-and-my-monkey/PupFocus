@@ -1,6 +1,7 @@
 package com.mevi.pupfocus.presentacion.inicio
 
 import com.mevi.pupfocus.dominio.ciclo.MINUTO_MS
+import com.mevi.pupfocus.dominio.escena.Escena
 import com.mevi.pupfocus.presentacion.texto.Tiempo
 import com.mevi.pupfocus.presentacion.texto.contar
 import com.mevi.pupfocus.presentacion.texto.entreHaciaArriba
@@ -18,6 +19,7 @@ data class EstadoConcentracion(
     val sigueEn: Tiempo?,
     val alTerminarAntes: String,
     val enPausa: Boolean,
+    val escena: Escena,
 ) : EstadoInicio
 
 fun estadoConcentracion(
@@ -27,6 +29,7 @@ fun estadoConcentracion(
     sesion: String,
     enPausa: Boolean = false,
     sigueEn: Tiempo? = null,
+    escena: Escena = Escena(),
 ): EstadoConcentracion {
     val minutos = faltanMs.entreHaciaArriba(MINUTO_MS)
     val teFaltan = if (minutos == 1L) "Te falta" else "Te faltan"
@@ -38,5 +41,6 @@ fun estadoConcentracion(
         sigueEn = sigueEn,
         alTerminarAntes = "$teFaltan ${contar(minutos, "minuto")}. Ramón puede esperarte si necesitas una pausa.",
         enPausa = enPausa,
+        escena = escena,
     )
 }

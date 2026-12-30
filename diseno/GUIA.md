@@ -213,6 +213,19 @@ El diseño está hecho a 320 × 700 dp. En pantallas más grandes crece el espac
 
 Si el teléfono tiene activado “reducir movimiento”, Ramón se queda quieto.
 
+### Poses y fondos al concentrarse
+
+En cada sesión cambia lo que hace Ramón y lo que pasa detrás. La regla vive en `Turno.kt`, en `sharedLogic`.
+
+- Sesiones 1, 3, 5…: acompaña la actividad. Leer alterna `LEE` y `LEE_ECHADO`; Trabajar es `TRABAJA` y Estudiar, `ESTUDIA`.
+- Sesiones 2, 4, 6…: una sorpresa, en este orden y sin repetir hasta que salen todas: `DE_PASEO`, `MUSICA`, `SE_ASOMA`, `MARIPOSA`, `MIRA_EL_CIELO`, `JUEGA`, `PANZA_ARRIBA`, `CURIOSO`.
+- Fondo de día: nubes, hojas, pajaritos, lluvia. De noche: estrellas fugaces, luciérnagas, nubes, hojas, lluvia.
+- No cambia a media sesión, ni al pausar, reiniciar o cerrar la app. Al empezar otra, sí.
+- Con el gorro puesto no salen las poses con audífonos (`MUSICA` y `PANZA_ARRIBA`).
+- En pausa todo se detiene donde va y después sigue desde ahí. Con “reducir movimiento” se ve la escena completa, pero quieta.
+- Detrás de los textos, las hojas y la lluvia casi se borran, para que siempre se lean.
+- Se mueve a unos 30 cuadros por segundo, para cuidar la batería.
+
 ## Datos y cuenta
 
 El teléfono es la fuente principal y la app funciona completa sin cuenta ni internet. La cuenta solo guarda una copia.
@@ -221,6 +234,7 @@ El teléfono es la fuente principal y la app funciona completa sin cuenta ni int
 | --- | --- |
 | Sesión hecha | Identificador único, actividad, inicio, fin, minutos y si cuenta |
 | Ciclo en curso | El plan completo y, si está en pausa, la hora de la pausa |
+| Pose y fondo de la sesión | Lo que tocó en esta sesión y la última pose de cada tipo, para no repetirla |
 | Racha | Días y último día con sesión |
 | Rincón y ropa | Qué objetos están puestos; lo ganado se calcula con las sesiones y la racha |
 | Ajustes | Minutos, sesiones por ciclo, inicio automático, ladridos, avisos y modo noche |
@@ -228,7 +242,7 @@ El teléfono es la fuente principal y la app funciona completa sin cuenta ni int
 
 Al crear la cuenta se sube lo que ya había en el teléfono. Al entrar en otro teléfono se juntan las sesiones por su identificador, sin borrar las de ninguno.
 
-- Las cuentas y la copia van en Firebase. El ciclo en curso y el permiso de avisos no se copian: son de cada teléfono.
+- Las cuentas y la copia van en Firebase. El ciclo en curso, la pose de la sesión y el permiso de avisos no se copian: son de cada teléfono.
 - Lo que la persona elige (nombre, rincón, ropa y ajustes) se queda como en la cuenta, salvo lo que cambió en ese teléfono después de la última copia.
 - Las sesiones que esperan respuesta en “Al volver” se copian cuando ya la tienen.
 - Cerrar sesión deja todo en el teléfono; solo se detiene la copia.
@@ -288,7 +302,7 @@ Escena de 320 x 336 dp. `lugar_*` y `objeto_*` tienen ese tamaño. Orden, de atr
 | Cocina | refri, reloj, repisa, mesita, croquetas, plato | `sentado` 72, 20, 170 |
 | Patio | luces, casita, macetas, alberca, pelota, hueso | `celebra` 66, 20, 170 |
 
-`duerme`, `celebra` y `saluda` son imágenes fijas: la ropa por capas solo existe en la pose sentada.
+`duerme`, `celebra` y `saluda` son imágenes fijas: la ropa por capas existe sentado y en las poses al concentrarse.
 
 De noche, Ramón se muestra con 90 % de brillo.
 
@@ -306,6 +320,14 @@ De noche, Ramón se muestra con 90 % de brillo.
 | Duerme, 4.8 s | `duerme` | Escala 1 → 1.012 × 1.03 a la mitad → 1 |
 | Celebra, 3 s | Todas | 5 y 25 %: escala 1.04 × 0.95; 13 y 33 %: sube 22 y escala 0.98 × 1.03; 20 y 40 %: baja y escala 1.03 × 0.97; desde 44 %: quieto |
 
+## Poses al concentrarse
+
+Son capas que se acomodan sobre un lienzo de 320 x 640 dp; los botones empiezan a los 528. Las medidas y los movimientos de cada capa están en `Poses.kt` (Android) y `Poses.swift` (iPhone), con los mismos números: si cambia uno, cambia el otro. Los fondos se dibujan en `Fondos.kt` y `Fondos.swift`, sin imágenes.
+
+- La cabeza es siempre `ropa_cabeza` con sus párpados y su ropa, y gira desde el cuello (46 %, 62 %). La prenda del cuello no gira.
+- La cola es siempre `cola_sentado`, a otro tamaño y ángulo.
+- De espaldas, cada prenda tiene su imagen: `pose_espaldas_paliacate`, `_corbata`, `_capa` y `_gorro`. Los lentes no se ven.
+
 ## Imágenes, letras y colores
 
 Los nombres son iguales en Android (`Res.drawable.ramon_sentado`) y iPhone (`Image(.ramonSentado)`).
@@ -313,6 +335,8 @@ Los nombres son iguales en Android (`Res.drawable.ramon_sentado`) y iPhone (`Ima
 | Grupo | Uso |
 | --- | --- |
 | `ramon_*` | Ramón y sus capas |
+| `pose_*` | El cuerpo de Ramón en las poses al concentrarse |
+| `con_*` | Lo que usa al concentrarse: libro, computadora, taza, notas, pelota y mariposa |
 | `lugar_*_dia`, `lugar_*_noche` | Fondo de cada lugar |
 | `objeto_*` | Objeto dentro de la escena |
 | `mini_*` | Miniatura del objeto o la ropa en los botones |

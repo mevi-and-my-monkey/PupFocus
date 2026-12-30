@@ -13,18 +13,23 @@ struct PantallaConcentracion: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            encabezado
-            Temporizador(tiempo: estado.tiempo)
-                .foregroundStyle(Color(.texto))
-                .padding(.horizontal, 24)
-            enQueVa
-            EscenaDeRamon(encuadre: .concentracion)
+            // Por encima de lo que se mueve en el fondo.
+            Group {
+                encabezado
+                Temporizador(tiempo: estado.tiempo)
+                    .foregroundStyle(Color(.texto))
+                    .padding(.horizontal, 24)
+                enQueVa
+            }
+            .zIndex(1)
+            EscenaDeLaSesion(escena: estado.escena, enPausa: estado.enPausa)
             controles
         }
         .background {
             ZStack {
                 Color(.pared)
-                if modo == .dark { Estrellas() }
+                // Las fugaces traen sus propias estrellas.
+                if modo == .dark, estado.escena.deNoche != .estrellasFugaces { Estrellas() }
             }
             .ignoresSafeArea()
         }
@@ -127,6 +132,7 @@ private struct BotonRedondo: View {
 
 private extension EstadoConcentracion {
     static let muestra = EstadoConcentracionKt.estadoConcentracion(
-        nombre: "Sam", diasDeRacha: 5, faltanMs: 1_067_000, sesion: "Sesión 2 de 4", enPausa: false, sigueEn: nil
+        nombre: "Sam", diasDeRacha: 5, faltanMs: 1_067_000, sesion: "Sesión 2 de 4", enPausa: false, sigueEn: nil,
+        escena: Escena(pose: .lee, deDia: .hojas, deNoche: .luciernagas)
     )
 }

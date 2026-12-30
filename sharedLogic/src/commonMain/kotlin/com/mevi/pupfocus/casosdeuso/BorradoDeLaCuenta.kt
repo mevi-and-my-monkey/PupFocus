@@ -14,6 +14,7 @@ class BorradoDeLaCuenta(
     private val copia: CopiaDelAvance,
     private val telefono: AvanceDelTelefono,
     private val control: ControlDelCiclo,
+    private val escenas: EleccionDeEscena,
 ) {
     fun borrar(ahora: Long, alTerminar: (Falla?) -> Unit) {
         val cuenta = cuentas.actual() ?: return alTerminar(null)
@@ -38,6 +39,7 @@ class BorradoDeLaCuenta(
     private fun borrarElTelefono(ahora: Long) {
         copia.olvidar()
         control.olvidar(ahora)
+        escenas.olvidar()
         telefono.borrar()
     }
 }

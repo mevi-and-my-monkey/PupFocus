@@ -5,6 +5,7 @@ enum class Actividad { ESTUDIAR, TRABAJAR, LEER }
 /**
  * El ciclo que está en curso. Con pausadoEn, el tiempo está detenido a esa hora; con pausaHasta, sigue solo.
  * Las sesiones que terminaron después de vistoHasta todavía no se anotan.
+ * empezo lo distingue de los demás: no cambia aunque las pausas recorran el plan.
  */
 data class Ciclo(
     val plan: List<Tramo>,
@@ -13,6 +14,7 @@ data class Ciclo(
     val pausadoEn: Long? = null,
     val pausaHasta: Long? = null,
     val vistoHasta: Long = plan.firstOrNull()?.inicio ?: 0,
+    val empezo: Long = plan.firstOrNull()?.inicio ?: 0,
 )
 
 val Ciclo.enPausa: Boolean get() = pausadoEn != null

@@ -30,13 +30,14 @@ private data class CicloGuardado(
     val pausadoEn: Long? = null,
     val pausaHasta: Long? = null,
     val vistoHasta: Long? = null,
+    val empezo: Long? = null,
     val plan: List<TramoGuardado>,
 )
 
 @Serializable
 private data class TramoGuardado(val fase: String, val sesion: Int, val inicio: Long, val fin: Long)
 
-/** Un ciclo guardado antes de anotar sesiones no trae vistoHasta: se cuenta desde su inicio. */
+/** Un ciclo guardado por una versión anterior puede no traer vistoHasta ni empezo: se cuentan desde su inicio. */
 private fun CicloGuardado.aCiclo(): Ciclo {
     val ciclo = Ciclo(
         plan = plan.map { Tramo(Fase.valueOf(it.fase), it.sesion, it.inicio, it.fin) },
@@ -45,7 +46,7 @@ private fun CicloGuardado.aCiclo(): Ciclo {
         pausadoEn = pausadoEn,
         pausaHasta = pausaHasta,
     )
-    return if (vistoHasta == null) ciclo else ciclo.copy(vistoHasta = vistoHasta)
+    return ciclo.copy(vistoHasta = vistoHasta ?: ciclo.vistoHasta, empezo = empezo ?: ciclo.empezo)
 }
 
 private fun Ciclo.aGuardado() = CicloGuardado(
@@ -54,5 +55,6 @@ private fun Ciclo.aGuardado() = CicloGuardado(
     pausadoEn = pausadoEn,
     pausaHasta = pausaHasta,
     vistoHasta = vistoHasta,
+    empezo = empezo,
     plan = plan.map { TramoGuardado(it.fase.name, it.sesion, it.inicio, it.fin) },
 )

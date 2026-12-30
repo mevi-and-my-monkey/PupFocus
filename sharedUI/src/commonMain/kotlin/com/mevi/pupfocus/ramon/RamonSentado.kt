@@ -86,12 +86,12 @@ internal fun Modifier.esRamon(): Modifier = semantics {
 }
 
 @Composable
-internal fun Capa(imagen: DrawableResource, modifier: Modifier = Modifier) {
+internal fun Capa(imagen: DrawableResource, modifier: Modifier = Modifier, tinte: ColorFilter? = null) {
     Image(
         painter = painterResource(imagen),
         contentDescription = null,
         modifier = modifier.fillMaxSize(),
-        colorFilter = if (Tema.deNoche) BrilloDeNoche else null,
+        colorFilter = tinte ?: if (Tema.deNoche) BrilloDeNoche else null,
     )
 }
 

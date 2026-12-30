@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "pose_panza_pata1.png",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}
