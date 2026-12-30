@@ -2,6 +2,15 @@
 .gradle/
 build/
 
+# Kotlin
+.kotlin/
+
+# macOS
+.DS_Store
+
+# Xcode
+xcuserdata/
+
 # Local configuration file (sdk path, etc)
 local.properties
 
