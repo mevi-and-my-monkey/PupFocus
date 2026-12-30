@@ -8,7 +8,9 @@ final class ModeloInicio {
     private(set) var estado: any EstadoInicio
     /// Cambia con cada acción, para volver a calcular cuánto falta para el siguiente cambio.
     private(set) var acciones = 0
-    /// Cambia cuando se anota una sesión, porque también cambian el rincón y el progreso.
+    /// Cambia cuando se anota una sesión: es momento de copiarla a la cuenta.
+    private(set) var anotadas = 0
+    /// Cambia con cada sesión y con lo que llega de la cuenta, porque también cambian el rincón y el progreso.
     private(set) var novedades = 0
     private let presentador: PresentadorInicio
     private let permiso: PermisoDeAvisos
@@ -26,6 +28,12 @@ final class ModeloInicio {
         acciones += 1
     }
 
+    /// Cambió lo guardado en el teléfono: todo se vuelve a leer.
+    func volverALeer() {
+        novedades += 1
+        hacer { _, _ in }
+    }
+
     /// Sin permiso del teléfono la sesión empieza igual.
     func aceptarAvisos() async {
         await permiso.pedir()
@@ -36,7 +44,10 @@ final class ModeloInicio {
     func seguirElReloj() async {
         while !Task.isCancelled {
             let ahora = RelojKt.horaDelTelefono()
-            if presentador.alPasarElTiempo(ahora: ahora) { novedades += 1 }
+            if presentador.alPasarElTiempo(ahora: ahora) {
+                anotadas += 1
+                novedades += 1
+            }
             estado = presentador.estado(ahora: ahora)
             try? await Task.sleep(for: .milliseconds(presentador.esperaHastaElCambio(ahora: ahora)))
         }

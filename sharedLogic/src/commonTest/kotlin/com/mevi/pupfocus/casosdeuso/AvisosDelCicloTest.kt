@@ -1,6 +1,6 @@
 package com.mevi.pupfocus.casosdeuso
 
-import com.mevi.pupfocus.Dependencias
+import com.mevi.pupfocus.dependenciasDePrueba
 import com.mevi.pupfocus.datos.AjustesEnAlmacen
 import com.mevi.pupfocus.datos.AlmacenEnMemoria
 import com.mevi.pupfocus.dominio.ajustes.Ajustes
@@ -21,7 +21,7 @@ import kotlin.test.assertTrue
 class AvisosDelCicloTest {
     private val almacen = AlmacenEnMemoria()
     private val programador = ProgramadorDePrueba()
-    private val control = Dependencias(almacen, programador, BloqueoDePrueba()).control
+    private val control = dependenciasDePrueba(almacen, programador, BloqueoDePrueba()).control
 
     init {
         AjustesEnAlmacen(almacen).guardar(Ajustes(avisos = true))

@@ -1,7 +1,8 @@
 import SwiftUI
 
-/// "Crear cuenta" e "Iniciar sesión" llegan en la fase 8.
 struct PantallaBienvenida: View {
+    let alCrearCuenta: () -> Void
+    let alIniciarSesion: () -> Void
     let alEmpezar: () -> Void
 
     var body: some View {
@@ -15,11 +16,20 @@ struct PantallaBienvenida: View {
             .padding(.horizontal, 24)
             .padding(.top, 12)
             RamonEnSuCirculo.bienvenida.padding(.top, 12)
-            BotonPrincipal(texto: "Empezar sin cuenta", accion: alEmpezar)
-                .padding(.horizontal, 24)
-                .padding(.top, 20)
-                .padding(.bottom, 16)
-                .panelInferior()
+            VStack(spacing: 10) {
+                BotonPrincipal(texto: "Crear cuenta", accion: alCrearCuenta)
+                Button(action: alIniciarSesion) {
+                    LetraDeBoton(texto: "Iniciar sesión").frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.bordered)
+                .controlSize(.extraLarge)
+                .tint(Color(.crema))
+                BotonDeTexto(texto: "Empezar sin cuenta", accion: alEmpezar)
+            }
+            .padding(.horizontal, 24)
+            .padding(.top, 20)
+            .padding(.bottom, 8)
+            .panelInferior()
         }
         .background(Color(.pared).ignoresSafeArea())
     }
@@ -39,5 +49,5 @@ struct TituloDePaso: View {
     }
 }
 
-#Preview("Día") { PantallaBienvenida {} }
-#Preview("Noche") { PantallaBienvenida {}.preferredColorScheme(.dark) }
+#Preview("Día") { PantallaBienvenida(alCrearCuenta: {}, alIniciarSesion: {}, alEmpezar: {}) }
+#Preview("Noche") { PantallaBienvenida(alCrearCuenta: {}, alIniciarSesion: {}, alEmpezar: {}).preferredColorScheme(.dark) }

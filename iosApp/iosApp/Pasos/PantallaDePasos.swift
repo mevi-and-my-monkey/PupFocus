@@ -34,6 +34,7 @@ struct PantallaDePasos: View {
             }
         }
         .background(Color(.pared).ignoresSafeArea())
+        .onAppear { nombre = estado.nombre }
         .onChange(of: pagina) { if pagina != estado.paso { alIrA(pagina) } }
         .onChange(of: estado.paso, initial: true) {
             if estado.paso != .casa { escribiendo = false }

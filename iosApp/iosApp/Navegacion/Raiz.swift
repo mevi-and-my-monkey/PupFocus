@@ -12,6 +12,8 @@ struct Raiz: View {
     @Environment(\.colorScheme) private var modo
     @State private var pasos: Modelo<PresentadorPasos, EstadoPasos>
     @State private var ajustes: ModeloAjustes
+    @State private var cuenta: ModeloCuenta
+    @State private var acceso: Modelo<PresentadorAcceso, EstadoAcceso>
 
     init(
         dependencias: Dependencias, inicio: ModeloInicio, permiso: PermisoDeAvisos, alVerInicio: @escaping (Bool) -> Void
@@ -21,6 +23,8 @@ struct Raiz: View {
         self.permiso = permiso
         self.alVerInicio = alVerInicio
         _pasos = State(initialValue: Modelo(dependencias.pasos) { p, _ in p.estado() })
+        _cuenta = State(initialValue: Modelo(dependencias.cuenta) { p, ahora in p.estado(ahora: ahora) })
+        _acceso = State(initialValue: Modelo(dependencias.acceso) { p, _ in p.estado() })
         _ajustes = State(initialValue: Modelo(dependencias.ajustes) { p, _ in
             p.estado(avisosPermitidos: permiso.concedido, telefonoDeNoche: telefonoDeNoche())
         })
@@ -30,19 +34,36 @@ struct Raiz: View {
         Group {
             if pasos.estado.terminados {
                 PantallaPrincipal(dependencias: dependencias, inicio: inicio, alVerInicio: alVerInicio) {
-                    AjustesDeLaApp(modelo: ajustes, inicio: inicio, permiso: permiso)
+                    AjustesDeLaApp(
+                        modelo: ajustes, inicio: inicio, permiso: permiso, cuenta: cuenta, acceso: acceso
+                    ) {
+                        pasos.hacer { $0.volverAEmpezar() }
+                        inicio.volverALeer()
+                    }
                 }
             } else {
-                PrimerosPasos(modelo: pasos)
+                PrimerosPasos(modelo: pasos, acceso: acceso, alEntrar: inicio.volverALeer)
             }
         }
         .preferredColorScheme(ajustes.estado.sigueAlTelefono ? nil : ajustes.estado.modoNoche ? .dark : .light)
         .alDia(ajustes, novedades: inicio.acciones)
+        .alDia(pasos, novedades: inicio.novedades)
+        .alDia(cuenta, novedades: inicio.novedades)
+        // La copia se hace al abrir la app y con cada sesión que se anota.
+        .task(id: MomentoDeCopiar(abierta: fase == .active, anotadas: inicio.anotadas)) {
+            guard fase == .active else { return }
+            cuenta.hacer { $0.guardarCopia(ahora: RelojKt.horaDelTelefono(), alTerminar: inicio.volverALeer) }
+        }
         .onChange(of: modo) { ajustes.refrescar() }
         .onChange(of: permiso.concedido) { ajustes.refrescar() }
         // El permiso se puede cambiar en los ajustes del teléfono.
         .task(id: fase) { if fase == .active { await permiso.actualizar() } }
     }
+}
+
+private struct MomentoDeCopiar: Equatable {
+    let abierta: Bool
+    let anotadas: Int
 }
 
 /// El modo del teléfono, aunque la app se vea en el otro.

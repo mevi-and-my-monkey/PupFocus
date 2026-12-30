@@ -27,7 +27,7 @@ class SesionesEnAlmacen(private val almacen: Almacen) : RepositorioDeSesiones {
 }
 
 @Serializable
-private data class SesionGuardada(
+internal data class SesionGuardada(
     val id: String,
     val actividad: String,
     val inicio: Long,
@@ -37,8 +37,8 @@ private data class SesionGuardada(
     val cierraCiclo: Boolean = false,
 )
 
-private fun SesionGuardada.aSesion() =
+internal fun SesionGuardada.aSesion() =
     SesionHecha(id, Actividad.valueOf(actividad), inicio, fin, minutos, cuenta, cierraCiclo)
 
-private fun SesionHecha.aGuardada() =
+internal fun SesionHecha.aGuardada() =
     SesionGuardada(id, actividad.name, inicio, fin, minutos, cuenta, cierraCiclo)

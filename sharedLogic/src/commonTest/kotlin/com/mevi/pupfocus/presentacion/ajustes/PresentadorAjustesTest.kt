@@ -1,6 +1,6 @@
 package com.mevi.pupfocus.presentacion.ajustes
 
-import com.mevi.pupfocus.Dependencias
+import com.mevi.pupfocus.dependenciasDePrueba
 import com.mevi.pupfocus.casosdeuso.BloqueoDePrueba
 import com.mevi.pupfocus.casosdeuso.ProgramadorDePrueba
 import com.mevi.pupfocus.datos.AlmacenEnMemoria
@@ -16,7 +16,7 @@ import kotlin.test.assertTrue
 class PresentadorAjustesTest {
     private val programador = ProgramadorDePrueba()
     private val almacen = AlmacenEnMemoria()
-    private val app = Dependencias(almacen, programador, BloqueoDePrueba())
+    private val app = dependenciasDePrueba(almacen, programador, BloqueoDePrueba())
     private val ajustes = app.ajustes
 
     private fun estado(permitidos: Boolean = true, deNoche: Boolean = false) = ajustes.estado(permitidos, deNoche)
@@ -105,7 +105,7 @@ class PresentadorAjustesTest {
         ajustes.ladrar(false, ahora = 0)
         ajustes.ponerModoNoche(true, telefonoDeNoche = false)
         ajustes.sumar(Medida.SESIONES)
-        assertEquals(estado(), Dependencias(almacen, programador, BloqueoDePrueba()).ajustes.estado(true, false))
+        assertEquals(estado(), dependenciasDePrueba(almacen, programador, BloqueoDePrueba()).ajustes.estado(true, false))
         assertFalse(estado().empiezaSolo || estado().ladridos)
     }
 }

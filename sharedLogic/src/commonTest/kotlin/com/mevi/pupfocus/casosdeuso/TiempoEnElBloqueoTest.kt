@@ -1,6 +1,6 @@
 package com.mevi.pupfocus.casosdeuso
 
-import com.mevi.pupfocus.Dependencias
+import com.mevi.pupfocus.dependenciasDePrueba
 import com.mevi.pupfocus.datos.AjustesEnAlmacen
 import com.mevi.pupfocus.datos.AlmacenEnMemoria
 import com.mevi.pupfocus.dominio.ajustes.Ajustes
@@ -24,7 +24,7 @@ import kotlin.test.assertTrue
 class TiempoEnElBloqueoTest {
     private val almacen = AlmacenEnMemoria()
     private val bloqueo = BloqueoDePrueba()
-    private val app = Dependencias(almacen, ProgramadorDePrueba(), bloqueo)
+    private val app = dependenciasDePrueba(almacen, ProgramadorDePrueba(), bloqueo)
     private val control = app.control
 
     private fun empezar(avisos: Boolean = true) {

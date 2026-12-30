@@ -15,8 +15,6 @@ import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.TextAutoSize
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -25,10 +23,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.autofill.ContentType
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -37,6 +35,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mevi.pupfocus.componentes.BotonPrincipal
+import com.mevi.pupfocus.componentes.Campo
 import com.mevi.pupfocus.componentes.Enlace
 import com.mevi.pupfocus.componentes.Titulo
 import com.mevi.pupfocus.dominio.premios.Lugar
@@ -109,10 +108,10 @@ private fun RowScope.Bloque(texto: String, color: Color, peso: Float) = Box(
     )
 }
 
-/** alTerminar recibe el nombre, que puede ir vacío. */
+/** conocido es el nombre que ya se sabe. alTerminar recibe el que se escriba, que puede ir vacío. */
 @Composable
-internal fun PasoDeLaCasa(casa: Habitacion, alTerminar: (String) -> Unit) {
-    var nombre by rememberSaveable { mutableStateOf("") }
+internal fun PasoDeLaCasa(casa: Habitacion, conocido: String, alTerminar: (String) -> Unit) {
+    var nombre by rememberSaveable { mutableStateOf(conocido) }
     PantallaDePaso(
         encabezado = { Titulo("Cada sesión llena su casa", tamano = 32.sp) },
         escena = { EscenaDelLugar(casa, it.fillMaxWidth()) },
@@ -128,43 +127,21 @@ internal fun PasoDeLaCasa(casa: Habitacion, alTerminar: (String) -> Unit) {
                 fontWeight = FontWeight.ExtraBold,
                 fontSize = 16.sp,
             )
-            CampoDeNombre(nombre, alEscribir = { nombre = it }, alTerminar = { alTerminar(nombre) })
+            Campo(
+                etiqueta = PREGUNTA,
+                valor = nombre,
+                alEscribir = { nombre = it },
+                ayuda = "Tu nombre",
+                tipo = ContentType.PersonFirstName,
+                teclado = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Done),
+                alTerminar = KeyboardActions(onDone = { alTerminar(nombre) }),
+            )
         }
         BotonPrincipal("Listo", alTocar = { alTerminar(nombre) })
     }
 }
 
 private const val PREGUNTA = "¿Cómo te llamas?"
-
-@Composable
-private fun CampoDeNombre(nombre: String, alEscribir: (String) -> Unit, alTerminar: () -> Unit) {
-    val letra = TextStyle(fontFamily = Tema.letras.texto, fontWeight = FontWeight.Medium, fontSize = 17.sp)
-    val orilla = if (Tema.deNoche) Crema else Tinta
-    OutlinedTextField(
-        value = nombre,
-        onValueChange = alEscribir,
-        modifier = Modifier.fillMaxWidth().semantics { contentDescription = PREGUNTA },
-        textStyle = letra,
-        placeholder = { Text("Tu nombre", style = letra) },
-        singleLine = true,
-        shape = RoundedCornerShape(14.dp),
-        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Done),
-        keyboardActions = KeyboardActions(onDone = { alTerminar() }),
-        colors = OutlinedTextFieldDefaults.colors(
-            focusedTextColor = Tinta,
-            unfocusedTextColor = Tinta,
-            cursorColor = Tinta,
-            focusedContainerColor = Color.White,
-            unfocusedContainerColor = Color.White,
-            focusedBorderColor = orilla,
-            unfocusedBorderColor = orilla,
-            focusedPlaceholderColor = GrisDeAyuda,
-            unfocusedPlaceholderColor = GrisDeAyuda,
-        ),
-    )
-}
-
-private val GrisDeAyuda = Color(0xFF757575)
 
 @Composable
 private fun Botones(alSeguir: () -> Unit, alSaltar: () -> Unit) = Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -178,4 +155,4 @@ private fun Ramon() = PupFocusTema(deNoche = false) { PasoDeRamon({}, {}) }
 
 @Preview
 @Composable
-private fun Casa() = PupFocusTema(deNoche = true) { PasoDeLaCasa(Habitacion(Lugar.SALA, listOf("tapete", "cojin"))) {} }
+private fun Casa() = PupFocusTema(deNoche = true) { PasoDeLaCasa(Habitacion(Lugar.SALA, listOf("tapete", "cojin")), conocido = "") {} }

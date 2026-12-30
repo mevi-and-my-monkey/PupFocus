@@ -98,6 +98,14 @@ class ControlDelCiclo(
     /** Se llama al cambiar de tramo con la app cerrada, si el teléfono lo permite. */
     fun actualizarBloqueo(ahora: Long) = mostrarEnBloqueo(enCurso(ahora), ahora)
 
+    /** Anota las sesiones que ya terminaron. */
+    fun ponerAlDia(ahora: Long) {
+        registro.ponerAlDia(ahora)
+    }
+
+    /** Quita el ciclo, aunque ya haya terminado, junto con sus avisos. */
+    fun olvidar(ahora: Long) = guardar(null, ahora)
+
     /** Los teléfonos borran los avisos al reiniciarse o al forzar el cierre: aquí se vuelven a poner. */
     fun reprogramarAvisos(ahora: Long) = programarAvisos(enCurso(ahora), ahora)
 

@@ -14,7 +14,7 @@ Las reglas y los datos se escriben una sola vez en `sharedLogic`. Las pantallas 
 | Programar y cancelar avisos | AlarmManager | UNUserNotificationCenter |
 | Tiempo en la pantalla de bloqueo | Notificación con contador | Live Activity |
 | Entrar con Google | Sí | Sí |
-| Entrar con Apple | No | Sí |
+| Entrar con Apple | Después | Después |
 | Imágenes y letras | `composeResources` | Catálogo de Xcode y carpeta `Fonts` |
 | Colores | `Colores.kt` | Catálogo de Xcode, con día y noche |
 
@@ -226,6 +226,11 @@ El teléfono es la fuente principal y la app funciona completa sin cuenta ni int
 
 Al crear la cuenta se sube lo que ya había en el teléfono. Al entrar en otro teléfono se juntan las sesiones por su identificador, sin borrar las de ninguno.
 
+- Las cuentas y la copia van en Firebase. El ciclo en curso y el permiso de avisos no se copian: son de cada teléfono.
+- Lo que la persona elige (nombre, rincón, ropa y ajustes) se queda como en la cuenta, salvo lo que cambió en ese teléfono después de la última copia.
+- Las sesiones que esperan respuesta en “Al volver” se copian cuando ya la tienen.
+- Cerrar sesión deja todo en el teléfono; solo se detiene la copia.
+
 ### Accesos
 
 | Acceso | iPhone | Android |
@@ -233,9 +238,11 @@ Al crear la cuenta se sube lo que ya había en el teléfono. Al entrar en otro t
 | Sin cuenta | Sí | Sí |
 | Correo y contraseña | Sí | Sí |
 | Google | Sí | Sí |
-| Apple | Sí | No |
+| Apple | Después | Después |
 
 - La contraseña se escribe dos veces al crear la cuenta y lleva mínimo 8 caracteres. Nunca se guarda en el teléfono: la recibe el servicio de cuentas.
+- “¿Olvidaste tu contraseña?” manda un correo de Firebase con un enlace para cambiarla.
+- “Continuar con Apple” está oculto en las dos apps hasta tener la cuenta de desarrollador de Apple. Se prende en `ACCESOS`, en `Cuenta.kt`. Primero se publica en Play Store.
 - Si la app ofrece Google en iPhone, Apple pide otra opción que cuide la privacidad, como Entrar con Apple ([regla 4.8](https://developer.apple.com/app-store/review/guidelines/)).
 - La cuenta debe poder [borrarse desde la app](https://developer.apple.com/help/app-review/guideline-reference/5-1-1-account-deletion/). El borrado es completo: cuenta, copia y datos del teléfono.
 
@@ -254,9 +261,9 @@ La cuenta va al final: la app ya sirve sin ella, y así se puede probar antes co
 
 ## Por decidir
 
-- [ ] ¿Qué servicio guardará las cuentas y la copia?
-- [ ] ¿Cómo se recupera una contraseña olvidada? Hoy el diseño no manda correos.
-- [ ] ¿Cómo entra en Android quien creó su cuenta con Apple?
+- [x] ¿Qué servicio guardará las cuentas y la copia? Firebase.
+- [x] ¿Cómo se recupera una contraseña olvidada? Con el correo de Firebase.
+- [x] ¿Cómo entra en Android quien creó su cuenta con Apple? También con Apple, cuando se prenda.
 - [ ] ¿Se graban los ladridos y el bostezo de Ramón?
 - [ ] ¿Cómo se ganan “Sus retratos” en Progreso?
 

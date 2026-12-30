@@ -1,8 +1,12 @@
 import SharedLogic
 import SwiftUI
 
-struct PantallaAjustes: View {
+struct PantallaAjustes<Cuenta: View>: View {
     let estado: EstadoAjustes
+    let cuenta: any EstadoCuenta
+    let alEntrar: () -> Void
+    /// Lo que se abre al tocar la cuenta.
+    let tuCuenta: Cuenta
     let alRestar: (Medida) -> Void
     let alSumar: (Medida) -> Void
     let alEmpezarSolo: (Bool) -> Void
@@ -12,17 +16,7 @@ struct PantallaAjustes: View {
 
     var body: some View {
         Form {
-            // El botón para entrar llega con la cuenta, en la fase 8.
-            Section {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Estás sin cuenta").font(.headline)
-                    Text("Tu avance vive solo en este teléfono.").font(.subheadline)
-                }
-                .foregroundStyle(Color(.crema))
-                .padding(.vertical, 6)
-                .accessibilityElement(children: .combine)
-            }
-            .listRowBackground(Color(.verde))
+            SeccionDeCuenta(estado: cuenta, alEntrar: alEntrar, destino: tuCuenta)
 
             Section {
                 ForEach(estado.medidas, id: \.medida) { medida in
@@ -44,6 +38,34 @@ struct PantallaAjustes: View {
         .scrollContentBackground(.hidden)
         .background(Color(.pared).ignoresSafeArea())
         .navigationTitle("Ajustes")
+    }
+}
+
+/// La invitación a entrar o, con la sesión iniciada, el renglón que lleva a Tu cuenta.
+private struct SeccionDeCuenta<Destino: View>: View {
+    let estado: any EstadoCuenta
+    let alEntrar: () -> Void
+    let destino: Destino
+
+    var body: some View {
+        if let cuenta = estado as? ConCuenta {
+            Section { NavigationLink { destino } label: { QuienTieneLaCuenta(estado: cuenta) } }
+                .listRowBackground(Color(.hoja))
+        } else {
+            Section {
+                VStack(alignment: .leading, spacing: 12) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Estás sin cuenta").font(.headline)
+                        Text("Tu avance vive solo en este teléfono.").font(.subheadline)
+                    }
+                    .foregroundStyle(Color(.crema))
+                    .accessibilityElement(children: .combine)
+                    BotonPrincipal(texto: "Iniciar sesión o crear cuenta", accion: alEntrar)
+                }
+                .padding(.vertical, 6)
+            }
+            .listRowBackground(Color(.verde))
+        }
     }
 }
 
@@ -84,6 +106,7 @@ private struct Contador: View {
                 ],
                 empiezaSolo: true, ladridos: true, avisos: false, modoNoche: false, sigueAlTelefono: true
             ),
+            cuenta: SinCuenta.shared, alEntrar: {}, tuCuenta: EmptyView(),
             alRestar: { _ in }, alSumar: { _ in }, alEmpezarSolo: { _ in }, alLadrar: { _ in }, alAvisar: { _ in },
             alPonerModoNoche: { _ in }
         )

@@ -11,8 +11,11 @@ struct iOSApp: App {
 
     init() {
         let bloqueo = ActividadDelTiempo()
+        // Se cambia por Firebase al conectarlo.
+        let nube = NubeDeMuestra()
         let dependencias = Dependencias(
-            almacen: AlmacenIos(), programador: ProgramadorDeNotificaciones(), bloqueo: bloqueo
+            almacen: AlmacenIos(), programador: ProgramadorDeNotificaciones(), bloqueo: bloqueo,
+            cuentas: nube, nube: nube
         )
         self.dependencias = dependencias
         _inicio = State(initialValue: ModeloInicio(presentador: dependencias.inicio, permiso: permiso))

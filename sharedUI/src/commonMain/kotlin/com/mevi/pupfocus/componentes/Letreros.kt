@@ -33,10 +33,35 @@ fun Titulo(texto: String, modifier: Modifier = Modifier, tamano: TextUnit = 36.s
     lineHeight = tamano * 1.1f,
 )
 
+/** Un texto normal, con la letra de la app. */
+@Composable
+fun Letras(
+    texto: String,
+    modifier: Modifier = Modifier,
+    peso: FontWeight = FontWeight.Normal,
+    color: Color = Tema.colores.texto,
+    tamano: Int = 16,
+) = Text(
+    text = texto,
+    modifier = modifier,
+    color = color,
+    fontFamily = Tema.letras.texto,
+    fontWeight = peso,
+    fontSize = tamano.sp,
+    lineHeight = (tamano * 1.4f).sp,
+)
+
 /** Letras subrayadas que llevan a otra pantalla. */
 @Composable
-fun Enlace(texto: String, alTocar: () -> Unit, modifier: Modifier = Modifier, color: Color = Tema.colores.texto) {
-    TextButton(onClick = alTocar, modifier = modifier.defaultMinSize(minHeight = 48.dp)) {
+fun Enlace(
+    texto: String,
+    alTocar: () -> Unit,
+    modifier: Modifier = Modifier,
+    color: Color = Tema.colores.texto,
+    tamano: TextUnit = 17.sp,
+    activo: Boolean = true,
+) {
+    TextButton(onClick = alTocar, modifier = modifier.defaultMinSize(minHeight = 48.dp), enabled = activo) {
         BasicText(
             text = texto,
             style = TextStyle(
@@ -47,7 +72,7 @@ fun Enlace(texto: String, alTocar: () -> Unit, modifier: Modifier = Modifier, co
             ),
             maxLines = 1,
             // Con letra muy grande baja lo justo para no partir la palabra.
-            autoSize = TextAutoSize.StepBased(minFontSize = 7.sp, maxFontSize = 17.sp, stepSize = 0.5.sp),
+            autoSize = TextAutoSize.StepBased(minFontSize = 7.sp, maxFontSize = tamano, stepSize = 0.5.sp),
         )
     }
 }

@@ -1,6 +1,6 @@
 package com.mevi.pupfocus.casosdeuso
 
-import com.mevi.pupfocus.Dependencias
+import com.mevi.pupfocus.dependenciasDePrueba
 import com.mevi.pupfocus.datos.AjustesEnAlmacen
 import com.mevi.pupfocus.datos.AlmacenEnMemoria
 import com.mevi.pupfocus.datos.SesionesEnAlmacen
@@ -19,7 +19,7 @@ import kotlin.test.assertNull
 class SinEmpezarSoloTest {
     private val almacen = AlmacenEnMemoria()
     private val programador = ProgramadorDePrueba()
-    private val app = Dependencias(almacen, programador, BloqueoDePrueba())
+    private val app = dependenciasDePrueba(almacen, programador, BloqueoDePrueba())
     private val control = app.control
 
     init {

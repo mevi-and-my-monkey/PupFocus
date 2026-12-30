@@ -39,12 +39,16 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.mevi.pupfocus.componentes.BotonPrincipal
 import com.mevi.pupfocus.componentes.Titulo
 import com.mevi.pupfocus.dominio.ajustes.Medida
 import com.mevi.pupfocus.navegacion.Destino
 import com.mevi.pupfocus.navegacion.MenuInferior
 import com.mevi.pupfocus.presentacion.ajustes.EstadoAjustes
 import com.mevi.pupfocus.presentacion.ajustes.MedidaAjustable
+import com.mevi.pupfocus.presentacion.cuenta.ConCuenta
+import com.mevi.pupfocus.presentacion.cuenta.EstadoCuenta
+import com.mevi.pupfocus.presentacion.cuenta.SinCuenta
 import com.mevi.pupfocus.tema.Crema
 import com.mevi.pupfocus.tema.PupFocusTema
 import com.mevi.pupfocus.tema.Tema
@@ -57,6 +61,8 @@ import pupfocus.sharedui.generated.resources.ic_menos
 @Composable
 fun PantallaAjustes(
     estado: EstadoAjustes,
+    cuenta: EstadoCuenta,
+    alVerCuenta: () -> Unit,
     alRestar: (Medida) -> Unit,
     alSumar: (Medida) -> Unit,
     alEmpezarSolo: (Boolean) -> Unit,
@@ -74,7 +80,7 @@ fun PantallaAjustes(
                 .padding(start = 22.dp, end = 22.dp, top = 16.dp, bottom = 8.dp),
         ) {
             Titulo("Ajustes")
-            SinCuenta(Modifier.padding(top = 14.dp, bottom = 10.dp))
+            TarjetaDeCuenta(cuenta, alVerCuenta, Modifier.padding(top = 14.dp, bottom = 10.dp))
             estado.medidas.forEach { Contador(it, { alRestar(it.medida) }, { alSumar(it.medida) }) }
             Interruptor("Empezar automáticamente", estado.empiezaSolo, alEmpezarSolo)
             Interruptor("Ladridos suaves", estado.ladridos, alLadrar)
@@ -85,20 +91,20 @@ fun PantallaAjustes(
     }
 }
 
-/** El botón para entrar llega con la cuenta, en la fase 8. */
 @Composable
-private fun SinCuenta(modifier: Modifier) {
-    Column(
-        modifier
-            .fillMaxWidth()
-            .background(Tema.colores.verde, RoundedCornerShape(20.dp))
-            .padding(16.dp)
-            .semantics(mergeDescendants = true) {},
-        verticalArrangement = Arrangement.spacedBy(2.dp),
-    ) {
-        Texto("Estás sin cuenta", peso = FontWeight.ExtraBold, color = Crema, tamano = 18)
-        Texto("Tu avance vive solo en este teléfono.", peso = FontWeight.Normal, color = Crema, tamano = 15)
+private fun TarjetaDeCuenta(cuenta: EstadoCuenta, alTocar: () -> Unit, modifier: Modifier) = Column(
+    modifier.fillMaxWidth().background(Tema.colores.verde, RoundedCornerShape(20.dp)).padding(16.dp),
+    verticalArrangement = Arrangement.spacedBy(12.dp),
+) {
+    val (titulo, texto, boton) = when (cuenta) {
+        SinCuenta -> Triple("Estás sin cuenta", "Tu avance vive solo en este teléfono.", "Iniciar sesión o crear cuenta")
+        is ConCuenta -> Triple(cuenta.nombre, cuenta.correo, "Tu cuenta")
     }
+    Column(Modifier.semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Texto(titulo, peso = FontWeight.ExtraBold, color = Crema, tamano = 18)
+        if (texto.isNotEmpty()) Texto(texto, peso = FontWeight.Normal, color = Crema, tamano = 15)
+    }
+    BotonPrincipal(boton, alTocar)
 }
 
 /** Con letra muy grande, los botones pasan al siguiente renglón. */
@@ -207,6 +213,7 @@ private fun Muestra(deNoche: Boolean) = PupFocusTema(deNoche) {
             medidas = listOf(MedidaAjustable(Medida.FOCO, "Concentración", "25 min", "25 minutos", true, true)),
             empiezaSolo = true, ladridos = true, avisos = true, modoNoche = deNoche, sigueAlTelefono = true,
         ),
-        alRestar = {}, alSumar = {}, alEmpezarSolo = {}, alLadrar = {}, alAvisar = {}, alPonerModoNoche = {}, alElegir = {},
+        cuenta = SinCuenta, alVerCuenta = {}, alRestar = {}, alSumar = {}, alEmpezarSolo = {}, alLadrar = {}, alAvisar = {},
+        alPonerModoNoche = {}, alElegir = {},
     )
 }

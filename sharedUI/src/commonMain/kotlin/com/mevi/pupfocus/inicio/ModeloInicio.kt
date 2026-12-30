@@ -26,7 +26,11 @@ class ModeloInicio(private val presentador: PresentadorInicio) {
     internal var acciones by mutableIntStateOf(0)
         private set
 
-    /** Cambia cuando se anota una sesión, porque también cambian el rincón y el progreso. */
+    /** Cambia cuando se anota una sesión: es momento de copiarla a la cuenta. */
+    var anotadas by mutableIntStateOf(0)
+        private set
+
+    /** Cambia con cada sesión y con lo que llega de la cuenta, porque también cambian el rincón y el progreso. */
     var novedades by mutableIntStateOf(0)
         private set
 
@@ -37,11 +41,20 @@ class ModeloInicio(private val presentador: PresentadorInicio) {
         acciones++
     }
 
+    /** Cambió lo guardado en el teléfono: todo se vuelve a leer. */
+    fun volverALeer() {
+        novedades++
+        hacer {}
+    }
+
     /** Solo avisa cuándo volver a dibujar: el tiempo siempre sale del reloj. */
     internal suspend fun seguirElReloj() {
         while (true) {
             val ahora = horaDelTelefono()
-            if (presentador.alPasarElTiempo(ahora)) novedades++
+            if (presentador.alPasarElTiempo(ahora)) {
+                anotadas++
+                novedades++
+            }
             estado = presentador.estado(ahora)
             delay(presentador.esperaHastaElCambio(ahora))
         }

@@ -10,6 +10,7 @@ import androidx.lifecycle.compose.LifecycleStartEffect
 import com.mevi.pupfocus.ajustes.Ajustes
 import com.mevi.pupfocus.ajustes.recordarAjustes
 import com.mevi.pupfocus.componentes.BarraDelTelefono
+import com.mevi.pupfocus.datos.horaDelTelefono
 import com.mevi.pupfocus.inicio.Inicio
 import com.mevi.pupfocus.inicio.recordarInicio
 import com.mevi.pupfocus.navegacion.Destino
@@ -25,11 +26,17 @@ import com.mevi.pupfocus.tema.PupFocusTema
 fun App(dependencias: Dependencias, alVerInicio: (Boolean) -> Unit = {}) {
     val inicio = recordarInicio(dependencias.inicio)
     val ajustes = recordarAjustes(dependencias.ajustes, inicio.acciones)
-    val pasos = recordarModelo(dependencias.pasos, novedades = 0) { estado() }
+    val pasos = recordarModelo(dependencias.pasos, inicio.novedades) { estado() }
+    val cuenta = recordarModelo(dependencias.cuenta, inicio.novedades) { estado(it) }
+    // La copia se hace al abrir la app y con cada sesión que se anota.
+    LifecycleStartEffect(cuenta, inicio.anotadas) {
+        cuenta.hacer { guardarCopia(horaDelTelefono(), inicio::volverALeer) }
+        onStopOrDispose {}
+    }
     PupFocusTema(deNoche = ajustes.estado.modoNoche) {
         BarraDelTelefono()
         if (!pasos.estado.terminados) {
-            PrimerosPasos(pasos)
+            PrimerosPasos(pasos, dependencias.acceso, alEntrar = inicio::volverALeer)
             return@PupFocusTema
         }
         var destino by rememberSaveable { mutableStateOf(Destino.INICIO) }
@@ -45,7 +52,16 @@ fun App(dependencias: Dependencias, alVerInicio: (Boolean) -> Unit = {}) {
                 Destino.PROGRESO -> Progreso(
                     dependencias.progreso, dependencias.historial, inicio.novedades, alElegir = { destino = it },
                 )
-                Destino.AJUSTES -> Ajustes(ajustes, alCambiar = { inicio.hacer {} }, alElegir = { destino = it })
+                Destino.AJUSTES -> Ajustes(
+                    ajustes, cuenta, dependencias.acceso,
+                    alCambiar = { inicio.hacer {} },
+                    alCambiarTodo = inicio::volverALeer,
+                    alBorrar = {
+                        dependencias.pasos.volverAEmpezar()
+                        inicio.volverALeer()
+                    },
+                    alElegir = { destino = it },
+                )
             }
         }
     }

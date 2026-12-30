@@ -1,6 +1,6 @@
 package com.mevi.pupfocus.presentacion.pasos
 
-import com.mevi.pupfocus.Dependencias
+import com.mevi.pupfocus.dependenciasDePrueba
 import com.mevi.pupfocus.casosdeuso.BloqueoDePrueba
 import com.mevi.pupfocus.casosdeuso.ProgramadorDePrueba
 import com.mevi.pupfocus.datos.AlmacenEnMemoria
@@ -16,7 +16,7 @@ class PresentadorPasosTest {
     private var app = abrir()
     private val pasos get() = app.pasos
 
-    private fun abrir() = Dependencias(almacen, ProgramadorDePrueba(), BloqueoDePrueba())
+    private fun abrir() = dependenciasDePrueba(almacen, ProgramadorDePrueba(), BloqueoDePrueba())
 
     private fun saludo(): String {
         app.inicio.responderPermiso(quiereAvisos = false, ahora = 0)

@@ -16,6 +16,8 @@ data class EstadoPasos(
     val explicacionDelTiempo: String,
     val casa: Habitacion,
     val terminados: Boolean,
+    /** El que ya se sabe, por ejemplo por la cuenta de Google. */
+    val nombre: String = "",
 )
 
 data class SesionDeMuestra(val foco: String, val descanso: String, val esLargo: Boolean, val hablado: String)
@@ -23,7 +25,15 @@ data class SesionDeMuestra(val foco: String, val descanso: String, val esLargo: 
 class PresentadorPasos(private val encuentro: PrimerEncuentro) {
     private var paso = Paso.BIENVENIDA
 
-    fun estado() = EstadoPasos(paso, TRAMOS, EXPLICACION, CASA, terminados = encuentro.yaPaso())
+    fun estado() = EstadoPasos(paso, TRAMOS, EXPLICACION, CASA, terminados = encuentro.yaPaso(), encuentro.nombre())
+
+    /** Con cuenta nueva siguen los pasos; quien ya usaba la app los da por hechos al entrar. */
+    fun alEntrarConCuenta() {
+        if (paso == Paso.BIENVENIDA) siguiente()
+    }
+
+    /** La app quedó como nueva. */
+    fun volverAEmpezar() = irA(Paso.BIENVENIDA)
 
     fun siguiente() = irA(Paso.entries.getOrNull(paso.ordinal + 1) ?: paso)
     fun regresar() = irA(Paso.entries.getOrNull(paso.ordinal - 1) ?: paso)

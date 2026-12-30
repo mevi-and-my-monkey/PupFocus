@@ -45,13 +45,19 @@ fun BotonPrincipal(
 
 /** El mismo botón, solo con su orilla. */
 @Composable
-fun BotonDeOrilla(texto: String, alTocar: () -> Unit) {
-    val color = Tema.colores.texto
+fun BotonDeOrilla(
+    texto: String,
+    alTocar: () -> Unit,
+    color: Color = Tema.colores.texto,
+    fondo: Color = Color.Transparent,
+    activo: Boolean = true,
+) {
     OutlinedButton(
         onClick = alTocar,
         modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+        enabled = activo,
         shape = Esquinas,
-        colors = ButtonDefaults.outlinedButtonColors(contentColor = color),
+        colors = ButtonDefaults.outlinedButtonColors(containerColor = fondo, contentColor = color),
         border = BorderStroke(2.dp, color),
         contentPadding = Relleno,
     ) { TextoDeBoton(texto) }
@@ -59,10 +65,11 @@ fun BotonDeOrilla(texto: String, alTocar: () -> Unit) {
 
 /** La opción secundaria: solo letras. */
 @Composable
-fun BotonDeTexto(texto: String, alTocar: () -> Unit, color: Color = Crema) {
+fun BotonDeTexto(texto: String, alTocar: () -> Unit, color: Color = Crema, activo: Boolean = true) {
     TextButton(
         onClick = alTocar,
         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+        enabled = activo,
         colors = ButtonDefaults.textButtonColors(contentColor = color),
     ) { TextoDeBoton(texto) }
 }

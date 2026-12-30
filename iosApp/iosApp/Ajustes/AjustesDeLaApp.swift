@@ -7,11 +7,23 @@ struct AjustesDeLaApp: View {
     let modelo: ModeloAjustes
     let inicio: ModeloInicio
     let permiso: PermisoDeAvisos
+    let cuenta: ModeloCuenta
+    let acceso: Modelo<PresentadorAcceso, EstadoAcceso>
+    /// La persona pudo borrar todo: la app vuelve a la bienvenida.
+    let alBorrar: () -> Void
+
+    @State private var entrando = false
 
     var body: some View {
         NavigationStack {
             PantallaAjustes(
                 estado: modelo.estado,
+                cuenta: cuenta.estado,
+                alEntrar: {
+                    acceso.hacer { $0.abrir(modo: .crear) }
+                    entrando = true
+                },
+                tuCuenta: TuCuenta(modelo: cuenta, alCambiar: inicio.volverALeer, alBorrar: alBorrar),
                 alRestar: { medida in hacer { p, _ in p.restar(medida: medida) } },
                 alSumar: { medida in hacer { p, _ in p.sumar(medida: medida) } },
                 alEmpezarSolo: { prendido in hacer { p, _ in p.empezarSolo(prendido: prendido) } },
@@ -22,6 +34,7 @@ struct AjustesDeLaApp: View {
                 }
             )
         }
+        .sheet(isPresented: $entrando) { Acceso(modelo: acceso, alEntrar: inicio.volverALeer) }
     }
 
     private func avisar(_ prendido: Bool) {
