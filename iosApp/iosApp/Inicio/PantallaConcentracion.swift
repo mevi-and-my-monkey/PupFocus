@@ -17,6 +17,7 @@ struct PantallaConcentracion: View {
             Temporizador(tiempo: estado.tiempo)
                 .foregroundStyle(Color(.texto))
                 .padding(.horizontal, 24)
+            enQueVa
             EscenaDeRamon(encuadre: .concentracion)
             controles
         }
@@ -30,6 +31,29 @@ struct PantallaConcentracion: View {
         .sheet(isPresented: $terminando) {
             HojaTerminarAntes(explicacion: estado.alTerminarAntes, alPausar: alPausarUnRato, alTerminar: alTerminar)
         }
+    }
+
+    /// En qué sesión va. En pausa se vuelve una etiqueta llena, para que se note.
+    private var enQueVa: some View {
+        VStack(spacing: 2) {
+            Text(estado.sesion)
+                .font(.body.bold())
+                .foregroundStyle(estado.enPausa ? Color(.pared) : Color(.texto))
+                .padding(.horizontal, 16)
+                .padding(.vertical, 4)
+                .background(estado.enPausa ? Color(.texto) : .clear, in: .capsule)
+            if let falta = estado.sigueEn {
+                Text(falta.texto)
+                    .font(.body.weight(.medium))
+                    .monospacedDigit()
+                    .foregroundStyle(Color(.texto))
+                    .accessibilityLabel(falta.hablado)
+            }
+        }
+        .multilineTextAlignment(.center)
+        .fixedSize(horizontal: false, vertical: true)
+        .padding(.horizontal, 24)
+        .onChange(of: estado.sesion) { AccessibilityNotification.Announcement(estado.sesion).post() }
     }
 
     private var encabezado: some View {
@@ -103,6 +127,6 @@ private struct BotonRedondo: View {
 
 private extension EstadoConcentracion {
     static let muestra = EstadoConcentracionKt.estadoConcentracion(
-        nombre: "Sam", diasDeRacha: 5, faltanMs: 1_067_000, enPausa: false
+        nombre: "Sam", diasDeRacha: 5, faltanMs: 1_067_000, sesion: "Sesión 2 de 4", enPausa: false, sigueEn: nil
     )
 }

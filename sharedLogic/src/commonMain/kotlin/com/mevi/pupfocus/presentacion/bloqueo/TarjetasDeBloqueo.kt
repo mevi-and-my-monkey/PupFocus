@@ -9,6 +9,7 @@ import com.mevi.pupfocus.dominio.ciclo.enPausa
 import com.mevi.pupfocus.dominio.ciclo.faltaEn
 import com.mevi.pupfocus.dominio.ciclo.tramoEn
 import com.mevi.pupfocus.presentacion.texto.Tiempo
+import com.mevi.pupfocus.presentacion.texto.enQueSesionVa
 import com.mevi.pupfocus.presentacion.texto.nombre
 import com.mevi.pupfocus.presentacion.texto.tiempoDe
 
@@ -54,7 +55,6 @@ fun hastaLas(hora: String): String =
 
 private fun tarjeta(ciclo: Ciclo, tramo: Tramo, ahora: Long): TarjetaDeBloqueo {
     val falta = ciclo.faltaEn(ahora)
-    val sesion = "Sesión ${tramo.sesion} de ${ciclo.sesiones}"
     return TarjetaDeBloqueo(
         titulo = when (tramo.fase) {
             Fase.FOCO -> ciclo.actividad.nombre()
@@ -64,8 +64,7 @@ private fun tarjeta(ciclo: Ciclo, tramo: Tramo, ahora: Long): TarjetaDeBloqueo {
         detalle = when {
             tramo.fase == Fase.CORTO -> "Después, sesión ${tramo.sesion + 1}"
             tramo.fase == Fase.LARGO -> "¡Completaste el ciclo!"
-            ciclo.enPausa -> "$sesion, en pausa"
-            else -> sesion
+            else -> enQueSesionVa(ciclo, tramo)
         },
         ramonDuerme = tramo.fase != Fase.FOCO,
         reloj = RelojDeBloqueo(

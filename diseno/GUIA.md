@@ -77,6 +77,8 @@ fun tramoActual(plan: List<Tramo>, ahora: Long): Tramo? =
 | “Seguir concentrado” o “Saltar descanso” | La siguiente sesión empieza en ese momento |
 | Cambia los minutos en Ajustes | Aplica desde la siguiente vez que toque “Empezar” |
 
+Bajo el reloj de Concentración se lee en qué sesión va: “Sesión 2 de 4”. En pausa es una etiqueta llena: “Sesión 2 de 4, en pausa”. Con “Pausar 5 minutos” se agrega “Sigue sola en 04:32”. No está en las imágenes: se añadió porque la pausa no se notaba.
+
 ### Al volver a la app
 
 Si terminaron dos o más sesiones sin abrir la app ni tocar un aviso, Ramón pregunta “¿Estuviste concentrado?”. Las que la persona desmarca no cuentan para horas ni premios. La racha no se quita.

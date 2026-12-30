@@ -21,7 +21,9 @@ import com.mevi.pupfocus.dominio.ciclo.tramoEn
 import com.mevi.pupfocus.dominio.premios.premioDe
 import com.mevi.pupfocus.dominio.sesiones.SesionHecha
 import com.mevi.pupfocus.presentacion.texto.SEGUNDO_MS
+import com.mevi.pupfocus.presentacion.texto.enQueSesionVa
 import com.mevi.pupfocus.presentacion.texto.nombre
+import com.mevi.pupfocus.presentacion.texto.sigueSolaEn
 import com.mevi.pupfocus.presentacion.texto.tiempoDe
 
 /** El estado se calcula con la hora que le pasan; aquí no hay ningún contador. */
@@ -61,10 +63,12 @@ class PresentadorInicio(
         return when {
             ciclo == null -> alSiguienteMinuto
             // Se puede continuar desde la pantalla de bloqueo: por eso se vuelve a ver pronto.
-            ciclo.enPausa -> minOf(SEGUNDO_MS, (ciclo.pausaHasta ?: Long.MAX_VALUE) - ahora)
-            else -> (ciclo.faltaEn(ahora) - 1).mod(SEGUNDO_MS) + 1
+            ciclo.enPausa -> ciclo.pausaHasta?.let { alSiguienteSegundo(it - ahora) } ?: SEGUNDO_MS
+            else -> alSiguienteSegundo(ciclo.faltaEn(ahora))
         }
     }
+
+    private fun alSiguienteSegundo(faltanMs: Long): Long = (faltanMs - 1).mod(SEGUNDO_MS) + 1
 
     /**
      * Se llama cada vez que la pantalla consulta el reloj: anota la sesión que acaba de terminar.
@@ -128,8 +132,14 @@ class PresentadorInicio(
     private fun momento(ciclo: Ciclo, tramo: Tramo, ahora: Long): EstadoInicio {
         val falta = ciclo.faltaEn(ahora)
         return when {
-            tramo.fase == Fase.FOCO ->
-                estadoConcentracion(encuentro.nombre(), registro.diasDeRacha(ahora), falta, ciclo.enPausa)
+            tramo.fase == Fase.FOCO -> estadoConcentracion(
+                nombre = encuentro.nombre(),
+                diasDeRacha = registro.diasDeRacha(ahora),
+                faltanMs = falta,
+                sesion = enQueSesionVa(ciclo, tramo),
+                enPausa = ciclo.enPausa,
+                sigueEn = ciclo.pausaHasta?.let { sigueSolaEn(it - ahora) },
+            )
             celebrada?.fin == tramo.inicio -> EstadoSesionCompleta(
                 premio = premioDe(registro.contadas())?.let { Premio(it.id, it.alGanarlo) },
             )

@@ -13,19 +13,28 @@ import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.zIndex
+import com.mevi.pupfocus.componentes.Letras
 import com.mevi.pupfocus.componentes.PanelInferior
 import com.mevi.pupfocus.componentes.Temporizador
 import com.mevi.pupfocus.momentos.HojaTerminarAntes
@@ -49,12 +58,14 @@ fun PantallaConcentracion(
         if (Tema.deNoche) Estrellas(Modifier.fillMaxSize())
         Column(Modifier.fillMaxSize()) {
             Column(
-                Modifier.windowInsetsPadding(
+                // Por encima de Ramón: si no, TalkBack da por tapados los textos que caen en su imagen.
+                Modifier.zIndex(1f).windowInsetsPadding(
                     WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
                 ),
             ) {
                 Encabezado(estado)
                 Temporizador(estado.tiempo, Tema.colores.texto, TextAlign.Center)
+                EnQueVa(estado)
             }
             EscenaDeRamon(Encuadre.CONCENTRACION, Modifier.weight(1f).fillMaxWidth())
             PanelInferior(Destino.INICIO, alElegir) {
@@ -92,6 +103,33 @@ private fun Encabezado(estado: EstadoConcentracion) {
     }
 }
 
+/** En qué sesión va. En pausa se vuelve una etiqueta llena, para que se note. */
+@Composable
+private fun EnQueVa(estado: EstadoConcentracion) = Column(
+    modifier = Modifier.fillMaxWidth().padding(horizontal = 26.dp),
+    horizontalAlignment = Alignment.CenterHorizontally,
+    verticalArrangement = Arrangement.spacedBy(2.dp),
+) {
+    Letras(
+        texto = estado.sesion,
+        modifier = Modifier
+            .semantics { liveRegion = LiveRegionMode.Polite }
+            .background(if (estado.enPausa) Tema.colores.texto else Color.Transparent, RoundedCornerShape(20.dp))
+            .padding(horizontal = 16.dp, vertical = 4.dp),
+        peso = FontWeight.Bold,
+        color = if (estado.enPausa) Tema.colores.pared else Tema.colores.texto,
+        alineacion = TextAlign.Center,
+    )
+    estado.sigueEn?.let { falta ->
+        Letras(
+            texto = falta.texto,
+            modifier = Modifier.semantics { contentDescription = falta.hablado },
+            peso = FontWeight.Medium,
+            alineacion = TextAlign.Center,
+        )
+    }
+}
+
 @Preview
 @Composable
 private fun DeDia() = Muestra(deNoche = false)
@@ -102,5 +140,5 @@ private fun DeNoche() = Muestra(deNoche = true)
 
 @Composable
 private fun Muestra(deNoche: Boolean) = PupFocusTema(deNoche) {
-    PantallaConcentracion(estadoConcentracion("Sam", 5, 1_067_000), {}, {}, {}, {}, {})
+    PantallaConcentracion(estadoConcentracion("Sam", 5, 1_067_000, "Sesión 2 de 4"), {}, {}, {}, {}, {})
 }

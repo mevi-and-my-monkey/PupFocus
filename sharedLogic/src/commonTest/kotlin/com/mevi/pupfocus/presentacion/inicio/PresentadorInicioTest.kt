@@ -12,6 +12,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class PresentadorInicioTest {
@@ -67,6 +68,30 @@ class PresentadorInicioTest {
         inicio.pausarOContinuar(300 * MINUTO_MS)
         assertFalse(enCurso(300 * MINUTO_MS).enPausa)
         assertEquals("14:00", enCurso(301 * MINUTO_MS).tiempo.texto)
+    }
+
+    @Test
+    fun diceEnQueSesionVaYSiEstaEnPausa() {
+        inicio.empezar(0)
+        assertEquals("Sesión 1 de 4", enCurso(0).sesion)
+        assertEquals("Sesión 2 de 4", enCurso(31 * MINUTO_MS).sesion)
+        inicio.pausarOContinuar(31 * MINUTO_MS)
+        assertEquals("Sesión 2 de 4, en pausa", enCurso(40 * MINUTO_MS).sesion)
+        assertNull(enCurso(40 * MINUTO_MS).sigueEn)
+    }
+
+    @Test
+    fun laPausaCortaCuentaLoQueFaltaYSigueSola() {
+        inicio.empezar(0)
+        inicio.pausarUnRato(10 * MINUTO_MS + 300)
+        val pausa = enCurso(10 * MINUTO_MS + 28_300)
+        assertEquals("Sigue sola en 04:32", pausa.sigueEn?.texto)
+        assertEquals("Sigue sola. Faltan 4 minutos y 32 segundos", pausa.sigueEn?.hablado)
+        assertEquals("15:00", pausa.tiempo.texto)
+        assertEquals(800, inicio.esperaHastaElCambio(10 * MINUTO_MS + 28_500))
+        val sigue = enCurso(15 * MINUTO_MS + 300)
+        assertEquals("Sesión 1 de 4", sigue.sesion)
+        assertNull(sigue.sigueEn)
     }
 
     @Test
