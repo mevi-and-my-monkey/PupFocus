@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "objeto_plato.png",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

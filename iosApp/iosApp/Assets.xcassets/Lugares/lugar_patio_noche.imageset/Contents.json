@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "lugar_patio_noche.png",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}
