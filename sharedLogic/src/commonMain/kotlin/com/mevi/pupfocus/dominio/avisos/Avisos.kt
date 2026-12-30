@@ -6,7 +6,24 @@ import com.mevi.pupfocus.dominio.ciclo.Tramo
 
 enum class Sonido { DESCANSO, UN_MINUTO, SESION }
 
-data class Aviso(val cuando: Long, val titulo: String, val texto: String, val sonido: Sonido)
+/** Los botones del aviso. */
+enum class AccionDeAviso(val texto: String) {
+    CINCO_MINUTOS_MAS("5 minutos más"),
+    HOY_YA_NO("Hoy ya no"),
+}
+
+data class Aviso(
+    val cuando: Long,
+    val titulo: String,
+    val texto: String,
+    val sonido: Sonido,
+    val acciones: List<AccionDeAviso> = emptyList(),
+)
+
+interface ProgramadorDeAvisos {
+    /** Cambia todos los avisos programados por estos. Con una lista vacía solo los cancela. */
+    fun programar(avisos: List<Aviso>)
+}
 
 /**
  * Los avisos que faltan del ciclo, para programarlos juntos.
@@ -17,7 +34,13 @@ fun avisosDe(plan: List<Tramo>, ciclo: Int, ahora: Long): List<Aviso> =
 
 private fun avisosDelTramo(tramo: Tramo, ciclo: Int): List<Aviso> = when (tramo.fase) {
     Fase.FOCO -> listOf(
-        Aviso(tramo.inicio, "¡A concentrarse!", "Ya empezó tu sesión ${tramo.sesion} de $ciclo.", Sonido.SESION),
+        Aviso(
+            cuando = tramo.inicio,
+            titulo = "¡A concentrarse!",
+            texto = "Ya empezó tu sesión ${tramo.sesion} de $ciclo.",
+            sonido = Sonido.SESION,
+            acciones = AccionDeAviso.entries,
+        ),
     )
     Fase.CORTO -> listOfNotNull(
         empiezaDescanso(tramo),

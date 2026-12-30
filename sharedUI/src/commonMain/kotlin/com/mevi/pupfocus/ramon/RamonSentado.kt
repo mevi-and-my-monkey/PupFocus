@@ -36,12 +36,12 @@ import pupfocus.sharedui.generated.resources.ramon_cola_sentado
 import pupfocus.sharedui.generated.resources.ramon_cuerpo_sentado
 import pupfocus.sharedui.generated.resources.ramon_parpados
 
-/** Ancho entre alto de todas las capas de Ramón sentado. */
+/** Ancho entre alto de Ramón sentado y saludando. */
 const val PROPORCION_RAMON = 596f / 1000f
 
-private val Pies = TransformOrigin(0.5f, 1f)
+internal val Pies = TransformOrigin(0.5f, 1f)
 private val BaseDeLaCola = TransformOrigin(0.69f, 0.766f)
-private val SuaveEntradaYSalida = CubicBezierEasing(0.42f, 0f, 0.58f, 1f)
+internal val SuaveEntradaYSalida = CubicBezierEasing(0.42f, 0f, 0.58f, 1f)
 private val BrilloDeNoche = ColorFilter.colorMatrix(ColorMatrix().apply { setToScale(0.9f, 0.9f, 0.9f, 1f) })
 
 /** Ramón respira, mueve la cola y parpadea. Con "reducir movimiento" se queda quieto. */
@@ -74,7 +74,7 @@ fun RamonSentado(modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun Capa(imagen: DrawableResource, modifier: Modifier = Modifier) {
+internal fun Capa(imagen: DrawableResource, modifier: Modifier = Modifier) {
     Image(
         painter = painterResource(imagen),
         contentDescription = null,
@@ -125,5 +125,5 @@ private fun InfiniteTransition.vaiven(desde: Float, hasta: Float, label: String)
 
 /** Android pone la escala de animación en 0 al activar "quitar animaciones". */
 @Composable
-private fun movimientoReducido(): Boolean =
+internal fun movimientoReducido(): Boolean =
     rememberCoroutineScope().coroutineContext[MotionDurationScale]?.scaleFactor == 0f

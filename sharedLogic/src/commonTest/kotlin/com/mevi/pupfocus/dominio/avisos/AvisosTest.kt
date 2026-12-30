@@ -18,6 +18,14 @@ class AvisosTest {
     }
 
     @Test
+    fun soloElAvisoDeSesionLlevaBotones() {
+        avisosDe(plan, ciclo = 4, ahora = 0).forEach { aviso ->
+            val esperados = if (aviso.titulo == "¡A concentrarse!") listOf("5 minutos más", "Hoy ya no") else emptyList()
+            assertEquals(esperados, aviso.acciones.map { it.texto })
+        }
+    }
+
+    @Test
     fun ochoSesionesTienen23Avisos() {
         assertEquals(23, avisosDe(planCiclo(0, 25, 5, 15, 8), ciclo = 8, ahora = 0).size)
     }

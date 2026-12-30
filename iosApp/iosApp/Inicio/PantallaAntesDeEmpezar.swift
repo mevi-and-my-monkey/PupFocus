@@ -75,15 +75,7 @@ struct PantallaAntesDeEmpezar: View {
 
     private var arranque: some View {
         VStack(spacing: 12) {
-            Button(action: alEmpezar) {
-                Text("Empezar")
-                    .font(.headline)
-                    .frame(maxWidth: .infinity)
-            }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.extraLarge)
-            .tint(Color(.durazno))
-            .foregroundStyle(Color(.tinta))
+            BotonPrincipal(texto: "Empezar", accion: alEmpezar)
             Text("\(estado.resumen)\n\(EstadoInicioKt.terminasA(hora: hora))\(Text(hora).bold())")
                 .font(.subheadline)
                 .multilineTextAlignment(.center)

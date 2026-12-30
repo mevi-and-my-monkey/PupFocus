@@ -13,6 +13,7 @@ import com.mevi.pupfocus.datos.horaDelTelefono
 import com.mevi.pupfocus.navegacion.Destino
 import com.mevi.pupfocus.presentacion.inicio.EstadoAntesDeEmpezar
 import com.mevi.pupfocus.presentacion.inicio.EstadoConcentracion
+import com.mevi.pupfocus.presentacion.inicio.EstadoPermisoDeAvisos
 import com.mevi.pupfocus.presentacion.inicio.PresentadorInicio
 import kotlinx.coroutines.delay
 
@@ -42,6 +43,9 @@ fun Inicio(presentador: PresentadorInicio, alElegir: (Destino) -> Unit) {
         }
     }
 
+    // Sin permiso del teléfono la sesión empieza igual.
+    val pedirPermiso = pedirPermisoDeAvisos(alResponder = hacer { responderPermiso(quiereAvisos = true, ahora = it) })
+
     when (val actual = estado) {
         is EstadoAntesDeEmpezar -> PantallaAntesDeEmpezar(
             estado = actual,
@@ -50,6 +54,10 @@ fun Inicio(presentador: PresentadorInicio, alElegir: (Destino) -> Unit) {
             alSumar = hacer { sumarMinutos() },
             alEmpezar = hacer { empezar(it) },
             alElegir = alElegir,
+        )
+        EstadoPermisoDeAvisos -> PantallaPermisoDeAvisos(
+            alAceptar = pedirPermiso,
+            alRechazar = hacer { responderPermiso(quiereAvisos = false, ahora = it) },
         )
         is EstadoConcentracion -> PantallaConcentracion(
             estado = actual,

@@ -3,8 +3,14 @@ package com.mevi.pupfocus.dominio.ajustes
 import com.mevi.pupfocus.dominio.ciclo.Tramo
 import com.mevi.pupfocus.dominio.ciclo.planCiclo
 
-/** Minutos de cada tramo y sesiones por ciclo. */
-data class Ajustes(val foco: Int = 25, val corto: Int = 5, val largo: Int = 15, val ciclo: Int = 4)
+/** Minutos de cada tramo y sesiones por ciclo. avisos es null mientras no se le ha preguntado a la persona. */
+data class Ajustes(
+    val foco: Int = 25,
+    val corto: Int = 5,
+    val largo: Int = 15,
+    val ciclo: Int = 4,
+    val avisos: Boolean? = null,
+)
 
 private const val PASO_DE_FOCO = 5
 private val MINUTOS_DE_FOCO = 5..90

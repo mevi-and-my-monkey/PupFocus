@@ -35,6 +35,14 @@ fun Ciclo.saltarTramo(ahora: Long): Ciclo {
     return desdeElTramo(siguiente, ahora)
 }
 
+/** Deja la sesión actual por otro rato de descanso; después empieza completa y se recorre lo que sigue. */
+fun Ciclo.volverAlDescanso(ahora: Long, minutos: Int): Ciclo {
+    val sesion = tramoEn(ahora)?.takeIf { it.fase == Fase.FOCO } ?: return this
+    val descanso = Tramo(Fase.CORTO, sesion.sesion - 1, ahora, ahora + minutos * MINUTO_MS)
+    val resto = recorrer(plan, pausadoEn = sesion.inicio, ahora = descanso.fin)
+    return copy(plan = listOf(descanso) + resto, pausadoEn = null)
+}
+
 private fun Ciclo.desdeElTramo(tramo: Tramo, ahora: Long): Ciclo =
     copy(plan = recorrer(plan, pausadoEn = tramo.inicio, ahora = ahora), pausadoEn = null)
 

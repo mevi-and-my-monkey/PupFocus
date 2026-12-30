@@ -24,9 +24,11 @@ class PresentadorInicio(
     private val ajustes: RepositorioDeAjustes,
 ) {
     private var elegida = Actividad.ESTUDIAR
+    private var pidiendoPermiso = false
 
     fun estado(ahora: Long): EstadoInicio =
-        control.enCurso(ahora)?.let { enCurso(it, ahora) } ?: antesDeEmpezar(ajustes.leer(), ahora)
+        control.enCurso(ahora)?.let { enCurso(it, ahora) }
+            ?: if (pidiendoPermiso) EstadoPermisoDeAvisos else antesDeEmpezar(ajustes.leer(), ahora)
 
     /** Milisegundos hasta que el texto de la pantalla cambie. */
     fun esperaHastaElCambio(ahora: Long): Long {
@@ -43,7 +45,20 @@ class PresentadorInicio(
 
     fun sumarMinutos() = ajustes.guardar(ajustes.leer().sumarFoco())
     fun restarMinutos() = ajustes.guardar(ajustes.leer().restarFoco())
-    fun empezar(ahora: Long) = control.empezar(elegida, ahora)
+
+    /** La primera vez pregunta por los avisos antes de empezar. */
+    fun empezar(ahora: Long) {
+        if (ajustes.leer().avisos == null) pidiendoPermiso = true else control.empezar(elegida, ahora)
+    }
+
+    /** Con avisos o sin ellos, la sesión empieza. */
+    fun responderPermiso(quiereAvisos: Boolean, ahora: Long) {
+        ajustes.guardar(ajustes.leer().copy(avisos = quiereAvisos))
+        pidiendoPermiso = false
+        control.empezar(elegida, ahora)
+    }
+
+    fun alAbrirLaApp(ahora: Long) = control.reprogramarAvisos(ahora)
     fun pausarOContinuar(ahora: Long) = control.pausarOContinuar(ahora)
     fun reiniciar(ahora: Long) = control.reiniciar(ahora)
     fun saltar(ahora: Long) = control.saltar(ahora)

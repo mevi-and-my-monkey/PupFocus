@@ -11,6 +11,9 @@ struct Inicio: View {
             .task(id: Momento(visible: fase != .background, acciones: modelo.acciones)) {
                 if fase != .background { await modelo.seguirElReloj() }
             }
+            .onChange(of: fase, initial: true) {
+                if fase == .active { modelo.hacer { p, ahora in p.alAbrirLaApp(ahora: ahora) } }
+            }
     }
 
     @ViewBuilder
@@ -23,6 +26,11 @@ struct Inicio: View {
                 alRestar: { modelo.hacer { p, _ in p.restarMinutos() } },
                 alSumar: { modelo.hacer { p, _ in p.sumarMinutos() } },
                 alEmpezar: { modelo.hacer { p, ahora in p.empezar(ahora: ahora) } }
+            )
+        case is EstadoPermisoDeAvisos:
+            PantallaPermisoDeAvisos(
+                alAceptar: { Task { await modelo.aceptarAvisos() } },
+                alRechazar: { modelo.hacer { p, ahora in p.responderPermiso(quiereAvisos: false, ahora: ahora) } }
             )
         case let estado as EstadoConcentracion:
             PantallaConcentracion(

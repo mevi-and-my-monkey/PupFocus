@@ -1,5 +1,6 @@
 import Observation
 import SharedLogic
+import UserNotifications
 
 /// Une el presentador compartido con SwiftUI. Aquí no hay reglas: solo pide el estado y manda acciones.
 @MainActor
@@ -20,6 +21,12 @@ final class ModeloInicio {
         accion(presentador, ahora)
         estado = presentador.estado(ahora: ahora)
         acciones += 1
+    }
+
+    /// Abre la pregunta de Apple. Sin permiso del teléfono la sesión empieza igual.
+    func aceptarAvisos() async {
+        _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])
+        hacer { p, ahora in p.responderPermiso(quiereAvisos: true, ahora: ahora) }
     }
 
     /// Solo avisa cuándo volver a dibujar: el tiempo siempre sale del reloj.

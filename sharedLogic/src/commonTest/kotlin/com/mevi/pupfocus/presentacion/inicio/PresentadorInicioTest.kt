@@ -1,7 +1,10 @@
 package com.mevi.pupfocus.presentacion.inicio
 
 import com.mevi.pupfocus.Dependencias
+import com.mevi.pupfocus.casosdeuso.ProgramadorDePrueba
+import com.mevi.pupfocus.datos.AjustesEnAlmacen
 import com.mevi.pupfocus.datos.AlmacenEnMemoria
+import com.mevi.pupfocus.dominio.ajustes.Ajustes
 import com.mevi.pupfocus.dominio.ciclo.Actividad
 import com.mevi.pupfocus.dominio.ciclo.MINUTO_MS
 import kotlin.test.Test
@@ -12,11 +15,18 @@ import kotlin.test.assertTrue
 
 class PresentadorInicioTest {
     private val almacen = AlmacenEnMemoria()
-    private var inicio = Dependencias(almacen).inicio
+    private val programador = ProgramadorDePrueba()
+    private var inicio = Dependencias(almacen, programador).inicio
+
+    init {
+        responderAntes(avisos = false)
+    }
+
+    private fun responderAntes(avisos: Boolean?) = AjustesEnAlmacen(almacen).guardar(Ajustes(avisos = avisos))
 
     /** Como abrir la app otra vez: todo se arma de nuevo con lo guardado. */
     private fun cerrarYAbrir() {
-        inicio = Dependencias(almacen).inicio
+        inicio = Dependencias(almacen, programador).inicio
     }
 
     private fun antes(ahora: Long) = assertIs<EstadoAntesDeEmpezar>(inicio.estado(ahora))
@@ -85,6 +95,29 @@ class PresentadorInicioTest {
         assertEquals("A concentrarse", enCurso(26 * MINUTO_MS).saludo)
         inicio.saltar(27 * MINUTO_MS)
         antes(27 * MINUTO_MS)
+    }
+
+    @Test
+    fun laPrimeraVezPreguntaPorLosAvisosYDespuesYaNo() {
+        responderAntes(avisos = null)
+        inicio.empezar(0)
+        assertEquals(EstadoPermisoDeAvisos, inicio.estado(0))
+        inicio.responderPermiso(quiereAvisos = true, ahora = 5_000)
+        assertEquals("25:00", enCurso(5_000).tiempo)
+        assertEquals(11, programador.avisos.size)
+        inicio.saltar(6_000)
+        cerrarYAbrir()
+        inicio.empezar(7_000)
+        enCurso(7_000)
+    }
+
+    @Test
+    fun conAhoraNoEmpiezaSinAvisos() {
+        responderAntes(avisos = null)
+        inicio.empezar(0)
+        inicio.responderPermiso(quiereAvisos = false, ahora = 0)
+        enCurso(0)
+        assertTrue(programador.avisos.isEmpty())
     }
 
     @Test

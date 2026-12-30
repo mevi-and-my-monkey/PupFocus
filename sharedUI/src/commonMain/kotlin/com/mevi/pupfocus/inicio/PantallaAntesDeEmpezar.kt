@@ -5,7 +5,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
@@ -22,8 +21,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -49,6 +46,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import com.mevi.pupfocus.componentes.BotonPrincipal
 import com.mevi.pupfocus.componentes.PanelInferior
 import com.mevi.pupfocus.dominio.ciclo.Actividad
 import com.mevi.pupfocus.navegacion.Destino
@@ -56,10 +54,8 @@ import com.mevi.pupfocus.presentacion.inicio.EstadoAntesDeEmpezar
 import com.mevi.pupfocus.presentacion.inicio.OpcionDeActividad
 import com.mevi.pupfocus.presentacion.inicio.terminasA
 import com.mevi.pupfocus.tema.Crema
-import com.mevi.pupfocus.tema.Durazno
 import com.mevi.pupfocus.tema.PupFocusTema
 import com.mevi.pupfocus.tema.Tema
-import com.mevi.pupfocus.tema.Tinta
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import pupfocus.sharedui.generated.resources.Res
@@ -184,15 +180,7 @@ private fun Arranque(estado: EstadoAntesDeEmpezar, alEmpezar: () -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Button(
-            onClick = alEmpezar,
-            modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp),
-            shape = RoundedCornerShape(16.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = Durazno, contentColor = Tinta),
-            contentPadding = PaddingValues(12.dp),
-        ) {
-            Text("Empezar", fontFamily = Tema.letras.texto, fontWeight = FontWeight.ExtraBold, fontSize = 17.sp)
-        }
+        BotonPrincipal("Empezar", alEmpezar)
         Text(
             text = buildAnnotatedString {
                 append("${estado.resumen}\n${terminasA(hora)}")

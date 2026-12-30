@@ -2,6 +2,7 @@ package com.mevi.pupfocus.componentes
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -23,7 +24,20 @@ private val EnMenu = Color(0xFFC9DDD0)
 
 /** Panel verde de abajo, con el menú al final. */
 @Composable
-fun PanelInferior(actual: Destino, alElegir: (Destino) -> Unit, contenido: @Composable () -> Unit) {
+fun PanelInferior(actual: Destino, alElegir: (Destino) -> Unit, contenido: @Composable () -> Unit) = PanelInferior {
+    contenido()
+    MenuInferior(
+        actual = actual,
+        alElegir = alElegir,
+        colorActual = Color.White,
+        colorNormal = EnMenu,
+        modifier = Modifier.padding(top = 4.dp, bottom = 8.dp),
+    )
+}
+
+/** El mismo panel, para las pantallas que no llevan menú. */
+@Composable
+fun PanelInferior(contenido: @Composable ColumnScope.() -> Unit) {
     Column(
         Modifier
             .fillMaxWidth()
@@ -32,14 +46,6 @@ fun PanelInferior(actual: Destino, alElegir: (Destino) -> Unit, contenido: @Comp
             .windowInsetsPadding(
                 WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal),
             ),
-    ) {
-        contenido()
-        MenuInferior(
-            actual = actual,
-            alElegir = alElegir,
-            colorActual = Color.White,
-            colorNormal = EnMenu,
-            modifier = Modifier.padding(top = 4.dp, bottom = 8.dp),
-        )
-    }
+        content = contenido,
+    )
 }

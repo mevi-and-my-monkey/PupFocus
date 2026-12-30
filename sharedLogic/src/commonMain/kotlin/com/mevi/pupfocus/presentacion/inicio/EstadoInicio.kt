@@ -2,7 +2,7 @@ package com.mevi.pupfocus.presentacion.inicio
 
 import com.mevi.pupfocus.dominio.ciclo.Actividad
 
-/** Lo que muestra Inicio: antes de empezar, o el momento del ciclo en curso. */
+/** Lo que muestra Inicio: antes de empezar, el permiso o el momento del ciclo en curso. */
 sealed interface EstadoInicio
 
 data class EstadoAntesDeEmpezar(
@@ -14,6 +14,9 @@ data class EstadoAntesDeEmpezar(
     /** Hora en milisegundos; cada teléfono la escribe con su formato de 12 o 24 horas. */
     val terminaEn: Long,
 ) : EstadoInicio
+
+/** Ramón pregunta si puede avisar, la primera vez que se toca "Empezar". */
+data object EstadoPermisoDeAvisos : EstadoInicio
 
 /** Va antes de la hora ya escrita por el teléfono: "a la 1:00", pero "a las 11:36". */
 fun terminasA(hora: String): String =
