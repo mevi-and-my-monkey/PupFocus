@@ -1,7 +1,6 @@
 import SharedLogic
 import SwiftUI
 
-/// Ramón, con su ropa, respira, mueve la cola y parpadea. Con "reducir movimiento" se queda quieto.
 struct RamonSentado: View {
     static let proporcion: CGFloat = 596 / 1000
 
@@ -64,8 +63,6 @@ struct RamonSentado: View {
         if atuendo.gorro { Image(.ramonRopaGorro).resizable() }
     }
 
-    /// Ida de 1.9 s y regreso igual: la cola del diseño, y media respiración de 3.8 s.
-    /// Son cuadros clave y no `phaseAnimator` porque su animación se contagiaba al parpadeo.
     @KeyframesBuilder<Double>
     private func vaiven(de inicio: Double, a fin: Double) -> some Keyframes<Double> {
         LinearKeyframe(fin, duration: 1.9, timingCurve: .easeInOut)

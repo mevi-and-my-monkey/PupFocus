@@ -8,15 +8,12 @@ import android.os.Build
 import com.mevi.pupfocus.dominio.avisos.Aviso
 import com.mevi.pupfocus.dominio.avisos.ProgramadorDeAvisos
 
-/** Los de un ciclo de 8 sesiones, el más largo que se puede elegir. */
 private const val MAXIMO_DE_AVISOS = 23
 
-/** Una alarma por aviso, numeradas desde 0. Llegan aunque la app esté cerrada. */
 class ProgramadorDeAlarmas(private val contexto: Context) : ProgramadorDeAvisos {
     private val alarmas = contexto.getSystemService(AlarmManager::class.java)
 
     override fun programar(avisos: List<Aviso>) {
-        // Los que ya se mostraron hablan del plan anterior.
         contexto.quitarAvisos()
         cancelarLasAnteriores()
         avisos.forEachIndexed { numero, aviso ->
@@ -34,7 +31,6 @@ class ProgramadorDeAlarmas(private val contexto: Context) : ProgramadorDeAvisos 
         }
     }
 
-    /** Revisa todos los números: Android puede olvidar el de un aviso que ya sonó y dejar un hueco. */
     private fun cancelarLasAnteriores() = repeat(MAXIMO_DE_AVISOS) { numero ->
         val anterior = PendingIntent.getBroadcast(
             contexto,
@@ -50,7 +46,6 @@ class ProgramadorDeAlarmas(private val contexto: Context) : ProgramadorDeAvisos 
 
     private fun intent() = Intent(contexto, AlLlegarElAviso::class.java)
 
-    /** Solo en Android 12 la persona puede quitar este permiso. */
     private fun puedeSerExacta() =
         Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarmas.canScheduleExactAlarms()
 }

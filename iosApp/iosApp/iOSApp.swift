@@ -13,7 +13,6 @@ struct iOSApp: App {
 
     init() {
         let bloqueo = ActividadDelTiempo()
-        // Lee GoogleService-Info.plist, que se descarga de Firebase y no se sube a GitHub.
         FirebaseApp.configure()
         let dependencias = Dependencias(
             almacen: AlmacenIos(), programador: ProgramadorDeNotificaciones(), bloqueo: bloqueo,
@@ -33,7 +32,6 @@ struct iOSApp: App {
     var body: some Scene {
         WindowGroup {
             Raiz(dependencias: dependencias, inicio: inicio, permiso: permiso) { botones.inicioALaVista = $0 }
-                // Google regresa a la app con un enlace.
                 .onOpenURL { GIDSignIn.sharedInstance.handle($0) }
         }
     }

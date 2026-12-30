@@ -1,7 +1,6 @@
 import SharedLogic
 import SwiftUI
 
-/// Los tres pasos se recorren con el dedo; el panel verde se queda en su lugar y cambia de contenido.
 struct PantallaDePasos: View {
     let estado: EstadoPasos
     let alIrA: (Paso) -> Void
@@ -13,10 +12,8 @@ struct PantallaDePasos: View {
     @Environment(\.accessibilityReduceMotion) private var reducirMovimiento
     @FocusState private var escribiendo: Bool
     @State private var nombre = ""
-    /// La página a la vista. Es aparte del estado para que un cambio a medio deslizar no la regrese.
     @State private var pagina = Paso.ramon
 
-    /// Las páginas siguen un poco debajo del panel, para verse en sus esquinas redondas.
     private let bajoElPanel: CGFloat = 26
 
     var body: some View {
@@ -93,7 +90,6 @@ struct PantallaDePasos: View {
 
     private var pregunta: some View {
         VStack(alignment: .leading, spacing: 8) {
-            // El campo ya lo dice.
             Text("¿Cómo te llamas?").font(.headline).accessibilityHidden(true)
             TextField("¿Cómo te llamas?", text: $nombre, prompt: Text("Tu nombre").foregroundStyle(Color(fijo: 0x757575)))
                 .textContentType(.givenName)
@@ -110,7 +106,6 @@ struct PantallaDePasos: View {
     }
 }
 
-/// Los puntos de Apple, que también se tocan y se leen con VoiceOver.
 private struct Puntos: UIViewRepresentable {
     let actual: Int
     let total: Int

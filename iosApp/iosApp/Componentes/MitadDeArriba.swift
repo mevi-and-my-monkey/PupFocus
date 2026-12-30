@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// Lo que se ve encima de una hoja a media altura.
 struct MitadDeArriba<Contenido: View>: View {
     @ViewBuilder let contenido: () -> Contenido
 

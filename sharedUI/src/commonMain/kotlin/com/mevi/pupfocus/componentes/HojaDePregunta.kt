@@ -22,7 +22,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mevi.pupfocus.tema.Tema
 
-/** Una pregunta que sale de abajo, con sus botones. Tocar afuera la cierra. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HojaDePregunta(

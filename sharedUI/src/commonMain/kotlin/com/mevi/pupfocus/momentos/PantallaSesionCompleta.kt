@@ -76,7 +76,6 @@ fun PantallaSesionCompleta(estado: EstadoSesionCompleta, alSeguir: () -> Unit, a
     }
 }
 
-/** Cuántas sesiones lleva y que el descanso ya está corriendo. */
 @Composable
 private fun EnQueVa(estado: EstadoSesionCompleta) {
     Column(
@@ -103,7 +102,6 @@ private fun PremioNuevo(premio: Premio) {
         horizontalArrangement = Arrangement.spacedBy(14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        // Sobre crema se distinguen todos los objetos, como en su rincón.
         Box(Modifier.background(Crema, RoundedCornerShape(14.dp)).padding(6.dp)) {
             Image(
                 painter = imagen("mini", premio.id),

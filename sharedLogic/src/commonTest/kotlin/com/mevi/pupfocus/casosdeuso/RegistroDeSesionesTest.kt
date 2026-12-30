@@ -13,7 +13,6 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-/** Las sesiones terminan en los minutos 25, 55, 85 y 115. Aquí cada día dura 1000 minutos. */
 class RegistroDeSesionesTest {
     private val almacen = AlmacenEnMemoria()
     private val ciclos = CicloEnAlmacen(almacen)

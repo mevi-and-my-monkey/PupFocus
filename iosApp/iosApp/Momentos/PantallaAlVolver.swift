@@ -17,7 +17,6 @@ struct PantallaAlVolver: View {
                 VStack(alignment: .leading, spacing: 10) {
                     Text("¡Volviste!\n¿Estuviste concentrado?")
                         .font(.custom("YoungSerif-Regular", size: 28, relativeTo: .title))
-                        // Más grande partiría las palabras.
                         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
                         .accessibilityAddTraits(.isHeader)
                     Text(estado.explicacion)
@@ -74,7 +73,6 @@ private struct Sesion: View {
     private var duracion: some View { Text(sesion.duracion).font(.headline) }
 }
 
-/// El círculo con palomita que usa Apple para elegir de una lista.
 private struct Marca: ToggleStyle {
     func makeBody(configuration: Configuration) -> some View {
         Button { configuration.isOn.toggle() } label: {

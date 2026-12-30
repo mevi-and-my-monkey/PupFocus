@@ -9,7 +9,6 @@ struct AjustesDeLaApp: View {
     let permiso: PermisoDeAvisos
     let cuenta: ModeloCuenta
     let acceso: Modelo<PresentadorAcceso, EstadoAcceso>
-    /// La persona pudo borrar todo: la app vuelve a la bienvenida.
     let alBorrar: () -> Void
 
     @State private var entrando = false
@@ -42,12 +41,10 @@ struct AjustesDeLaApp: View {
         guard prendido, !permiso.concedido else { return }
         Task {
             await permiso.activar()
-            // Con el permiso recién dado, los avisos del ciclo se vuelven a programar.
             if permiso.concedido { hacer { p, ahora in p.avisar(prendido: true, ahora: ahora) } }
         }
     }
 
-    /// Inicio también se vuelve a leer: muestra los minutos y las sesiones.
     private func hacer(_ accion: (PresentadorAjustes, Int64) -> Void) {
         modelo.hacer { accion($0, RelojKt.horaDelTelefono()) }
         inicio.hacer { _, _ in }

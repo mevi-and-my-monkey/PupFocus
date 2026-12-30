@@ -75,7 +75,6 @@ fun PantallaHistorial(
 private fun Filtros(filtros: List<Filtro>, alFiltrar: (Actividad?) -> Unit) {
     val forma = RoundedCornerShape(16.dp)
     val colores = Tema.colores
-    // Con letra muy grande pasan a otro renglón.
     FlowRow(
         modifier = Modifier.padding(top = 12.dp).selectableGroup(),
         horizontalArrangement = Arrangement.spacedBy(7.dp),

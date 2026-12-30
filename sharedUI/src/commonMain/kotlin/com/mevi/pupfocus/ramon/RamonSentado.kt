@@ -40,7 +40,6 @@ import pupfocus.sharedui.generated.resources.ramon_ropa_gorro
 import pupfocus.sharedui.generated.resources.ramon_ropa_lentes
 import pupfocus.sharedui.generated.resources.ramon_ropa_torso
 
-/** Ancho entre alto de Ramón sentado y saludando. */
 const val PROPORCION_RAMON = 596f / 1000f
 
 internal val Pies = TransformOrigin(0.5f, 1f)
@@ -48,7 +47,6 @@ internal val BaseDeLaCola = TransformOrigin(0.69f, 0.766f)
 internal val SuaveEntradaYSalida = CubicBezierEasing(0.42f, 0f, 0.58f, 1f)
 private val BrilloDeNoche = ColorFilter.colorMatrix(ColorMatrix().apply { setToScale(0.9f, 0.9f, 0.9f, 1f) })
 
-/** Ramón, con su ropa, respira, mueve la cola y parpadea. Con "reducir movimiento" se queda quieto. */
 @Composable
 fun RamonSentado(modifier: Modifier = Modifier) {
     val atuendo = LocalAtuendo.current
@@ -79,7 +77,6 @@ fun RamonSentado(modifier: Modifier = Modifier) {
     }
 }
 
-/** Lo que dicen los lectores de pantalla. */
 internal fun Modifier.esRamon(): Modifier = semantics {
     contentDescription = "Ramón"
     role = Role.Image
@@ -95,7 +92,6 @@ internal fun Capa(imagen: DrawableResource, modifier: Modifier = Modifier, tinte
     )
 }
 
-/** respiracion y parpados van de 0 a 1; cola, en grados. Se leen al dibujar para no recomponer. */
 private class Gestos(val respiracion: State<Float>, val cola: State<Float>, val parpados: State<Float>)
 
 @Composable
@@ -126,7 +122,6 @@ private fun gestosVivos(): Gestos {
     )
 }
 
-/** ida en milisegundos, y regreso igual. Los 1.9 s son la cola del diseño y media respiración de 3.8 s. */
 @Composable
 internal fun InfiniteTransition.vaiven(
     desde: Float,
@@ -140,7 +135,6 @@ internal fun InfiniteTransition.vaiven(
     label = label,
 )
 
-/** Android pone la escala de animación en 0 al activar "quitar animaciones". */
 @Composable
 internal fun movimientoReducido(): Boolean =
     rememberCoroutineScope().coroutineContext[MotionDurationScale]?.scaleFactor == 0f

@@ -2,7 +2,6 @@ import ActivityKit
 import Foundation
 import SharedLogic
 
-/// El tiempo en la pantalla de bloqueo y en la Dynamic Island. iOS lo cuenta solo hasta la hora de fin.
 final class ActividadDelTiempo: PantallaDeBloqueo {
     private typealias Actividad = Activity<AtributosDelTiempo>
     private var pendiente: Task<Void, Never>?
@@ -10,14 +9,12 @@ final class ActividadDelTiempo: PantallaDeBloqueo {
     func mostrar(ciclo: Ciclo?, ahora: Int64) {
         let contenido = ciclo.flatMap { TarjetasDeBloqueoKt.tarjetasDe(ciclo: $0, ahora: ahora) }.map(contenido)
         let anterior = pendiente
-        // Uno tras otro, para que el último cambio sea el que se queda.
         pendiente = Task { @MainActor in
             await anterior?.value
             await poner(contenido)
         }
     }
 
-    /// Con la app cerrada, iOS la vuelve a dormir en cuanto acaba el botón: hay que esperar el cambio.
     func terminarCambios() async { await pendiente?.value }
 
     @MainActor
@@ -30,7 +27,6 @@ final class ActividadDelTiempo: PantallaDeBloqueo {
         if let actividad = vivas.first {
             await actividad.update(contenido)
         } else {
-            // Falla si la persona apagó las actividades en vivo o la app no está abierta: la sesión sigue igual.
             _ = try? Actividad.request(attributes: AtributosDelTiempo(), content: contenido)
         }
     }

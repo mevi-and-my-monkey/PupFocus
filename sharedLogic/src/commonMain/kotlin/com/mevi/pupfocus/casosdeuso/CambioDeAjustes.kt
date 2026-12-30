@@ -7,10 +7,6 @@ import com.mevi.pupfocus.dominio.ajustes.conModoNoche
 import com.mevi.pupfocus.dominio.ajustes.restar
 import com.mevi.pupfocus.dominio.ajustes.sumar
 
-/**
- * Lo que la persona puede cambiar en Ajustes. Los minutos, las sesiones y el inicio automático
- * se usan desde la siguiente vez que toque "Empezar"; los avisos cambian en el momento.
- */
 class CambioDeAjustes(private val ajustes: RepositorioDeAjustes, private val control: ControlDelCiclo) {
     fun leer(): Ajustes = ajustes.leer()
 

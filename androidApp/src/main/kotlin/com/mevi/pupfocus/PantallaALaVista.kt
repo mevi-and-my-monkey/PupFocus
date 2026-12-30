@@ -5,7 +5,6 @@ import android.app.Application
 import android.os.Bundle
 import java.lang.ref.WeakReference
 
-/** Recuerda qué pantalla está abierta, para las ventanas del teléfono que van encima. */
 class PantallaALaVista : Application.ActivityLifecycleCallbacks {
     private var actividad = WeakReference<Activity>(null)
 

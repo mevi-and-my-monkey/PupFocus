@@ -11,7 +11,6 @@ import com.mevi.pupfocus.dominio.cuenta.Cuenta
 import com.mevi.pupfocus.dominio.cuenta.Falla
 import com.mevi.pupfocus.dominio.cuenta.ServicioDeCuentas
 
-/** Junta lo del teléfono con lo de la cuenta y guarda el resultado en los dos lados. */
 class CopiaDelAvance(
     private val cuentas: ServicioDeCuentas,
     private val nube: CopiaEnLaNube,
@@ -24,23 +23,19 @@ class CopiaDelAvance(
     var enCurso = false
         private set
 
-    /** Por qué no se pudo la última vez. */
     var falla: Falla? = null
         private set
 
     private var detenida = false
     private var alQuedarLibre: (() -> Unit)? = null
 
-    /** La hora de la última copia de esa cuenta en este teléfono. */
     fun ultima(cuenta: Cuenta): Long? = copiaDe(cuenta)?.momento
 
-    /** Sin cuenta, o si ya se está guardando, no hace nada. */
     fun guardar(ahora: Long, alTerminar: () -> Unit) {
         val cuenta = cuentas.actual()
         if (cuenta == null || enCurso || detenida) return alTerminar()
         enCurso = true
         nube.leer(cuenta.id) { copiado, problema ->
-            // Mientras respondía, la persona pudo cerrar la sesión o pedir que se borre la cuenta.
             if (problema != null || detenida || cuentas.actual()?.id != cuenta.id) {
                 terminar(problema, alTerminar)
             } else {
@@ -49,7 +44,6 @@ class CopiaDelAvance(
         }
     }
 
-    /** No vuelve a guardar hasta que se reanude. Avisa cuando ya no hay nada a medias. */
     fun detener(alQuedarQuieta: () -> Unit) {
         detenida = true
         if (enCurso) alQuedarLibre = alQuedarQuieta else alQuedarQuieta()
@@ -59,20 +53,17 @@ class CopiaDelAvance(
         detenida = false
     }
 
-    /** Olvida cuándo fue la última copia. */
     fun olvidar() {
         copias.guardar(null)
         falla = null
     }
 
-    /** Lo del teléfono se lee hasta aquí, porque pudo cambiar mientras respondía la nube. */
     private fun juntarConElTelefono(cuenta: Cuenta, copiado: Avance?, ahora: Long): Avance {
         control.ponerAlDia(ahora)
         val local = telefono.leer()
         if (copiado == null) return local
         val junto = juntar(local, copiado, copiaDe(cuenta)?.preferencias, calendario)
         telefono.guardar(junto)
-        // Quien ya tenía copia no necesita los primeros pasos.
         encuentro.darPorHecho()
         if (junto.preferencias.ajustes != local.preferencias.ajustes) control.reprogramarAvisos(ahora)
         return junto

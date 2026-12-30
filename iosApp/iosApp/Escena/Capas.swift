@@ -1,12 +1,10 @@
 import SwiftUI
 
-/// El diseño mide 320 de ancho, y los botones empiezan a los 528 de alto.
 enum Diseno {
     static let tamano = CGSize(width: 320, height: 640)
     static let dondeEmpiezaElPanel: CGFloat = 528
 }
 
-/// Dónde va una imagen en el diseño. El eje va de 0 a 1 dentro de la imagen: desde ahí gira y crece.
 struct Marco {
     var x: CGFloat
     var y: CGFloat
@@ -26,7 +24,6 @@ struct Marco {
         return otro
     }
 
-    /// x, y es el cuello.
     static func cabeza(_ x: CGFloat, _ y: CGFloat, escala: CGFloat = 1, giro: Double = 0, volteada: Bool = false) -> Marco {
         Marco(
             x: x - 127, y: y - 287, ancho: 276, alto: 463,
@@ -34,7 +31,6 @@ struct Marco {
         )
     }
 
-    /// x, y es donde nace la cola.
     static func cola(_ x: CGFloat, _ y: CGFloat, escala: CGFloat, giro: Double = 0, volteada: Bool = true) -> Marco {
         Marco(
             x: x - 190, y: y - 355, ancho: 276, alto: 463,
@@ -52,7 +48,6 @@ struct Movimiento {
     var opacidad: Pista?
 }
 
-/// Mueve varias capas juntas, desde un punto del diseño.
 struct EnGrupo {
     let eje: UnitPoint
     let movimiento: Movimiento
@@ -68,7 +63,6 @@ struct CapaDeEscena {
     let marco: Marco
     var movimiento: Movimiento?
     var grupo: EnGrupo?
-    /// Para las imágenes blancas que se pintan según sea día o noche.
     var delColorDelTexto = false
 
     init(

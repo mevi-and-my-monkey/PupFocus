@@ -87,7 +87,6 @@ fun PantallaProgreso(estado: ProgresoConSesiones, alVerHistorial: () -> Unit, al
     }
 }
 
-/** Primero los ganados y después sus huecos. */
 @Composable
 private fun Retratos(ganados: List<RetratoGanado>, faltan: List<RetratoPendiente>) {
     val lugares: List<LugarDeRetrato> = ganados + faltan
@@ -117,7 +116,6 @@ private fun RetratoGanado.marco(): Color = when (id) {
     "risa" -> Color(0xFFC96A2B)
     "paliacate" -> Color(0xFF2F7566)
     "dormido" -> Color(0xFF792A39)
-    // El diseño no muestra el de los lentes.
     else -> Color(0xFF2B4A78)
 }
 
@@ -133,7 +131,6 @@ private fun Hueco(retrato: RetratoPendiente, modifier: Modifier) {
                 fontWeight = FontWeight.SemiBold,
                 textAlign = TextAlign.Center,
             ),
-            // Sin partir palabras: si la letra es muy grande, se encoge.
             softWrap = false,
             maxLines = 2,
             autoSize = TextAutoSize.StepBased(minFontSize = 8.sp, maxFontSize = 15.sp, stepSize = 0.5.sp),

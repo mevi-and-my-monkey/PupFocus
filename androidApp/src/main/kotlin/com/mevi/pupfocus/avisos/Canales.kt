@@ -6,10 +6,6 @@ import android.content.Context
 import android.os.Build
 import com.mevi.pupfocus.dominio.avisos.Sonido
 
-/**
- * Un canal por sonido. Android no deja cambiar el sonido de un canal ya creado:
- * cuando lleguen los ladridos hay que cambiar también el id.
- */
 val Sonido.canal: String
     get() = when (this) {
         Sonido.DESCANSO -> "descanso"
@@ -26,7 +22,6 @@ private val Sonido.nombreDelCanal: String
         Sonido.NINGUNO -> "Sin ladridos"
     }
 
-/** Suena el aviso, no el contador. Con importancia normal, el teléfono lo muestra también bloqueado. */
 const val CANAL_DEL_TIEMPO = "tiempo"
 
 fun crearCanales(contexto: Context) {

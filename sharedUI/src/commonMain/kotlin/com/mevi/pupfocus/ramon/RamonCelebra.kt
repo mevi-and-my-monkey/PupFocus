@@ -20,7 +20,6 @@ import pupfocus.sharedui.generated.resources.ramon_cuerpo_celebra
 
 private val AltoDelBrinco = 22.dp
 
-/** Dos brincos cada 3 segundos y la cola muy rápida. Con "reducir movimiento" se queda quieto. */
 @Composable
 fun RamonCelebra(modifier: Modifier = Modifier) {
     val fiesta = if (movimientoReducido()) fiestaQuieta() else fiestaViva()
@@ -46,7 +45,6 @@ fun RamonCelebra(modifier: Modifier = Modifier) {
     }
 }
 
-/** brinco va de 0 a 1; ancho y alto son su estirón, y cola, los grados. */
 private class Fiesta(
     val brinco: State<Float>,
     val ancho: State<Float>,

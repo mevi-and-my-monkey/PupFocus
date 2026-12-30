@@ -2,12 +2,10 @@ package com.mevi.pupfocus.dominio.calendario
 
 data class Fecha(val anio: Int, val mes: Int, val dia: Int)
 
-/** 0 es lunes y 6 es domingo. El 1 de enero de 1970, el día 0, fue jueves. */
 fun diaDeLaSemana(dia: Long): Int = (dia + 3).mod(7)
 
 fun lunesDe(dia: Long): Long = dia - diaDeLaSemana(dia)
 
-/** De número de día a fecha. El año se cuenta desde marzo para que el 29 de febrero quede al final. */
 fun fechaDe(dia: Long): Fecha {
     val desdeMarzoDel0 = dia + 719_468
     val era = desdeMarzoDel0.floorDiv(DIAS_EN_400_ANIOS)

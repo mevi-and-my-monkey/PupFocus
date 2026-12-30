@@ -19,15 +19,12 @@ import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.mevi.pupfocus.R
 import com.mevi.pupfocus.dominio.cuenta.Falla
 
-/** La ventana del teléfono para elegir una cuenta de Google. Se abre sobre la pantalla que está a la vista. */
 class VentanaDeGoogle(private val contexto: Context, private val pantalla: () -> Activity?) {
     private val credenciales = CredentialManager.create(contexto)
     private val hiloDeLaPantalla = ContextCompat.getMainExecutor(contexto)
 
-    /** Da el permiso que Firebase cambia por una sesión, o por qué no se pudo. */
     fun pedir(alTerminar: (String?, Falla?) -> Unit) {
         val actividad = pantalla() ?: return alTerminar(null, Falla.OTRA)
-        // El plugin de Google saca este número de google-services.json.
         val opcion = GetSignInWithGoogleOption.Builder(contexto.getString(R.string.default_web_client_id)).build()
         credenciales.getCredentialAsync(
             context = actividad,
@@ -41,7 +38,6 @@ class VentanaDeGoogle(private val contexto: Context, private val pantalla: () ->
                 }
 
                 override fun onError(e: GetCredentialException) {
-                    // En la tienda casi siempre es la huella que falta en Firebase: ver diseno/PUBLICAR.md.
                     if (e !is GetCredentialCancellationException) Log.w("PupFocus", "Google no dejó entrar: ${e.type}", e)
                     alTerminar(null, e.falla())
                 }
@@ -49,7 +45,6 @@ class VentanaDeGoogle(private val contexto: Context, private val pantalla: () ->
         )
     }
 
-    /** Para que la próxima vez vuelva a preguntar con qué cuenta. */
     fun olvidar() = credenciales.clearCredentialStateAsync(
         request = ClearCredentialStateRequest(),
         cancellationSignal = null,

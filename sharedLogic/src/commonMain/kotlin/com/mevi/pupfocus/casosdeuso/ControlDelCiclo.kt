@@ -22,11 +22,6 @@ import com.mevi.pupfocus.dominio.ciclo.sesionQueEspera
 import com.mevi.pupfocus.dominio.ciclo.tramoEn
 import com.mevi.pupfocus.dominio.ciclo.volverAlDescanso
 
-/**
- * Lo que la persona puede hacer con el ciclo. Cada cambio se guarda, vuelve a programar los avisos
- * y actualiza la pantalla de bloqueo.
- * Antes de cambiar el plan se anotan las sesiones que ya terminaron, para no perderlas.
- */
 class ControlDelCiclo(
     private val ciclos: RepositorioDeCiclo,
     private val ajustes: RepositorioDeAjustes,
@@ -34,7 +29,6 @@ class ControlDelCiclo(
     private val programador: ProgramadorDeAvisos,
     private val bloqueo: PantallaDeBloqueo,
 ) {
-    /** null si no hay ciclo o si ya terminó. */
     fun enCurso(ahora: Long): Ciclo? = ciclos.leer()?.alDia(ahora)?.takeIf { it.tramoEn(ahora) != null }
 
     fun empezar(actividad: Actividad, ahora: Long) {
@@ -42,30 +36,24 @@ class ControlDelCiclo(
         guardar(cicloDesde(sesionPorEmpezar(ahora), actividad, ahora), ahora)
     }
 
-    /** 1, salvo que un ciclo esté esperando su siguiente sesión. */
     fun sesionPorEmpezar(ahora: Long): Int =
         ciclos.leer()?.alDia(ahora)?.sesionQueEspera(ahora)?.takeIf { it <= ajustes.leer().ciclo } ?: 1
 
-    /** La del último ciclo; null si se terminó antes. */
     fun ultimaActividad(): Actividad? = ciclos.leer()?.actividad
 
     fun pausarOContinuar(ahora: Long) = cambiarSesion(ahora) {
         if (it.enPausa) it.continuar(ahora) else it.pausar(ahora)
     }
 
-    /** Una pausa corta que termina sola. */
     fun pausarUnRato(ahora: Long) = cambiarSesion(ahora) { it.pausar(ahora, MINUTOS_DE_PAUSA) }
 
-    /** Repite solo la sesión actual, no todo el ciclo. */
     fun reiniciar(ahora: Long) = cambiarSesion(ahora) { it.reiniciarTramo(ahora) }
 
-    /** Empieza la siguiente sesión en este momento; después del descanso largo, otro ciclo. */
     fun saltarDescanso(ahora: Long) = cambiar(ahora) { ciclo ->
         val descanso = ciclo.tramoEn(ahora)
         when {
             descanso == null || descanso.fase == Fase.FOCO -> ciclo
             descanso != ciclo.plan.last() -> ciclo.saltarTramo(ahora)
-            // Aquí termina el plan: sigue otra sesión del mismo ciclo o uno nuevo.
             else -> {
                 val sigue = if (descanso.fase == Fase.CORTO) descanso.sesion + 1 else 1
                 cicloDesde(sigue.takeIf { it <= ajustes.leer().ciclo } ?: 1, ciclo.actividad, ahora)
@@ -73,10 +61,8 @@ class ControlDelCiclo(
         }
     }
 
-    /** Cancela el plan. Si había una sesión a medias, no cuenta. */
     fun terminar(ahora: Long) = cambiar(ahora) { null }
 
-    /** avisoDe es la hora del aviso que se tocó: uno viejo ya no puede cambiar la sesión actual. */
     fun responder(accion: AccionDeAviso, avisoDe: Long, ahora: Long) = when (accion) {
         AccionDeAviso.CINCO_MINUTOS_MAS -> cambiar(ahora) {
             if (it.tramoEn(ahora)?.inicio == avisoDe) it.volverAlDescanso(ahora, MINUTOS_EXTRA) else it
@@ -84,7 +70,6 @@ class ControlDelCiclo(
         AccionDeAviso.HOY_YA_NO -> terminar(ahora)
     }
 
-    /** Los botones de la pantalla de bloqueo. Uno que ya no corresponde al momento solo la pone al día. */
     fun responder(accion: AccionDeBloqueo, ahora: Long) {
         when (accion) {
             AccionDeBloqueo.PAUSAR -> cambiarSesion(ahora) { if (it.enPausa) it else it.pausar(ahora) }
@@ -95,18 +80,14 @@ class ControlDelCiclo(
         actualizarBloqueo(ahora)
     }
 
-    /** Se llama al cambiar de tramo con la app cerrada, si el teléfono lo permite. */
     fun actualizarBloqueo(ahora: Long) = mostrarEnBloqueo(enCurso(ahora), ahora)
 
-    /** Anota las sesiones que ya terminaron. */
     fun ponerAlDia(ahora: Long) {
         registro.ponerAlDia(ahora)
     }
 
-    /** Quita el ciclo, aunque ya haya terminado, junto con sus avisos. */
     fun olvidar(ahora: Long) = guardar(null, ahora)
 
-    /** Los teléfonos borran los avisos al reiniciarse o al forzar el cierre: aquí se vuelven a poner. */
     fun reprogramarAvisos(ahora: Long) = programarAvisos(enCurso(ahora), ahora)
 
     private fun cicloDesde(sesion: Int, actividad: Actividad, ahora: Long): Ciclo {
@@ -114,7 +95,6 @@ class ControlDelCiclo(
         return Ciclo(valores.planAlEmpezar(ahora, sesion), valores.ciclo, actividad)
     }
 
-    /** Un toque que llega cuando la sesión ya terminó no debe cambiar el descanso. */
     private fun cambiarSesion(ahora: Long, cambio: (Ciclo) -> Ciclo) = cambiar(ahora) {
         if (it.tramoEn(ahora)?.fase == Fase.FOCO) cambio(it) else it
     }
@@ -136,7 +116,6 @@ class ControlDelCiclo(
         mostrarEnBloqueo(ciclo, ahora)
     }
 
-    /** "Notificaciones" también decide si el tiempo se ve fuera de la app. */
     private fun mostrarEnBloqueo(ciclo: Ciclo?, ahora: Long) =
         bloqueo.mostrar(ciclo.takeIf { ajustes.leer().avisos == true }, ahora)
 

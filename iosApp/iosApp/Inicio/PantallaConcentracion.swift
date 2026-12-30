@@ -13,7 +13,6 @@ struct PantallaConcentracion: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            // Por encima de lo que se mueve en el fondo.
             Group {
                 encabezado
                 Temporizador(tiempo: estado.tiempo)
@@ -28,7 +27,6 @@ struct PantallaConcentracion: View {
         .background {
             ZStack {
                 Color(.pared)
-                // Las fugaces traen sus propias estrellas.
                 if modo == .dark, estado.escena.deNoche != .estrellasFugaces { Estrellas() }
             }
             .ignoresSafeArea()
@@ -38,7 +36,6 @@ struct PantallaConcentracion: View {
         }
     }
 
-    /// En qué sesión va. En pausa se vuelve una etiqueta llena, para que se note.
     private var enQueVa: some View {
         VStack(spacing: 2) {
             Text(estado.sesion)
@@ -69,7 +66,6 @@ struct PantallaConcentracion: View {
                 Text(estado.racha)
             }
             .lineLimit(1)
-            // Con letra muy grande no caben juntos: uno debajo del otro.
             VStack(alignment: .leading) {
                 Text(estado.saludo)
                 Text(estado.racha)

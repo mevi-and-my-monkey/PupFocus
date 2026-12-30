@@ -26,13 +26,10 @@ private val ColoresDeHojas = listOf(Color(0xFFE0732B), Color(0xFF7F9F72), Color(
 private val Rabito = Color(0x996B4630)
 private val Luz = Color(0xFFFFE9A8)
 
-/** El cielo va desde arriba de la pantalla hasta los botones. letras es hasta donde llegan los textos. En dp. */
 private class Cielo(val ancho: Float, val alto: Float, val letras: Float, val colores: ColoresDelCielo) {
-    /** Detrás de las letras casi se borra, para que siempre se lean. */
     fun opacidad(y: Float): Float = 0.27f + 0.73f * ((y - letras + 24f) / 24f).coerceIn(0f, 1f)
 }
 
-/** Va detrás del sillón. letras es lo que hay arriba de esta escena, en dp. */
 @Composable
 internal fun FondoVivo(fondo: Fondo, segundos: State<Float>, letras: () -> Float, modifier: Modifier = Modifier) {
     val colores = if (Tema.deNoche) CieloDeNoche else CieloDeDia
@@ -55,7 +52,6 @@ internal fun FondoVivo(fondo: Fondo, segundos: State<Float>, letras: () -> Float
     }
 }
 
-/** Van delante de Ramón, a los lados. */
 @Composable
 internal fun Luciernagas(segundos: State<Float>, modifier: Modifier = Modifier) {
     Canvas(modifier) {
@@ -80,7 +76,6 @@ private fun DrawScope.enDp(sube: Float = 0f, dibujo: DrawScope.() -> Unit) =
         translate(top = -sube)
     }) { dibujo() }
 
-/** Siempre el mismo número para la misma pareja, de 0 a 1: así las dos apps se ven igual. */
 private fun azar(i: Int, cual: Int): Float {
     val revuelto = (i + 1) * 7_919 + (cual + 1) * 104_729
     return ((revuelto xor (revuelto shr 5)) * 48_271L % 1_009) / 1_009f
@@ -176,11 +171,9 @@ private fun DrawScope.estrellas(cielo: Cielo, t: Float) {
     }
 }
 
-/** Su opacidad y lo que ha recorrido. */
 private val Fugaz = Pista(9f, 0f to 0f, 0.72f to 0f, 0.74f to 1f, 0.84f to 0f, 1f to 0f) to
     Pista(9f, 0f to 0f, 0.72f to 0f, 0.84f to 1f, 1f to 1f)
 
-/** De 0 a 1 en el ancho, y dp desde los botones. */
 private val LugaresDeLuciernagas = listOf(
     0.05f to 292f, 0.13f to 214f, 0.06f to 150f, 0.12f to 96f, 0.04f to 48f, 0.22f to 318f, 0.95f to 300f,
     0.84f to 330f, 0.97f to 196f, 0.88f to 168f, 0.95f to 118f, 0.90f to 60f, 0.55f to 338f,

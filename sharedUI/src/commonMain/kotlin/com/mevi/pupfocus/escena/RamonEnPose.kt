@@ -19,7 +19,6 @@ import com.mevi.pupfocus.ramon.Capa
 import com.mevi.pupfocus.ramon.LocalAtuendo
 import com.mevi.pupfocus.tema.Tema
 
-/** Ramón y sus cosas, con su ropa. Mide lo mismo que el diseño, por la escala. En pausa no se queda con los ojos cerrados. */
 @Composable
 internal fun RamonEnPose(
     pose: Pose,

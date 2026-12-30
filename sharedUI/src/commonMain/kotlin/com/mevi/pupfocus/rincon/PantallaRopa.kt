@@ -44,7 +44,6 @@ fun PantallaRopa(
     }
 }
 
-/** Ramón de cuerpo entero sobre su tapete. Medidas del diseño, en dp; crece con la pantalla. */
 @Composable
 private fun Probador(modifier: Modifier) {
     BoxWithConstraints(modifier, contentAlignment = Alignment.BottomCenter) {
@@ -67,7 +66,6 @@ private fun Probador(modifier: Modifier) {
 
 private const val ANCHO = 320f
 
-/** Ramón con gorro. */
 private const val ALTO = 345f
 
 private val Ovalo = GenericShape { tamano, _ -> addOval(Rect(Offset.Zero, tamano)) }

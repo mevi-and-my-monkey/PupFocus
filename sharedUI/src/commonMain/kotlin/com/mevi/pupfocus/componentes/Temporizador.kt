@@ -28,7 +28,6 @@ fun Temporizador(tiempo: Tiempo, color: Color, alineado: TextAlign) {
             color = color,
             fontFamily = Tema.letras.titulo,
             textAlign = alineado,
-            // Números del mismo ancho, para que el reloj no brinque al cambiar.
             fontFeatureSettings = "tnum",
         ),
         maxLines = 1,

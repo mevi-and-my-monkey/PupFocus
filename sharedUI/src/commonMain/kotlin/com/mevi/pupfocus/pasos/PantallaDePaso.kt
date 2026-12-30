@@ -38,7 +38,6 @@ import com.mevi.pupfocus.tema.Tema
 
 private val PuntoApagado = Color(0xFF6FA892)
 
-/** Título, ilustración y panel verde. Con letra muy grande el panel se desliza, para no tapar todo lo demás. */
 @Composable
 internal fun PantallaDePaso(
     encabezado: @Composable () -> Unit,
@@ -71,7 +70,6 @@ internal fun PantallaDePaso(
     }
 }
 
-/** Los tres puntos: el del paso actual es más largo. */
 @Composable
 internal fun ColumnScope.Puntos(actual: Paso) = Row(
     modifier = Modifier.align(Alignment.CenterHorizontally).clearAndSetSemantics {

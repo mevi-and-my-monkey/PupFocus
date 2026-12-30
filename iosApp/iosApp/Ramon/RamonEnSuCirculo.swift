@@ -1,8 +1,6 @@
 import SwiftUI
 
-/// Ramón delante de su círculo claro. Todo se apoya abajo; con menos espacio, se encoge.
 struct RamonEnSuCirculo<Ramon: View>: View {
-    /// Medidas del diseño desde el centro de abajo; hacia abajo es positivo.
     struct Encuadre {
         let alto: CGFloat
         let circulo: CGFloat
@@ -10,7 +8,6 @@ struct RamonEnSuCirculo<Ramon: View>: View {
         let anchoDeRamon: CGFloat
         let derecha: CGFloat
         let abajo: CGFloat
-        /// Se agranda junto con el ancho de la pantalla.
         var crece = false
     }
 

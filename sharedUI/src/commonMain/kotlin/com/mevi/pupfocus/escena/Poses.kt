@@ -4,7 +4,6 @@ import androidx.compose.animation.core.LinearEasing
 import com.mevi.pupfocus.dominio.escena.Pose
 import com.mevi.pupfocus.presentacion.rincon.Atuendo
 
-/** Las capas de cada pose, de atrás hacia adelante. Las medidas son las de la guía, "Poses al concentrarse". */
 internal fun capasDe(pose: Pose, atuendo: Atuendo, conParpados: Boolean): List<CapaDeEscena> =
     Poses(atuendo, conParpados).capas(pose)
 
@@ -114,7 +113,6 @@ private class Poses(private val atuendo: Atuendo, private val conParpados: Boole
     ) + cabeza(marcoDeCabeza(182f, 430f, escala = 0.86f, giro = 6f), Curioso) +
         CapaDeEscena("con_pelota", Marco(266f, 490f, 40f, 40f), Movimiento(y = vaiven(0f, -34f, ida = 1.6f)))
 
-    /** La cabeza con su ropa. La prenda del cuello queda detrás y no gira. */
     private fun cabeza(
         marco: Marco,
         gesto: Pista,
@@ -135,11 +133,9 @@ private class Poses(private val atuendo: Atuendo, private val conParpados: Boole
     }
 }
 
-/** x, y es el cuello. */
 private fun marcoDeCabeza(x: Float, y: Float, escala: Float = 1f, giro: Float = 0f) =
     Marco(x - 127f, y - 287f, 276f, 463f, ejeX = 0.46f, ejeY = 0.62f, giro = giro, escala = escala)
 
-/** x, y es donde nace la cola. */
 private fun marcoDeCola(x: Float, y: Float, escala: Float, giro: Float, volteada: Boolean) =
     Marco(x - 190f, y - 355f, 276f, 463f, ejeX = 0.69f, ejeY = 0.766f, giro = giro, escala = escala, volteado = volteada)
 
@@ -184,7 +180,6 @@ private fun taza() = listOf(CapaDeEscena("con_taza", Marco(18f, 446f, 298f, 88f)
         )
     }
 
-/** Suben y se borran, una después de otra. */
 private fun notas(vararg lugares: Pair<Float, Float>) = lugares.mapIndexed { i, (x, y) ->
     val desfase = listOf(0f, 1.8f, 3.4f)[i]
     CapaDeEscena(

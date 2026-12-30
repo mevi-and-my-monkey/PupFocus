@@ -1,11 +1,9 @@
 import ActivityKit
 import Foundation
 
-/// Lo que la app le pasa a la Live Activity. Los textos ya vienen hechos: la extensión solo dibuja.
 struct AtributosDelTiempo: ActivityAttributes {
     struct ContentState: Codable, Hashable {
         let actual: Tarjeta
-        /// La que se ve cuando pasa la hora de actual y la app no se ha abierto.
         let siguiente: Tarjeta?
 
         func tarjeta(vencida: Bool) -> Tarjeta { vencida ? siguiente ?? actual : actual }

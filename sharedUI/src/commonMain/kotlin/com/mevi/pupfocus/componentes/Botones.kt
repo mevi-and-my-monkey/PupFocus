@@ -25,7 +25,6 @@ import com.mevi.pupfocus.tema.Tinta
 private val Esquinas = RoundedCornerShape(16.dp)
 private val Relleno = PaddingValues(12.dp)
 
-/** El botón ancho color durazno del panel verde. En las hojas cambia de color. */
 @Composable
 fun BotonPrincipal(
     texto: String,
@@ -43,7 +42,6 @@ fun BotonPrincipal(
     ) { TextoDeBoton(texto) }
 }
 
-/** El mismo botón, solo con su orilla. */
 @Composable
 fun BotonDeOrilla(
     texto: String,
@@ -63,7 +61,6 @@ fun BotonDeOrilla(
     ) { TextoDeBoton(texto) }
 }
 
-/** La opción secundaria: solo letras. */
 @Composable
 fun BotonDeTexto(texto: String, alTocar: () -> Unit, color: Color = Crema, activo: Boolean = true) {
     TextButton(

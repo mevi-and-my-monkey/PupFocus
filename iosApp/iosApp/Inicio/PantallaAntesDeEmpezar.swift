@@ -15,7 +15,6 @@ struct PantallaAntesDeEmpezar: View {
                     opciones
                     EscenaDeRamon(encuadre: .antesDeEmpezar).frame(minHeight: 100)
                 }
-                // Con letra muy grande no cabe todo: las opciones se deslizan.
                 ScrollView { opciones }
             }
             arranque

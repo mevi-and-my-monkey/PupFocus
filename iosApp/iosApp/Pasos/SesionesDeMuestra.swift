@@ -1,7 +1,6 @@
 import SharedLogic
 import SwiftUI
 
-/// Un ciclo completo: cada renglón es una sesión con su descanso.
 struct SesionesDeMuestra: View {
     let tramos: [SesionDeMuestra]
 
@@ -11,7 +10,6 @@ struct SesionesDeMuestra: View {
         VStack(spacing: separacion) {
             ForEach(Array(tramos.enumerated()), id: \.offset) { _, tramo in
                 GeometryReader { renglon in
-                    // El descanso largo ocupa más, como en el diseño.
                     let descanso = renglon.size.width * (tramo.esLargo ? 0.37 : 0.23)
                     HStack(spacing: separacion) {
                         bloque(tramo.foco, Color(.naranja))
@@ -22,7 +20,6 @@ struct SesionesDeMuestra: View {
                 .accessibilityLabel(tramo.hablado)
             }
         }
-        // Crece con la pantalla, pero no tanto que deje de parecer una lista.
         .frame(maxHeight: 320)
         .padding(.horizontal, 24)
         .padding(.bottom, 14)

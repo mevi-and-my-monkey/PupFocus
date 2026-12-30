@@ -13,28 +13,20 @@ import com.mevi.pupfocus.presentacion.texto.enQueSesionVa
 import com.mevi.pupfocus.presentacion.texto.nombre
 import com.mevi.pupfocus.presentacion.texto.tiempoDe
 
-/** Lo que se ve con el teléfono bloqueado. */
 data class TarjetaDeBloqueo(
     val titulo: String,
     val detalle: String,
     val ramonDuerme: Boolean,
-    /** null cuando ya no hay nada que contar. */
     val reloj: RelojDeBloqueo?,
     val botones: List<BotonDeBloqueo>,
 )
 
 data class BotonDeBloqueo(val accion: AccionDeBloqueo, val texto: String)
 
-/** El teléfono cuenta solo hasta fin. En pausa, detenido trae lo que falta y el tiempo no avanza. */
 data class RelojDeBloqueo(val inicio: Long, val fin: Long, val detenido: Tiempo?, val avance: Float)
 
-/**
- * La tarjeta de ahora y la que sigue desde cambiaEn, por si el teléfono puede cambiarla sin abrir la app.
- * En una pausa sin hora de regreso no sigue ninguna.
- */
 data class TarjetasDeBloqueo(val actual: TarjetaDeBloqueo, val siguiente: TarjetaDeBloqueo?, val cambiaEn: Long?)
 
-/** null si el ciclo ya terminó. */
 fun tarjetasDe(ciclo: Ciclo, ahora: Long): TarjetasDeBloqueo? {
     val hoy = ciclo.alDia(ahora)
     val tramo = hoy.tramoEn(ahora) ?: return null
@@ -49,7 +41,6 @@ fun tarjetasDe(ciclo: Ciclo, ahora: Long): TarjetasDeBloqueo? {
     )
 }
 
-/** "Hasta las 10:13". La hora ya viene escrita como la usa el teléfono. */
 fun hastaLas(hora: String): String =
     if (hora.substringBefore(':').toIntOrNull() == 1) "Hasta la $hora" else "Hasta las $hora"
 
@@ -96,7 +87,6 @@ private fun botonesDe(fase: Fase, enPausa: Boolean): List<BotonDeBloqueo> = when
     )
 }
 
-/** Dice lo mismo que el último aviso. */
 private val YA_DESPERTO = TarjetaDeBloqueo(
     titulo = "Ramón ya despertó",
     detalle = "¿Empezamos otra?",

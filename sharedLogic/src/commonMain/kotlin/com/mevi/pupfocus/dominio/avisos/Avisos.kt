@@ -8,10 +8,8 @@ import com.mevi.pupfocus.dominio.ciclo.continuar
 import com.mevi.pupfocus.dominio.ciclo.enPausa
 import com.mevi.pupfocus.dominio.ciclo.tramoEn
 
-/** NINGUNO es para cuando los ladridos están apagados. */
 enum class Sonido { DESCANSO, UN_MINUTO, SESION, NINGUNO }
 
-/** Los botones del aviso. */
 enum class AccionDeAviso(val texto: String) {
     CINCO_MINUTOS_MAS("5 minutos más"),
     HOY_YA_NO("Hoy ya no"),
@@ -26,11 +24,9 @@ data class Aviso(
 )
 
 interface ProgramadorDeAvisos {
-    /** Cambia todos los avisos programados por estos. Con una lista vacía solo los cancela. */
     fun programar(avisos: List<Aviso>)
 }
 
-/** En pausa no hay avisos, salvo que la pausa termine sola: entonces avisa y después siguen los del plan. */
 fun avisosDe(ciclo: Ciclo, ahora: Long): List<Aviso> {
     val sigueEn = ciclo.pausaHasta
     return when {
@@ -48,14 +44,9 @@ private fun terminaLaPausa(cuando: Long, sesion: Int, ciclo: Int) = Aviso(
     sonido = Sonido.SESION,
 )
 
-/**
- * Los avisos que faltan del ciclo, para programarlos juntos.
- * Deja fuera los que ya pasaron y el del tramo que empieza en este momento.
- */
 fun avisosDe(plan: List<Tramo>, ciclo: Int, ahora: Long): List<Aviso> =
     plan.flatMap { avisosDelTramo(it, ciclo, esElUltimo = it == plan.last()) }.filter { it.cuando > ahora }
 
-/** Después del último descanso no empieza nada solo: por eso pregunta. */
 private fun avisosDelTramo(tramo: Tramo, ciclo: Int, esElUltimo: Boolean): List<Aviso> = when (tramo.fase) {
     Fase.FOCO -> listOf(
         Aviso(

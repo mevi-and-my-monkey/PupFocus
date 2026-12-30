@@ -1,15 +1,12 @@
 import SharedLogic
 import SwiftUI
 
-/// La escena mide 320 × 336 y crece hasta llenar el ancho, apoyada abajo.
-/// Con poco alto se encoge: queda al centro y la orilla del fondo sigue a los lados.
 struct EscenaDelLugar: View {
     let habitacion: Habitacion
 
     @Environment(\.colorScheme) private var modo
     private let ancho: CGFloat = 320
     private let alto: CGFloat = 336
-    /// Lo que sigue debajo del panel, para verse en sus esquinas redondas.
     private let bajoElPanel: CGFloat = 10
 
     var body: some View {
@@ -37,12 +34,10 @@ struct EscenaDelLugar: View {
     @ViewBuilder
     private func habitado(_ escala: CGFloat) -> some View {
         ForEach(habitacion.detras, id: \.self) { Objeto(id: $0) }
-        // Izquierda, arriba y ancho, como en la guía.
         switch habitacion.lugar {
         case .sala:
             RamonDuerme().en(62, 162, 196, proporcion: RamonDuerme.proporcion, escala: escala)
         case .recamara:
-            // La cobija sube y baja con él.
             ZStack(alignment: .topLeading) {
                 RamonDuerme(respira: false).en(62, 158, 196, proporcion: RamonDuerme.proporcion, escala: escala)
                 ForEach(habitacion.delante, id: \.self) { Objeto(id: $0) }
@@ -55,7 +50,6 @@ struct EscenaDelLugar: View {
         }
     }
 
-    /// Se juntan antes de aclararlas, para que no se noten donde se enciman.
     private var siluetas: some View {
         ZStack {
             ForEach(habitacion.detras, id: \.self) { Objeto(id: $0, enSilueta: true) }
@@ -66,7 +60,6 @@ struct EscenaDelLugar: View {
     }
 }
 
-/// La imagen al centro, sin deformarse. A los lados se repite su orilla: es la misma imagen, muy estirada.
 private struct FondoConOrillas: View {
     let imagen: Image
     let ancho: CGFloat
@@ -86,7 +79,6 @@ private struct FondoConOrillas: View {
     }
 
     private func orilla(_ cual: Alignment) -> some View {
-        // Un punto de más, para que no se note la unión.
         Color.clear
             .frame(width: lado + 1)
             .overlay(alignment: cual) { imagen.resizable().frame(width: lado * 100) }
@@ -115,7 +107,6 @@ private extension View {
     }
 }
 
-/// Los colores de la orilla de cada imagen, para que siga más allá de ella.
 extension Lugar {
     var id: String { name.lowercased() }
 

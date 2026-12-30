@@ -21,7 +21,6 @@ class PupFocusApp : Application() {
         )
     }
 
-    /** Con Inicio a la vista, el aviso solo suena: la pantalla ya cuenta lo mismo. */
     var inicioALaVista = false
 
     override fun onCreate() {

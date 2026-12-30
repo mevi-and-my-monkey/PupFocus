@@ -83,7 +83,6 @@ private fun BotonRedondo(
     }
 }
 
-/** La tela del sillón: puntos verdes y naranjas alternados cada 22 dp. */
 private fun DrawScope.puntos() {
     val paso = 22.dp.toPx()
     val radio = 2.dp.toPx()

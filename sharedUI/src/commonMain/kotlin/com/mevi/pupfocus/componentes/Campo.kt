@@ -27,7 +27,6 @@ import com.mevi.pupfocus.tema.Tinta
 private val GrisDeAyuda = Color(0xFF757575)
 private val Rojo = Color(0xFFB5402A)
 
-/** Campo blanco de un renglón, de día y de noche. etiqueta es para los lectores de pantalla; tipo, para el autocompletado. */
 @Composable
 fun Campo(
     etiqueta: String,

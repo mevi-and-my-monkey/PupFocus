@@ -65,7 +65,6 @@ struct PantallaAcceso: View {
             Button("Listo") {}
         } message: { Text($0.texto) }
         .onChange(of: estado.modo) { repetida = "" }
-        // VoiceOver lee el problema en cuanto aparece.
         .onChange(of: estado.problema?.texto) {
             if let texto = estado.problema?.texto { AccessibilityNotification.Announcement(texto).post() }
         }
@@ -177,7 +176,6 @@ struct PantallaAcceso: View {
     }
 }
 
-/// Ramón con corbata, junto al título.
 private struct Encabezado: View {
     let titulo: String
     let explicacion: String
@@ -201,7 +199,6 @@ private struct Encabezado: View {
 }
 
 private extension View {
-    /// Un botón que se ve suelto, sin el fondo de los renglones.
     func sinRenglon() -> some View {
         listRowBackground(Color.clear).listRowInsets(EdgeInsets()).listRowSeparator(.hidden)
     }

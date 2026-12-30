@@ -24,7 +24,6 @@ import com.mevi.pupfocus.presentacion.cuenta.PresentadorAcceso
 
 typealias ModeloAjustes = Modelo<PresentadorAjustes, EstadoAjustes>
 
-/** El modo noche cambia toda la app: por eso este modelo vive arriba de las pantallas. */
 @Composable
 fun recordarAjustes(presentador: PresentadorAjustes, novedades: Int): ModeloAjustes {
     val permiso: PermisoDeAvisos = recordarPermisoDeAvisos()
@@ -32,13 +31,8 @@ fun recordarAjustes(presentador: PresentadorAjustes, novedades: Int): ModeloAjus
     return recordarModelo(presentador, novedades) { estado(permiso.concedido, telefonoDeNoche) }
 }
 
-/** Lo que se puede abrir desde Ajustes. */
 private enum class Dentro { AJUSTES, ACCESO, CUENTA }
 
-/**
- * alCambiar avisa a Inicio, que muestra los minutos y las sesiones.
- * alCambiarTodo avisa que cambió lo guardado en el teléfono, y alBorrar, que quizá se borró.
- */
 @Composable
 fun Ajustes(
     modelo: ModeloAjustes,

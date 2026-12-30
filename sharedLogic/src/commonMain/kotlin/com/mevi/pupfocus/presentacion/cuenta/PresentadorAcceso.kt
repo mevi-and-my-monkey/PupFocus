@@ -10,7 +10,6 @@ import com.mevi.pupfocus.dominio.cuenta.esCorreo
 import com.mevi.pupfocus.dominio.cuenta.revisarAlta
 import com.mevi.pupfocus.dominio.cuenta.revisarEntrada
 
-/** Crear cuenta o Iniciar sesión. Son la misma pantalla con distintos campos. */
 enum class ModoDeAcceso { CREAR, ENTRAR }
 
 data class EstadoAcceso(
@@ -23,10 +22,8 @@ data class EstadoAcceso(
     val preguntaDeCambio: String,
     val botonDeCambio: String,
     val ayudaDeContrasena: String,
-    /** Mientras responde el servicio no se puede tocar nada. */
     val esperando: Boolean,
     val problema: ProblemaDeAcceso?,
-    /** Lo que se dice después de mandar el correo para cambiar la contraseña. */
     val aviso: AvisoDeCorreo?,
 )
 
@@ -34,12 +31,10 @@ data class OpcionDeAcceso(val acceso: Acceso, val nombre: String)
 
 enum class CampoDeAcceso { CORREO, CONTRASENA, REPETIDA }
 
-/** Sin campo, el problema es de todo el formulario. */
 data class ProblemaDeAcceso(val campo: CampoDeAcceso?, val texto: String)
 
 data class AvisoDeCorreo(val titulo: String, val texto: String)
 
-/** El correo y la contraseña llegan como dato y aquí no se guardan. alTerminar dice si ya entró. */
 class PresentadorAcceso(private val acceso: AccesoALaCuenta) {
     private var modo = ModoDeAcceso.CREAR
     private var esperando = false
@@ -64,7 +59,6 @@ class PresentadorAcceso(private val acceso: AccesoALaCuenta) {
         )
     }
 
-    /** Se llama al abrir la pantalla y al pasar de una a la otra. */
     fun abrir(modo: ModoDeAcceso) {
         this.modo = modo
         limpiar()
@@ -76,7 +70,6 @@ class PresentadorAcceso(private val acceso: AccesoALaCuenta) {
         aviso = null
     }
 
-    /** El botón principal. repetida solo se usa al crear la cuenta. */
     fun mandar(correo: String, contrasena: String, repetida: String, ahora: Long, alTerminar: (Boolean) -> Unit) {
         val creando = modo == ModoDeAcceso.CREAR
         val falta = if (creando) revisarAlta(correo, contrasena, repetida) else revisarEntrada(correo, contrasena)
@@ -97,7 +90,6 @@ class PresentadorAcceso(private val acceso: AccesoALaCuenta) {
     fun entrarCon(opcion: Acceso, ahora: Long, alTerminar: (Boolean) -> Unit) =
         pedir(alTerminar) { alResponder -> acceso.entrarCon(opcion, ahora, alResponder) }
 
-    /** No dice si el correo tiene cuenta, para no contárselo a cualquiera. */
     fun recuperarContrasena(correo: String, alTerminar: () -> Unit) {
         if (!esCorreo(correo)) {
             limpiar()

@@ -3,7 +3,6 @@ import SwiftUI
 
 typealias ModeloCuenta = Modelo<PresentadorCuenta, any EstadoCuenta>
 
-/// alCambiar avisa que cambió lo guardado en el teléfono: hay que volver a leer toda la app.
 struct TuCuenta: View {
     let modelo: ModeloCuenta
     let alCambiar: () -> Void

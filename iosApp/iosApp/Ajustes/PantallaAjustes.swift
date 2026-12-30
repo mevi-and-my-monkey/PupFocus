@@ -5,7 +5,6 @@ struct PantallaAjustes<Cuenta: View>: View {
     let estado: EstadoAjustes
     let cuenta: any EstadoCuenta
     let alEntrar: () -> Void
-    /// Lo que se abre al tocar la cuenta.
     let tuCuenta: Cuenta
     let alRestar: (Medida) -> Void
     let alSumar: (Medida) -> Void
@@ -41,7 +40,6 @@ struct PantallaAjustes<Cuenta: View>: View {
     }
 }
 
-/// La invitación a entrar o, con la sesión iniciada, el renglón que lleva a Tu cuenta.
 private struct SeccionDeCuenta<Destino: View>: View {
     let estado: any EstadoCuenta
     let alEntrar: () -> Void
@@ -78,7 +76,6 @@ private struct Contador: View {
     @Environment(\.dynamicTypeSize) private var letra
 
     var body: some View {
-        // Sin acción, el botón se ve apagado: ya llegó al límite.
         Stepper(
             onIncrement: medida.puedeSumar ? alSumar : nil,
             onDecrement: medida.puedeRestar ? alRestar : nil

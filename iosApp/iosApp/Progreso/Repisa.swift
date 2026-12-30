@@ -1,7 +1,6 @@
 import SharedLogic
 import SwiftUI
 
-/// Un libro por cada día de la semana; el más alto es el día con más tiempo.
 struct RepisaDeLaSemana: View {
     let semana: [DiaDeLaSemana]
 
@@ -12,7 +11,6 @@ struct RepisaDeLaSemana: View {
     }
 }
 
-/// La repisa del primer día, con el hueco de cada libro.
 struct RepisaVacia: View {
     private let huecos: [(String, CGFloat, String)] = [
         ("L", 0.66, ""), ("M", 0.88, ""), ("X", 0.57, ""), ("J", 1, ""), ("V", 0.78, ""), ("S", 0.47, ""), ("D", 0.71, ""),

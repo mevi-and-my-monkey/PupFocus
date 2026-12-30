@@ -12,10 +12,8 @@ import com.mevi.pupfocus.presentacion.texto.duracionDe
 
 sealed interface EstadoProgreso
 
-/** El primer día, sin ninguna sesión. */
 data object ProgresoVacio : EstadoProgreso
 
-/** retratos son los ganados; faltan, los huecos que quedan. */
 data class ProgresoConSesiones(
     val racha: String,
     val tiempo: String,
@@ -25,14 +23,12 @@ data class ProgresoConSesiones(
     val cuantos: String,
 ) : EstadoProgreso
 
-/** altura va de 0 a 1, donde 1 es el mejor día. hablado es para los lectores de pantalla. */
 data class DiaDeLaSemana(val letra: String, val altura: Float, val hablado: String)
 
 sealed interface LugarDeRetrato
 
 data class RetratoGanado(val id: String, val descripcion: String) : LugarDeRetrato
 
-/** La meta va en dos renglones: "Racha de" y "10 días". hablado es para los lectores de pantalla. */
 data class RetratoPendiente(val meta: String, val cuanto: String) : LugarDeRetrato {
     val hablado: String get() = "Falta un retrato: ${meta.lowercase()} $cuanto"
 }
@@ -58,7 +54,6 @@ class PresentadorProgreso(private val registro: RegistroDeSesiones, private val 
         return minutos.mapIndexed { i, delDia ->
             DiaDeLaSemana(
                 letra = LETRAS_DE_LOS_DIAS[i],
-                // Un día con poco tiempo también debe verse.
                 altura = if (delDia == 0) 0f else (delDia.toFloat() / mejor).coerceAtLeast(ALTURA_MINIMA),
                 hablado = "${DIAS[i]}, ${duracionDe(delDia)}",
             )

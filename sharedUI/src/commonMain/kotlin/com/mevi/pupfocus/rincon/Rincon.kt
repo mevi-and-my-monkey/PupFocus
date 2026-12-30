@@ -13,7 +13,6 @@ import com.mevi.pupfocus.presentacion.rincon.EstadoRopa
 import com.mevi.pupfocus.presentacion.rincon.PresentadorRincon
 import com.mevi.pupfocus.presentacion.rincon.PresentadorRopa
 
-/** Los lugares de la casa y, desde la sala, la ropa. */
 @Composable
 fun Rincon(
     presentador: PresentadorRincon,

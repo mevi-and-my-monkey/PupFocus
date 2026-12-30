@@ -10,5 +10,4 @@ class CalendarioDelTelefono : Calendario {
     }
 }
 
-/** Milisegundos entre la hora local y la universal en ese momento, con horario de verano. */
 internal expect fun desfaseLocal(momento: Long): Long

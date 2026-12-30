@@ -37,14 +37,12 @@ struct PantallaRincon: View {
                 }
             }
         }
-        // Al cambiar de lugar, VoiceOver dice cuál es.
         .onChange(of: estado.nombre) {
             AccessibilityNotification.Announcement("\(estado.nombre), \(estado.detalle)").post()
         }
     }
 }
 
-/// La escena arriba y el panel verde abajo. Con letra muy grande el panel se desliza, para que Ramón siempre se vea.
 struct EscenaYPanel<Escena: View, Panel: View>: View {
     let detalle: String
     let alineado: Alignment

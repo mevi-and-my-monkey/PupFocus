@@ -14,10 +14,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.mevi.pupfocus.tema.Tema
 
-/**
- * Medidas del diseño, en dp, desde el centro de abajo; hacia abajo es positivo.
- * alto es lo que ocupa la escena: con menos espacio, todo se encoge.
- */
 enum class EnCirculo(
     internal val alto: Float,
     internal val circulo: Float,
@@ -36,7 +32,6 @@ enum class EnCirculo(
 
 private const val ANCHO_DEL_DISENO = 320f
 
-/** Con crece, se agranda junto con el ancho de la pantalla. */
 @Composable
 fun RamonEnSuCirculo(encuadre: EnCirculo, modifier: Modifier = Modifier, crece: Boolean = false) {
     BoxWithConstraints(modifier, contentAlignment = Alignment.BottomCenter) {

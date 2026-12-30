@@ -39,19 +39,13 @@ import com.mevi.pupfocus.tema.Tema
 private const val ANCHO = 320f
 private const val ALTO = 336f
 
-/** Lo que la escena sigue debajo del panel, para verse en sus esquinas redondas. */
 private val BajoElPanel = 10.dp
 
-/**
- * La escena mide 320 × 336 dp y crece hasta llenar el ancho, apoyada abajo.
- * Con poco alto se encoge: queda al centro y la orilla del fondo sigue a los lados.
- */
 @Composable
 fun EscenaDelLugar(habitacion: Habitacion, modifier: Modifier = Modifier) {
     val fondo = habitacion.lugar.fondo()
     BoxWithConstraints(modifier, contentAlignment = Alignment.BottomCenter) {
         val escala = minOf(maxWidth.value / ANCHO, (maxHeight + BajoElPanel).value / ALTO)
-        // Debajo de la escena, lo que asoma en las esquinas del panel.
         Box(Modifier.fillMaxWidth().height(40.dp).offset(y = 40.dp).background(fondo.piso))
         val imagen = imagen("lugar", "${habitacion.lugar.name.lowercase()}_${if (Tema.deNoche) "noche" else "dia"}")
         Canvas(Modifier.offset(y = BajoElPanel).fillMaxWidth().height(ALTO.dp * escala)) {
@@ -63,12 +57,10 @@ fun EscenaDelLugar(habitacion: Habitacion, modifier: Modifier = Modifier) {
     }
 }
 
-/** La imagen al centro, sin deformarse. A los lados se repite su orilla: es la misma imagen, muy estirada. */
 private fun DrawScope.conOrillas(imagen: Painter, ancho: Float) {
     val lado = (size.width - ancho) / 2
     if (lado > 0f) {
         val estirada = Size(lado * ESTIRAR_LA_ORILLA, size.height)
-        // Un pixel de más, para que no se note la unión.
         clipRect(right = lado + 1f) { with(imagen) { draw(estirada) } }
         clipRect(left = size.width - lado - 1f) {
             translate(left = size.width - estirada.width) { with(imagen) { draw(estirada) } }
@@ -84,7 +76,6 @@ private fun BoxScope.Habitado(habitacion: Habitacion, escala: Float) {
     habitacion.detras.forEach { Objeto(it) }
     when (habitacion.lugar) {
         Lugar.SALA -> RamonDuerme(enSuLugar(62f, 162f, 196f, escala))
-        // La cobija sube y baja con él.
         Lugar.RECAMARA -> Box(Modifier.fillMaxSize().respiraDormido(EnSuCama)) {
             RamonDuerme(enSuLugar(62f, 158f, 196f, escala), respira = false)
             habitacion.delante.forEach { Objeto(it) }
@@ -94,7 +85,6 @@ private fun BoxScope.Habitado(habitacion: Habitacion, escala: Float) {
     }
 }
 
-/** Medidas de la guía, en dp de la escena. */
 private fun BoxScope.enSuLugar(izquierda: Float, arriba: Float, ancho: Float, escala: Float): Modifier {
     fun Float.aEscala(): Dp = dp * escala
     return Modifier.align(Alignment.TopStart).offset(izquierda.aEscala(), arriba.aEscala()).width(ancho.aEscala())
@@ -102,7 +92,6 @@ private fun BoxScope.enSuLugar(izquierda: Float, arriba: Float, ancho: Float, es
 
 @Composable
 private fun Siluetas(objetos: List<String>) {
-    // Se juntan antes de aclararlas, para que no se noten donde se enciman.
     Box(Modifier.fillMaxSize().graphicsLayer(alpha = 0.2f, compositingStrategy = CompositingStrategy.Offscreen)) {
         objetos.forEach { Objeto(it, ColorFilter.tint(Color.Black)) }
     }
@@ -116,10 +105,8 @@ private fun Objeto(id: String, filtro: ColorFilter? = null) = Image(
     colorFilter = filtro,
 )
 
-/** Los colores de la orilla de cada imagen, para que siga más allá de ella. */
 private class Fondo(val pared: Color, val piso: Color)
 
-/** Sigue arriba de la escena, detrás del encabezado. */
 @Composable
 fun Lugar.pared(): Color = fondo().pared
 

@@ -48,7 +48,6 @@ private val Quitado = Color(0xFFB8CCBC)
 private val PorGanar = Color(0xFFA8C2A0)
 private val Forma = RoundedCornerShape(ESQUINA.dp)
 
-/** Los objetos de un lugar o la ropa. siluetas dice si se ve la forma de lo que falta por ganar. */
 @Composable
 fun Opciones(titulo: String, opciones: List<Opcion>, siluetas: Boolean, alTocar: (String) -> Unit) {
     Column(
@@ -113,7 +112,6 @@ private fun Casilla(modifier: Modifier, contenido: @Composable ColumnScope.() ->
 
 @Composable
 private fun Miniatura(opcion: Opcion, alto: Int = 42, filtro: ColorFilter? = null) {
-    // La imagen es cuadrada: la de un dibujo ancho sale de la casilla solo con su parte vacía.
     val lado = if (opcion.esAncha) alto * 1.4f else alto.toFloat()
     Box(Modifier.height(alto.dp), contentAlignment = Alignment.Center) {
         Image(imagen("mini", opcion.id), contentDescription = null, Modifier.requiredSize(lado.dp), colorFilter = filtro)
@@ -123,7 +121,6 @@ private fun Miniatura(opcion: Opcion, alto: Int = 42, filtro: ColorFilter? = nul
 @Composable
 private fun Nombre(texto: String, color: Color) = Letrero(texto, color, FontWeight.ExtraBold)
 
-/** Baja lo justo para no partir una palabra con letra muy grande. */
 @Composable
 private fun Letrero(texto: String, color: Color, peso: FontWeight) = BasicText(
     text = texto,

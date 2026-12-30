@@ -5,7 +5,6 @@ import com.mevi.pupfocus.dominio.premios.ganados
 import com.mevi.pupfocus.dominio.premios.ponerOQuitar
 import com.mevi.pupfocus.dominio.rincon.RepositorioDeRincon
 
-/** Pone y quita los objetos de la casa y la ropa de Ramón. Solo lo que ya se ganó. */
 class ArregloDelRincon(
     private val rincones: RepositorioDeRincon,
     private val registro: RegistroDeSesiones,

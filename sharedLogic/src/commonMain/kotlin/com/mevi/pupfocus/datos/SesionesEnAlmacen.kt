@@ -7,7 +7,6 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
 
 class SesionesEnAlmacen(private val almacen: Almacen) : RepositorioDeSesiones {
-    /** La pantalla las consulta cada segundo y pueden ser muchas: se leen del teléfono una sola vez. */
     private var leidas: List<SesionHecha>? = null
 
     override fun leer(): List<SesionHecha> = leidas

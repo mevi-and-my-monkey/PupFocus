@@ -7,7 +7,6 @@ import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
 
 class TurnoTest {
-    /** Varios ciclos seguidos de cuatro sesiones. */
     private fun turnos(actividad: Actividad, ciclos: Int, conGorro: Boolean = false): List<Turno> {
         var turno: Turno? = null
         return (0 until ciclos * 4).map { n ->

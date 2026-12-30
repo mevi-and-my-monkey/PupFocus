@@ -1,11 +1,9 @@
 import SharedLogic
 import SwiftUI
 
-/// Lo que se ve la primera vez que se abre la app.
 struct PrimerosPasos: View {
     let modelo: Modelo<PresentadorPasos, EstadoPasos>
     let acceso: Modelo<PresentadorAcceso, EstadoAcceso>
-    /// Ya hay cuenta, quizá con su avance.
     let alEntrar: () -> Void
 
     @State private var entrando = false

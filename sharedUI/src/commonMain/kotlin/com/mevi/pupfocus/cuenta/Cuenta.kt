@@ -16,7 +16,6 @@ import com.mevi.pupfocus.presentacion.cuenta.PresentadorCuenta
 
 typealias ModeloCuenta = Modelo<PresentadorCuenta, EstadoCuenta>
 
-/** alCambiar avisa que cambió lo guardado en el teléfono: hay que volver a leer toda la app. */
 @Composable
 fun Cuenta(
     modelo: ModeloCuenta,

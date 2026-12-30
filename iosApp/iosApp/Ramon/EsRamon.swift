@@ -1,7 +1,6 @@
 import SwiftUI
 
 extension View {
-    /// Lo que dicen los lectores de pantalla y su luz de noche.
     func esRamon() -> some View { modifier(EsRamon()) }
 }
 

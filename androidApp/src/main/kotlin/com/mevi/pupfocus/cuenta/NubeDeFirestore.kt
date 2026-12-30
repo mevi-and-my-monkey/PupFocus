@@ -10,11 +10,6 @@ import com.google.firebase.firestore.firestoreSettings
 import com.mevi.pupfocus.datos.Nube
 import com.mevi.pupfocus.dominio.cuenta.Falla
 
-/**
- * La copia en Firestore: cuentas/{id}/partes/{clave}, con un solo campo de texto.
- * Siempre habla con el servidor y no guarda nada aparte: lo del teléfono ya está en su almacén.
- * Se escribe con transacciones porque sin internet fallan; lo demás se quedaría esperando sin avisar.
- */
 class NubeDeFirestore : Nube {
     private val firestore = FirebaseFirestore.getInstance().apply {
         firestoreSettings = firestoreSettings { setLocalCacheSettings(MemoryCacheSettings.newBuilder().build()) }

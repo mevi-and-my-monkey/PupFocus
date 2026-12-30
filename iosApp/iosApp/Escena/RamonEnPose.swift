@@ -1,11 +1,9 @@
 import SharedLogic
 import SwiftUI
 
-/// Ramón y sus cosas, con su ropa. Mide lo mismo que el diseño, por la escala.
 struct RamonEnPose: View {
     let pose: Pose
     let segundos: Double
-    /// En pausa no se queda con los ojos cerrados.
     let enPausa: Bool
     let escala: CGFloat
 

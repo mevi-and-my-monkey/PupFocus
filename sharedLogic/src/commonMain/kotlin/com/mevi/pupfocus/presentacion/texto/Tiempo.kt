@@ -1,9 +1,7 @@
 package com.mevi.pupfocus.presentacion.texto
 
-/** Lo que falta, para el reloj de la pantalla. hablado es para los lectores de pantalla. */
 data class Tiempo(val texto: String, val hablado: String)
 
-/** Redondea hacia arriba: solo llega a 00:00 cuando ya no falta nada. */
 fun tiempoDe(faltanMs: Long): Tiempo {
     val segundosTotales = faltanMs.entreHaciaArriba(SEGUNDO_MS)
     val minutos = segundosTotales / SEGUNDOS_POR_MINUTO
@@ -14,7 +12,6 @@ fun tiempoDe(faltanMs: Long): Tiempo {
     )
 }
 
-/** "50 min", "1h 15m" o "2h". */
 internal fun duracionDe(minutos: Int): String {
     val horas = minutos / MINUTOS_POR_HORA
     val resto = minutos % MINUTOS_POR_HORA

@@ -8,7 +8,6 @@ struct PantallaSesionCompleta: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            // Con letra muy grande el texto se desliza; los botones siempre quedan a la vista.
             ViewThatFits(in: .vertical) {
                 texto
                 ScrollView { texto }
@@ -49,7 +48,6 @@ struct PantallaSesionCompleta: View {
     }
 }
 
-/// Cuántas sesiones lleva y que el descanso ya está corriendo.
 private struct EnQueVa: View {
     let estado: EstadoSesionCompleta
 
@@ -79,7 +77,6 @@ private struct PremioNuevo: View {
                 .scaledToFit()
                 .frame(width: 40, height: 40)
                 .padding(6)
-                // Sobre crema se distinguen todos los objetos, como en su rincón.
                 .background(Color(.crema), in: .rect(cornerRadius: 14))
                 .accessibilityHidden(true)
             VStack(alignment: .leading) {

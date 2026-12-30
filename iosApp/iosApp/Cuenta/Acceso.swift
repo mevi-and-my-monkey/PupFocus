@@ -1,7 +1,6 @@
 import SharedLogic
 import SwiftUI
 
-/// Crear cuenta e Iniciar sesión, en una hoja. Quien la abre le dice antes al presentador cuál de las dos mostrar.
 struct Acceso: View {
     let modelo: Modelo<PresentadorAcceso, EstadoAcceso>
     let alEntrar: () -> Void

@@ -60,7 +60,6 @@ fun PantallaPermisoDeAvisos(alAceptar: () -> Unit, alRechazar: () -> Unit) {
             fontFamily = Tema.letras.titulo,
             fontSize = 38.sp,
             lineHeight = 41.sp,
-            // Renglones parejos, como en el diseño.
             style = TextStyle(lineBreak = LineBreak.Heading),
         )
         RamonEnSuCirculo(EnCirculo.SALUDA, Modifier.weight(1f).fillMaxWidth())
@@ -88,7 +87,6 @@ fun PantallaPermisoDeAvisos(alAceptar: () -> Unit, alRechazar: () -> Unit) {
     }
 }
 
-/** Así se ve el aviso. Es claro también de noche. */
 @Composable
 private fun AvisoDeMuestra() {
     Row(

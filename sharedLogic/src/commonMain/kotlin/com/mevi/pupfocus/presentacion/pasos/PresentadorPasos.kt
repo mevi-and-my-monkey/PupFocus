@@ -9,14 +9,12 @@ import com.mevi.pupfocus.presentacion.texto.enLetras
 
 enum class Paso { BIENVENIDA, RAMON, TIEMPO, CASA }
 
-/** Lo que se ve la primera vez. Lleva el contenido de todos los pasos, para poder pasar de uno a otro. */
 data class EstadoPasos(
     val paso: Paso,
     val tramos: List<SesionDeMuestra>,
     val explicacionDelTiempo: String,
     val casa: Habitacion,
     val terminados: Boolean,
-    /** El que ya se sabe, por ejemplo por la cuenta de Google. */
     val nombre: String = "",
 )
 
@@ -27,12 +25,10 @@ class PresentadorPasos(private val encuentro: PrimerEncuentro) {
 
     fun estado() = EstadoPasos(paso, TRAMOS, EXPLICACION, CASA, terminados = encuentro.yaPaso(), encuentro.nombre())
 
-    /** Con cuenta nueva siguen los pasos; quien ya usaba la app los da por hechos al entrar. */
     fun alEntrarConCuenta() {
         if (paso == Paso.BIENVENIDA) siguiente()
     }
 
-    /** La app quedó como nueva. */
     fun volverAEmpezar() = irA(Paso.BIENVENIDA)
 
     fun siguiente() = irA(Paso.entries.getOrNull(paso.ordinal + 1) ?: paso)
@@ -62,7 +58,6 @@ class PresentadorPasos(private val encuentro: PrimerEncuentro) {
         val EXPLICACION = "Trabajas ${DE_FABRICA.foco} minutos y descansas ${DE_FABRICA.corto}. " +
             "Después de ${enLetras(DE_FABRICA.ciclo)} sesiones viene un descanso largo."
 
-        /** La sala casi completa, como en el diseño. */
         val CASA = Habitacion(Lugar.SALA, detras = objetosDe(Lugar.SALA).map { it.id } - "librero")
     }
 }

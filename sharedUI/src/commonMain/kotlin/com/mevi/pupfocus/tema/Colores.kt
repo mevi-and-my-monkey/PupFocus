@@ -61,7 +61,6 @@ val Noche = Colores(
     interruptorNo = Color(0xFF5C678C),
 )
 
-// No cambian con el modo noche
 val Durazno = Color(0xFFF4C9A3)
 val Crema = Color(0xFFFFF4E2)
 val Tinta = Color(0xFF2B1D18)

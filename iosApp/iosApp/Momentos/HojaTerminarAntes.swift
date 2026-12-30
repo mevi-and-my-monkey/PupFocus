@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// Se abre con "Saltar" en Concentración. Cerrarla es igual a "Seguir concentrado".
 struct HojaTerminarAntes: View {
     let explicacion: String
     let alPausar: () -> Void
@@ -13,7 +12,6 @@ struct HojaTerminarAntes: View {
             VStack(alignment: .leading, spacing: 12) {
                 Text("¿Terminamos antes?")
                     .font(.custom("YoungSerif-Regular", size: 31, relativeTo: .title))
-                    // Más grande partiría las palabras.
                     .dynamicTypeSize(...DynamicTypeSize.accessibility2)
                     .accessibilityAddTraits(.isHeader)
                 Text(explicacion)

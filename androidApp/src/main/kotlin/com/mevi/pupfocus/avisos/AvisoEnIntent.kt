@@ -11,7 +11,6 @@ private const val TEXTO = "texto"
 private const val SONIDO = "sonido"
 private const val ACCIONES = "acciones"
 
-/** El aviso viaja completo en la alarma, para mostrarlo sin volver a calcular nada. */
 fun Intent.conAviso(aviso: Aviso): Intent = this
     .putExtra(CUANDO, aviso.cuando)
     .putExtra(TITULO, aviso.titulo)

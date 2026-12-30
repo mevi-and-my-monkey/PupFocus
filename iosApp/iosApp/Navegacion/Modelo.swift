@@ -2,7 +2,6 @@ import Observation
 import SharedLogic
 import SwiftUI
 
-/// Une un presentador compartido con SwiftUI: pide su estado y le manda acciones.
 @MainActor
 @Observable
 final class Modelo<Presentador, Estado> {
@@ -27,7 +26,6 @@ final class Modelo<Presentador, Estado> {
 }
 
 extension View {
-    /// Se vuelve a leer al mostrarse, al abrir la app, que puede ser otro día, y cuando cambia novedades.
     func alDia<P, E>(_ modelo: Modelo<P, E>, novedades: Int) -> some View {
         modifier(AlDia(novedades: novedades, refrescar: modelo.refrescar))
     }

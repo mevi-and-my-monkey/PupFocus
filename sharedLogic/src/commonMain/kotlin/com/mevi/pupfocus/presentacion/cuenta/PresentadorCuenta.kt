@@ -19,29 +19,24 @@ sealed interface EstadoCuenta
 
 data class SinCuenta(val texto: String) : EstadoCuenta
 
-/** nombre es el correo si la persona no dijo el suyo; entonces correo queda vacío. */
 data class ConCuenta(
     val nombre: String,
     val correo: String,
     val copia: EstadoDeLaCopia,
     val datos: List<DatoDeLaCuenta>,
     val borrando: Boolean,
-    /** Por qué no se pudo borrar la cuenta. */
     val problema: String?,
 ) : EstadoCuenta
 
-/** momento va después de detalle; cada teléfono lo escribe con su formato de 12 o 24 horas. */
 data class EstadoDeLaCopia(
     val titulo: String,
     val detalle: String,
     val momento: Long? = null,
     val guardada: Boolean = false,
     val puedeReintentar: Boolean = false,
-    /** Entonces solo se ofrece intentar de nuevo: salir y borrar necesitan conexión. */
     val sinInternet: Boolean = false,
 )
 
-/** hablado es para los lectores de pantalla. */
 data class DatoDeLaCuenta(val nombre: String, val valor: String, val hablado: String = valor)
 
 class PresentadorCuenta(
@@ -55,7 +50,6 @@ class PresentadorCuenta(
     private var borrando = false
     private var problema: String? = null
 
-    /** El servicio cerró la sesión al querer borrar: la cuenta sigue ahí y hay que decirlo. */
     private var quedoSinBorrar = false
 
     fun estado(ahora: Long): EstadoCuenta {
@@ -71,7 +65,6 @@ class PresentadorCuenta(
         )
     }
 
-    /** Se llama al abrir la app, al anotar una sesión, al ver la cuenta y con "Intentar de nuevo". */
     fun guardarCopia(ahora: Long, alTerminar: () -> Unit) = copia.guardar(ahora, alTerminar)
 
     fun cerrarSesion() {
@@ -80,7 +73,6 @@ class PresentadorCuenta(
         acceso.cerrar()
     }
 
-    /** Ya con la confirmación de la persona. */
     fun borrar(ahora: Long, alTerminar: () -> Unit) {
         if (borrando) return
         borrando = true

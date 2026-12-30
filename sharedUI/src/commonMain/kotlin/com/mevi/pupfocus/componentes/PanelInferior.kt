@@ -22,7 +22,6 @@ import com.mevi.pupfocus.tema.Tema
 
 private val EnMenu = Color(0xFFC9DDD0)
 
-/** Panel verde de abajo, con el menú al final. */
 @Composable
 fun PanelInferior(actual: Destino, alElegir: (Destino) -> Unit, contenido: @Composable () -> Unit) = PanelInferior {
     contenido()
@@ -35,7 +34,6 @@ fun PanelInferior(actual: Destino, alElegir: (Destino) -> Unit, contenido: @Comp
     )
 }
 
-/** El mismo panel, para las pantallas que no llevan menú. */
 @Composable
 fun PanelInferior(
     color: Color = Tema.colores.verde,

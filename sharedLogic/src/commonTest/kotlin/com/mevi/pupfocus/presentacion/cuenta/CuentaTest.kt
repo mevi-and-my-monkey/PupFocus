@@ -46,7 +46,6 @@ class CuentaTest {
         return assertNotNull(entro)
     }
 
-    /** Una sesión de 25 minutos que termina a esa hora. */
     private fun Dependencias.hacerSesion(fin: Long) {
         control.empezar(Actividad.LEER, fin - 25 * MINUTO_MS)
         control.terminar(fin)
@@ -312,7 +311,6 @@ class CuentaTest {
     }
 }
 
-/** Responde cuando se le pide, para probar lo que pasa mientras tanto. */
 private class NubeLenta(private val nube: Nube) : Nube {
     private val pendientes = ArrayDeque<() -> Unit>()
 

@@ -42,7 +42,6 @@ struct PantallaDescansoLargo: View {
     }
 }
 
-/// Todo verde, con Ramón dormido en medio. Con menos espacio, Ramón se encoge.
 private struct Descanso<Ramon: View, Mensaje: View, Botones: View>: View {
     let titulo: String
     let tiempo: Tiempo
@@ -74,7 +73,6 @@ private struct Descanso<Ramon: View, Mensaje: View, Botones: View>: View {
                     .position(x: espacio.size.width / 2, y: espacio.size.height / 2 - 8)
             }
             .frame(minHeight: 70)
-            // Con letra muy grande el texto se desliza; los botones siempre quedan a la vista.
             ViewThatFits(in: .vertical) {
                 texto
                 ScrollView { texto }

@@ -13,7 +13,6 @@ import com.mevi.pupfocus.presentacion.progreso.PresentadorProgreso
 import com.mevi.pupfocus.presentacion.progreso.ProgresoConSesiones
 import com.mevi.pupfocus.presentacion.progreso.ProgresoVacio
 
-/** La semana, los retratos y, desde ahí, el historial. */
 @Composable
 fun Progreso(
     presentador: PresentadorProgreso,

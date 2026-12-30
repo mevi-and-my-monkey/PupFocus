@@ -1,7 +1,6 @@
 import SharedLogic
 import SwiftUI
 
-/// Los lugares de la casa y, desde la sala, la ropa.
 struct Rincon: View {
     let rincon: Modelo<PresentadorRincon, EstadoRincon>
     let ropa: Modelo<PresentadorRopa, EstadoRopa>

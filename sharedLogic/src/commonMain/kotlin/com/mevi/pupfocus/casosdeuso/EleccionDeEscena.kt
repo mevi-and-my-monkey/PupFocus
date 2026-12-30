@@ -7,7 +7,6 @@ import com.mevi.pupfocus.dominio.escena.escena
 import com.mevi.pupfocus.dominio.escena.para
 import com.mevi.pupfocus.dominio.premios.Prenda
 
-/** Elige qué hace Ramón en cada sesión y lo recuerda, para que no cambie a la mitad ni al cerrar la app. */
 class EleccionDeEscena(
     private val turnos: RepositorioDeTurno,
     private val arreglo: ArregloDelRincon,

@@ -74,7 +74,6 @@ internal fun PasoDelTiempo(
     encabezado = { Titulo("Tú te concentras, él te cuida el tiempo", tamano = 32.sp) },
     escena = { modifier ->
         Box(modifier.fillMaxWidth().padding(start = 26.dp, end = 26.dp, bottom = 14.dp), Alignment.BottomCenter) {
-            // Crece con la pantalla, pero no tanto que deje de parecer una lista.
             Column(Modifier.heightIn(max = 320.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                 tramos.forEach { SesionYDescanso(it, Modifier.weight(1f)) }
             }
@@ -108,7 +107,6 @@ private fun RowScope.Bloque(texto: String, color: Color, peso: Float) = Box(
     )
 }
 
-/** conocido es el nombre que ya se sabe. alTerminar recibe el que se escriba, que puede ir vacío. */
 @Composable
 internal fun PasoDeLaCasa(casa: Habitacion, conocido: String, alTerminar: (String) -> Unit) {
     var nombre by rememberSaveable { mutableStateOf(conocido) }
@@ -120,7 +118,6 @@ internal fun PasoDeLaCasa(casa: Habitacion, conocido: String, alTerminar: (Strin
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(
                 text = PREGUNTA,
-                // El campo ya lo dice.
                 modifier = Modifier.clearAndSetSemantics {},
                 color = Crema,
                 fontFamily = Tema.letras.texto,

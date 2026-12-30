@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// Ramón saluda meciéndose. Con "reducir movimiento" se queda quieto.
 struct RamonSaluda: View {
     @Environment(\.accessibilityReduceMotion) private var quieto
 

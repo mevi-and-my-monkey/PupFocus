@@ -34,7 +34,6 @@ fun mostrarAviso(contexto: Context, aviso: Aviso) {
         .setWhen(aviso.cuando)
         .setCategory(NotificationCompat.CATEGORY_REMINDER)
         .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
-        // Antes de Android 8 no hay canales y el sonido va aquí.
         .setPriority(NotificationCompat.PRIORITY_HIGH)
         .setDefaults(if (aviso.sonido == Sonido.NINGUNO) SIN_SONIDO else NotificationCompat.DEFAULT_ALL)
         .setContentIntent(abrirLaApp(contexto))
@@ -46,7 +45,6 @@ fun mostrarAviso(contexto: Context, aviso: Aviso) {
 
 fun Context.quitarAviso(cuando: Long) = notificaciones.cancel(cuando.toString(), ID_DEL_AVISO)
 
-/** El tiempo en curso se queda: ese lo cambia TiempoEnCurso. */
 fun Context.quitarAvisos() = notificaciones.activeNotifications
     .filter { it.id == ID_DEL_AVISO }
     .forEach { notificaciones.cancel(it.tag, it.id) }
@@ -68,14 +66,12 @@ private fun alTocar(contexto: Context, accion: AccionDeAviso, avisoDe: Long): Pe
         INMUTABLE,
     )
 
-/** Solo la cara: Android recorta la imagen en cuadro. Dormido, la cara está abajo. */
 internal fun retrato(contexto: Context, @DrawableRes cual: Int, caraAbajo: Boolean = false): Bitmap {
     val completo = BitmapFactory.decodeResource(contexto.resources, cual)
     val desde = if (caraAbajo) completo.height - completo.width else 0
     return Bitmap.createBitmap(completo, 0, desde, completo.width, completo.width)
 }
 
-/** En nuestro propio diseño, Android ya no redondea la imagen. */
 internal fun Bitmap.conEsquinas(): Bitmap {
     val salida = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
     val pincel = Paint(Paint.ANTI_ALIAS_FLAG).apply {

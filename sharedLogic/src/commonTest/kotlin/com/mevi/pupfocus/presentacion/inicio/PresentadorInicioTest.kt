@@ -28,7 +28,6 @@ class PresentadorInicioTest {
 
     private fun responderAntes(avisos: Boolean?) = AjustesEnAlmacen(almacen).guardar(Ajustes(avisos = avisos))
 
-    /** Como abrir la app otra vez: todo se arma de nuevo con lo guardado. */
     private fun cerrarYAbrir() {
         inicio = dependenciasDePrueba(almacen, programador, BloqueoDePrueba()).inicio
     }

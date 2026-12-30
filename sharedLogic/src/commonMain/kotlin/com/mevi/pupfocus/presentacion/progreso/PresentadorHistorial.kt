@@ -12,12 +12,10 @@ import com.mevi.pupfocus.presentacion.texto.nombreDelDia
 
 data class EstadoHistorial(val filtros: List<Filtro>, val dias: List<DiaDelHistorial>)
 
-/** Sin actividad es "Todo". */
 data class Filtro(val actividad: Actividad?, val nombre: String, val elegido: Boolean)
 
 data class DiaDelHistorial(val dia: Long, val nombre: String, val total: String, val bloques: List<BloqueDelHistorial>)
 
-/** inicio en milisegundos; cada teléfono lo escribe con su formato de 12 o 24 horas. */
 data class BloqueDelHistorial(
     val actividad: Actividad,
     val nombre: String,

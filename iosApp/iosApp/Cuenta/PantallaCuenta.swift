@@ -40,7 +40,6 @@ struct PantallaCuenta: View {
                         Text("Se borran tu racha, tus horas y todo lo que ganó Ramón. No se puede recuperar.")
                     }
                 } header: {
-                    // Arriba de los botones: abajo lo taparía la barra de pestañas.
                     if let problema = estado.problema {
                         Text(problema).font(.subheadline.bold()).foregroundStyle(Color(.alerta)).textCase(nil)
                     }
@@ -74,7 +73,6 @@ struct PantallaCuenta: View {
     }
 }
 
-/// El retrato, el nombre y el correo. También es el renglón de Ajustes.
 struct QuienTieneLaCuenta: View {
     let estado: ConCuenta
 

@@ -50,7 +50,6 @@ struct PantallaPermisoDeAvisos: View {
     }
 }
 
-/// Así se ve el aviso. Es claro también de noche.
 private struct AvisoDeMuestra: View {
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
@@ -68,7 +67,6 @@ private struct AvisoDeMuestra: View {
                         hora
                     }
                     .lineLimit(1)
-                    // Con letra muy grande, uno debajo del otro.
                     VStack(alignment: .leading) {
                         logro
                         hora

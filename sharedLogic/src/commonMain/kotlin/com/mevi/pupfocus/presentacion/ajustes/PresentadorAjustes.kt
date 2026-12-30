@@ -15,11 +15,9 @@ data class EstadoAjustes(
     val ladridos: Boolean,
     val avisos: Boolean,
     val modoNoche: Boolean,
-    /** Mientras no se cambie el modo noche, la app se ve como el teléfono. */
     val sigueAlTelefono: Boolean,
 )
 
-/** hablado es para los lectores de pantalla. */
 data class MedidaAjustable(
     val medida: Medida,
     val nombre: String,
@@ -30,7 +28,6 @@ data class MedidaAjustable(
 )
 
 class PresentadorAjustes(private val cambio: CambioDeAjustes) {
-    /** Los avisos se ven prendidos solo si el teléfono también los permite. */
     fun estado(avisosPermitidos: Boolean, telefonoDeNoche: Boolean): EstadoAjustes {
         val ajustes = cambio.leer()
         return EstadoAjustes(

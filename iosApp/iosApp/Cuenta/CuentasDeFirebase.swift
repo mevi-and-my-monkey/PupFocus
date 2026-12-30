@@ -4,12 +4,10 @@ import GoogleSignIn
 import SharedLogic
 import UIKit
 
-/// Las cuentas en Firebase. Avisa en el hilo de la pantalla y recuerda la sesión sin internet.
 final class CuentasDeFirebase: ServicioDeCuentas {
     private let firebase = Auth.auth()
 
     init() {
-        // En español, como toda la app: así llega el correo para cambiar la contraseña.
         firebase.languageCode = "es"
     }
 
@@ -28,12 +26,10 @@ final class CuentasDeFirebase: ServicioDeCuentas {
     func entrarCon(acceso: SharedLogic.Acceso, alTerminar: @escaping (Falla?) -> Void) {
         switch acceso {
         case .google: entrarConGoogle(alTerminar)
-        // Apple está oculto: ver ACCESOS, en Cuenta.kt.
         default: alTerminar(.otra)
         }
     }
 
-    /// Si el correo no tiene cuenta tampoco se dice, para no contárselo a cualquiera.
     func mandarCorreoDeContrasena(correo: String, alTerminar: @escaping (Falla?) -> Void) {
         firebase.sendPasswordReset(withEmail: correo) { error in
             alTerminar(error?.codigo == .userNotFound ? nil : error?.falla)
@@ -45,7 +41,6 @@ final class CuentasDeFirebase: ServicioDeCuentas {
         GIDSignIn.sharedInstance.signOut()
     }
 
-    /// Al leer otra vez la cuenta, Firebase dice si la sesión ya no vale. Las dos horas son de su servidor.
     func revisarSesion(alTerminar: @escaping (Falla?, KotlinLong) -> Void) {
         guard let persona = firebase.currentUser else { return alTerminar(.entrarDeNuevo, 0) }
         persona.reload { error in
@@ -90,7 +85,6 @@ private extension Error {
         return error.domain == AuthErrorDomain ? AuthErrorCode(rawValue: error.code) : nil
     }
 
-    /// Por ejemplo, porque cambió su contraseña en otro teléfono.
     var fallaDeLaSesion: Falla {
         [.userTokenExpired, .invalidUserToken, .userNotFound, .userDisabled].contains(codigo) ? .entrarDeNuevo : falla
     }
@@ -109,7 +103,6 @@ private extension Error {
 }
 
 private extension UIApplication {
-    /// La de hasta arriba, para que la ventana de Google salga encima de la hoja de la cuenta.
     var pantallaALaVista: UIViewController? {
         let escenas = connectedScenes.compactMap { $0 as? UIWindowScene }
         var pantalla = escenas.first { $0.activationState == .foregroundActive }?.keyWindow?.rootViewController

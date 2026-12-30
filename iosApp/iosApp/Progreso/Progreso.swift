@@ -1,7 +1,6 @@
 import SharedLogic
 import SwiftUI
 
-/// La semana, los retratos y, desde ahí, el historial.
 struct Progreso: View {
     let progreso: Modelo<PresentadorProgreso, any EstadoProgreso>
     let historial: Modelo<PresentadorHistorial, EstadoHistorial>

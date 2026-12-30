@@ -14,7 +14,6 @@ import com.mevi.pupfocus.presentacion.pasos.EstadoPasos
 import com.mevi.pupfocus.presentacion.pasos.Paso
 import com.mevi.pupfocus.presentacion.pasos.PresentadorPasos
 
-/** Lo que se ve la primera vez que se abre la app. alEntrar avisa que ya hay cuenta, quizá con su avance. */
 @Composable
 fun PrimerosPasos(modelo: Modelo<PresentadorPasos, EstadoPasos>, acceso: PresentadorAcceso, alEntrar: () -> Unit) {
     var enAcceso by rememberSaveable { mutableStateOf(false) }

@@ -1,7 +1,6 @@
 import SharedLogic
 import SwiftUI
 
-/// Los primeros pasos la primera vez, y después la app. Aquí se pone también el modo noche, para todo.
 struct Raiz: View {
     let dependencias: Dependencias
     let inicio: ModeloInicio
@@ -50,16 +49,13 @@ struct Raiz: View {
         .alDia(ajustes, novedades: inicio.acciones)
         .alDia(pasos, novedades: inicio.novedades)
         .alDia(cuenta, novedades: inicio.novedades)
-        // La copia se hace al abrir la app y con cada sesión que se anota.
         .task(id: MomentoDeCopiar(abierta: fase == .active, anotadas: inicio.anotadas)) {
             guard fase == .active else { return }
             cuenta.hacer { $0.guardarCopia(ahora: RelojKt.horaDelTelefono(), alTerminar: inicio.volverALeer) }
         }
         .onChange(of: modo) { ajustes.refrescar() }
-        // Con la barra clara no se nota si el teléfono cambió de modo.
         .onChange(of: barraClara) { ajustes.refrescar() }
         .onChange(of: permiso.concedido) { ajustes.refrescar() }
-        // El permiso se puede cambiar en los ajustes del teléfono.
         .task(id: fase) { if fase == .active { await permiso.actualizar() } }
     }
 
@@ -71,6 +67,5 @@ private struct MomentoDeCopiar: Equatable {
     let anotadas: Int
 }
 
-/// El modo del teléfono, aunque la app se vea en el otro.
 @MainActor
 func telefonoDeNoche() -> Bool { UIScreen.main.traitCollection.userInterfaceStyle == .dark }

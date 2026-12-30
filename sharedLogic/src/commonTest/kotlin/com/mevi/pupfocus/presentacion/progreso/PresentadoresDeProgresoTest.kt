@@ -12,7 +12,6 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
 
-/** El día 20815 es lunes, 28 de diciembre de 2026. */
 class PresentadoresDeProgresoTest {
     private val lunes = 20_815L
     private val jueves = lunes + 3

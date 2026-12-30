@@ -34,7 +34,6 @@ struct PantallaProgreso<Historial: View>: View {
     }
 }
 
-/// Primero los ganados y después sus huecos.
 private struct Retratos: View {
     let ganados: [RetratoGanado]
     let faltan: [RetratoPendiente]
@@ -83,7 +82,6 @@ private extension RetratoGanado {
         case "risa": Color(fijo: 0xC96A2B)
         case "paliacate": Color(fijo: 0x2F7566)
         case "dormido": Color(fijo: 0x792A39)
-        // El diseño no muestra el de los lentes.
         default: Color(fijo: 0x2B4A78)
         }
     }

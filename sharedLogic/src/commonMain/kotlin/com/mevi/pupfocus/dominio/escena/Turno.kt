@@ -2,10 +2,6 @@ package com.mevi.pupfocus.dominio.escena
 
 import com.mevi.pupfocus.dominio.ciclo.Actividad
 
-/**
- * Lo que le tocó a una sesión. En las impares Ramón acompaña la actividad y en las pares hace una sorpresa.
- * Recuerda la última de cada una para no repetirla. numero cuenta las sesiones y va cambiando el fondo.
- */
 data class Turno(
     val ciclo: Long,
     val sesion: Int,
@@ -22,7 +18,6 @@ private val DeDia = listOf(Fondo.NUBES, Fondo.HOJAS, Fondo.PAJARITOS, Fondo.LLUV
 private val DeNoche =
     listOf(Fondo.ESTRELLAS_FUGACES, Fondo.LUCIERNAGAS, Fondo.NUBES, Fondo.HOJAS, Fondo.LLUVIA)
 
-/** Si la sesión sigue siendo la misma, nada cambia, salvo que Ramón se ponga una ropa que estorbe. */
 fun Turno?.para(ciclo: Long, sesion: Int, actividad: Actividad, conGorro: Boolean): Turno {
     val esLaMisma = this != null && this.ciclo == ciclo && this.sesion == sesion
     if (this != null && esLaMisma && pose.cabeCon(conGorro)) return this
@@ -52,10 +47,8 @@ private fun companiasDe(actividad: Actividad): List<Pose> = when (actividad) {
     Actividad.ESTUDIAR -> listOf(Pose.ESTUDIA)
 }
 
-/** Los audífonos no caben con el gorro. */
 private fun Pose.cabeCon(gorro: Boolean): Boolean = !(gorro && conAudifonos)
 
-/** Al terminar la lista vuelve a empezar. */
 private fun List<Pose>.despuesDe(anterior: Pose?): Pose = this[(indexOf(anterior) + 1) % size]
 
 interface RepositorioDeTurno {

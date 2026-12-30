@@ -7,7 +7,6 @@ internal fun contar(cantidad: Long, singular: String, plural: String = "${singul
 
 private val EN_LETRAS = listOf("una", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho")
 
-/** Para contar sesiones: "dos". */
 internal fun enLetras(cantidad: Int): String = EN_LETRAS.getOrNull(cantidad - 1) ?: "$cantidad"
 
 internal fun Actividad.nombre(): String = when (this) {

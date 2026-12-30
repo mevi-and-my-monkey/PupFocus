@@ -13,7 +13,6 @@ import com.mevi.pupfocus.dominio.ciclo.MINUTO_MS
 import com.mevi.pupfocus.dominio.premios.Racha
 import com.mevi.pupfocus.dominio.sesiones.SesionHecha
 
-/** Sesiones y racha ya guardadas, para probar los presentadores. Los días cambian a la medianoche universal. */
 class CasaDePrueba(sesiones: List<SesionHecha> = emptyList(), racha: Racha = Racha(0, 0)) {
     private val almacen = AlmacenEnMemoria()
     val calendario = Calendario { it.floorDiv(DIA_MS) }
@@ -26,7 +25,6 @@ class CasaDePrueba(sesiones: List<SesionHecha> = emptyList(), racha: Racha = Rac
     val arreglo = ArregloDelRincon(RinconEnAlmacen(almacen), registro)
 }
 
-/** Una sesión que empieza en ese minuto del día. */
 fun sesion(
     dia: Long,
     minuto: Int,

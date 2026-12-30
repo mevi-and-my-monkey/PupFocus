@@ -3,7 +3,6 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.composeCompiler)
-    // Lee google-services.json, que se descarga de Firebase y no se sube a GitHub.
     alias(libs.plugins.googleServices)
 }
 
@@ -17,11 +16,9 @@ dependencies {
 
     implementation(libs.androidx.activity.compose)
 
-    // Las cuentas y la copia.
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.auth)
     implementation(libs.firebase.firestore)
-    // "Continuar con Google".
     implementation(libs.androidx.credentials)
     implementation(libs.androidx.credentials.playServices)
     implementation(libs.googleid)
@@ -48,7 +45,6 @@ android {
     }
     buildTypes {
         release {
-            // Quita el código y las imágenes que no se usan. Las reglas están en proguard-rules.pro.
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(

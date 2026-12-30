@@ -35,7 +35,6 @@ import com.mevi.pupfocus.presentacion.progreso.PresentadorProgreso
 import com.mevi.pupfocus.presentacion.rincon.PresentadorRincon
 import com.mevi.pupfocus.presentacion.rincon.PresentadorRopa
 
-/** Aquí se arma todo. Cada app crea una sola, con lo que es propio de su teléfono. */
 class Dependencias(
     almacen: Almacen,
     programador: ProgramadorDeAvisos,

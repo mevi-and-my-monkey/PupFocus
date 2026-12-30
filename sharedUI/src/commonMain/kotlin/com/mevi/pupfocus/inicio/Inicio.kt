@@ -16,12 +16,10 @@ import com.mevi.pupfocus.presentacion.inicio.EstadoPermisoDeAvisos
 import com.mevi.pupfocus.presentacion.inicio.EstadoSesionCompleta
 import com.mevi.pupfocus.presentacion.inicio.PresentadorInicio
 
-/** Dibuja el momento actual. */
 @Composable
 fun Inicio(modelo: ModeloInicio, alElegir: (Destino) -> Unit) {
     fun hacer(accion: PresentadorInicio.(Long) -> Unit): () -> Unit = { modelo.hacer(accion) }
 
-    // Sin permiso del teléfono la sesión empieza igual.
     val permiso = recordarPermisoDeAvisos()
 
     when (val actual = modelo.estado) {

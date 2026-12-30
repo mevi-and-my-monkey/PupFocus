@@ -23,7 +23,6 @@ import com.mevi.pupfocus.tema.Tema
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 
-/** Título de pantalla. */
 @Composable
 fun Titulo(texto: String, modifier: Modifier = Modifier, tamano: TextUnit = 36.sp) = Text(
     text = texto,
@@ -34,7 +33,6 @@ fun Titulo(texto: String, modifier: Modifier = Modifier, tamano: TextUnit = 36.s
     lineHeight = tamano * 1.1f,
 )
 
-/** Un texto normal, con la letra de la app. */
 @Composable
 fun Letras(
     texto: String,
@@ -54,7 +52,6 @@ fun Letras(
     textAlign = alineacion,
 )
 
-/** Letras subrayadas que llevan a otra pantalla. */
 @Composable
 fun Enlace(
     texto: String,
@@ -74,7 +71,6 @@ fun Enlace(
                 textDecoration = TextDecoration.Underline,
             ),
             maxLines = 1,
-            // Con letra muy grande baja lo justo para no partir la palabra.
             autoSize = TextAutoSize.StepBased(minFontSize = 7.sp, maxFontSize = tamano, stepSize = 0.5.sp),
         )
     }

@@ -1,7 +1,6 @@
 import SharedLogic
 import SwiftUI
 
-/// Las capas de cada pose, de atrás hacia adelante. Las medidas son las de la guía, "Poses al concentrarse".
 struct Poses {
     let atuendo: Atuendo
     let conParpados: Bool
@@ -131,7 +130,6 @@ struct Poses {
         ]
     }
 
-    /// La cabeza con su ropa. La prenda del cuello queda detrás y no gira.
     private func cabeza(
         _ marco: Marco, _ gesto: Pista, _ grupo: EnGrupo? = nil, conLentes: Bool = false, conAudifonos: Bool = false
     ) -> [CapaDeEscena] {
@@ -188,7 +186,6 @@ private let taza = [CapaDeEscena("con_taza", Marco(x: 18, y: 446, ancho: 298, al
         )
     }
 
-/// Suben y se borran, una después de otra.
 private func notas(_ lugares: [(x: CGFloat, y: CGFloat)]) -> [CapaDeEscena] {
     zip(lugares, [0, 1.8, 3.4]).enumerated().map { i, nota in
         let (lugar, desfase) = nota

@@ -1,7 +1,6 @@
 import SharedLogic
 import SwiftUI
 
-/// Dibuja el momento actual.
 struct Inicio: View {
     let modelo: ModeloInicio
 

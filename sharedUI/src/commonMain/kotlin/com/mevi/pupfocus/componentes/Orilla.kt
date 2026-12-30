@@ -11,7 +11,6 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-/** El hueco de algo que todavía no se gana. */
 fun Modifier.orillaPunteada(color: Color, grosor: Dp = 2.dp, esquina: Dp = 0.dp): Modifier = drawBehind {
     val ancho = grosor.toPx()
     drawRoundRect(

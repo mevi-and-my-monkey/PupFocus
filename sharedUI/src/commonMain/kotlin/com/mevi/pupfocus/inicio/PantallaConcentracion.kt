@@ -56,11 +56,9 @@ fun PantallaConcentracion(
 ) {
     var terminando by rememberSaveable { mutableStateOf(false) }
     Box(Modifier.fillMaxSize().background(Tema.colores.pared)) {
-        // Las fugaces traen sus propias estrellas.
         if (Tema.deNoche && estado.escena.deNoche != Fondo.ESTRELLAS_FUGACES) Estrellas(Modifier.fillMaxSize())
         Column(Modifier.fillMaxSize()) {
             Column(
-                // Por encima de Ramón: si no, TalkBack da por tapados los textos que caen en su imagen.
                 Modifier.zIndex(1f).windowInsetsPadding(
                     WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
                 ),
@@ -105,7 +103,6 @@ private fun Encabezado(estado: EstadoConcentracion) {
     }
 }
 
-/** En qué sesión va. En pausa se vuelve una etiqueta llena, para que se note. */
 @Composable
 private fun EnQueVa(estado: EstadoConcentracion) = Column(
     modifier = Modifier.fillMaxWidth().padding(horizontal = 26.dp),

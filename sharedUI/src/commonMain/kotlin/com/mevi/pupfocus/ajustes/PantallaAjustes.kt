@@ -107,7 +107,6 @@ private fun TarjetaDeCuenta(cuenta: EstadoCuenta, alTocar: () -> Unit, modifier:
     BotonPrincipal(boton, alTocar)
 }
 
-/** Con letra muy grande, los botones pasan al siguiente renglón. */
 @Composable
 private fun Contador(medida: MedidaAjustable, alRestar: () -> Unit, alSumar: () -> Unit) = Renglon {
     FlowRow(
@@ -147,7 +146,6 @@ private fun BotonDeCuenta(icono: DrawableResource, nombre: String, activo: Boole
     }
 }
 
-/** Se toca en todo el renglón. */
 @Composable
 private fun Interruptor(nombre: String, prendido: Boolean, alCambiar: (Boolean) -> Unit) {
     val colores = Tema.colores
@@ -156,7 +154,6 @@ private fun Interruptor(nombre: String, prendido: Boolean, alCambiar: (Boolean) 
         Switch(
             checked = prendido,
             onCheckedChange = null,
-            // Con contenido, el círculo mide lo mismo prendido y apagado.
             thumbContent = { Box(Modifier.size(SwitchDefaults.IconSize)) },
             colors = SwitchDefaults.colors(
                 checkedThumbColor = Color.White,

@@ -5,19 +5,13 @@ import com.mevi.pupfocus.dominio.cuenta.Cuenta
 import com.mevi.pupfocus.dominio.cuenta.Falla
 import com.mevi.pupfocus.dominio.cuenta.ServicioDeCuentas
 
-/**
- * Cuentas y copia de mentira, solo en la memoria, para las pruebas.
- */
 class NubeDeMuestra : ServicioDeCuentas, Nube {
-    /** Si no es null, lo siguiente que se pida falla así. */
     var falla: Falla? = null
 
     var desdeQueEntro = 0L
 
-    /** Como falla, pero al revisar la sesión. ENTRAR_DE_NUEVO también la cierra, como en Android. */
     var fallaDeLaSesion: Falla? = null
 
-    /** Como falla, pero solo al borrar la cuenta. */
     var fallaAlBorrarLaCuenta: Falla? = null
     val textos = mutableMapOf<String, Map<String, String>>()
 

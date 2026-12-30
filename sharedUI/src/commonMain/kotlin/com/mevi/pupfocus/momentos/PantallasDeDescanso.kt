@@ -81,7 +81,6 @@ fun PantallaDescansoLargo(estado: EstadoDescansoLargo, alEmpezarOtro: () -> Unit
     }
 }
 
-/** Todo verde, con Ramón dormido en medio. Con menos espacio, Ramón se encoge. */
 @Composable
 private fun Descanso(
     titulo: String,

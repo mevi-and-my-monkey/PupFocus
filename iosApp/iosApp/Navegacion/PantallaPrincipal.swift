@@ -3,7 +3,6 @@ import SwiftUI
 
 struct PantallaPrincipal<Ajustes: View>: View {
     let inicio: ModeloInicio
-    /// Dice si Inicio está a la vista: ahí el aviso no hace falta, porque la pantalla ya lo cuenta.
     let alVerInicio: (Bool) -> Void
     let ajustes: Ajustes
 
@@ -46,7 +45,6 @@ struct PantallaPrincipal<Ajustes: View>: View {
         .environment(\.atuendo, ropa.estado.atuendo)
         .environment(\.inicioALaVista, lugar == .inicio)
         .alDia(ropa, novedades: inicio.novedades)
-        // Sigue el reloj en cualquier pestaña, para anotar cada sesión aunque Inicio no esté a la vista.
         .task(id: Momento(visible: fase != .background, acciones: inicio.acciones)) {
             if fase != .background { await inicio.seguirElReloj() }
         }
@@ -56,7 +54,6 @@ struct PantallaPrincipal<Ajustes: View>: View {
         .onChange(of: lugar, initial: true) { alVerInicio(lugar == .inicio) }
     }
 
-    /// Al volver a la app, o después de una acción, el reloj se vuelve a consultar de inmediato.
     private struct Momento: Equatable {
         let visible: Bool
         let acciones: Int

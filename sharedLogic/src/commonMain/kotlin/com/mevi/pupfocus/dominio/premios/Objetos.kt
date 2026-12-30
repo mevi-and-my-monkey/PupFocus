@@ -2,7 +2,6 @@ package com.mevi.pupfocus.dominio.premios
 
 enum class Lugar { SALA, RECAMARA, COCINA, PATIO }
 
-/** alGanarlo es el nombre que se lee en "Sesión completa". */
 data class Objeto(
     val id: String,
     val nombre: String,
@@ -30,5 +29,4 @@ fun ganados(sesiones: Int) = OBJETOS.filter { it.sesion <= sesiones }
 fun premioDe(sesiones: Int) = OBJETOS.firstOrNull { it.sesion == sesiones }
 fun siguiente(sesiones: Int) = OBJETOS.firstOrNull { it.sesion > sesiones }
 
-/** Un lugar se abre cuando ya se ganaron todos los objetos de los anteriores. */
 fun abierto(lugar: Lugar, sesiones: Int) = OBJETOS.none { it.lugar < lugar && it.sesion > sesiones }

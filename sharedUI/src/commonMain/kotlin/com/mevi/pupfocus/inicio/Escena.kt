@@ -42,10 +42,6 @@ import com.mevi.pupfocus.tema.Tema
 
 private val SombraDeLuna = Color(0xFFD6C89A)
 
-/**
- * Medidas del diseño, en dp, desde el centro de abajo.
- * alto es lo que asoma Ramón: con menos espacio, toda la escena se encoge.
- */
 enum class Encuadre(
     internal val alto: Float,
     internal val anchoDeRamon: Float,
@@ -58,10 +54,8 @@ enum class Encuadre(
     ANTES_DE_EMPEZAR(alto = 212f, anchoDeRamon = 203f, derecha = 10f, bajoElPanel = 33f, sillon = 124f, conAstro = false),
 }
 
-/** El sillón sigue debajo del panel para verse en sus esquinas redondas. */
 private val SillonBajoElPanel = 26.dp
 
-/** Sol o luna, sillón y Ramón. Todo se apoya abajo: en pantallas altas crece el espacio de arriba. */
 @Composable
 fun EscenaDeRamon(encuadre: Encuadre, modifier: Modifier = Modifier) =
     EscenaConSillon(encuadre, modifier) { escala ->
@@ -73,7 +67,6 @@ fun EscenaDeRamon(encuadre: Encuadre, modifier: Modifier = Modifier) =
         )
     }
 
-/** La misma, con lo que le tocó a esta sesión. En pausa todo se detiene. */
 @Composable
 fun EscenaDeLaSesion(escena: Escena, enPausa: Boolean, modifier: Modifier = Modifier) {
     val segundos = segundosDeLaEscena(enMarcha = !enPausa)
@@ -138,7 +131,6 @@ private fun Astro(modifier: Modifier) {
     }
 }
 
-/** Posición en la pantalla, de 0 a 1, y radio en dp. */
 private val PosicionesDeEstrellas = listOf(
     Triple(0.50f, 0.130f, 1.6f),
     Triple(0.88f, 0.282f, 2.2f),

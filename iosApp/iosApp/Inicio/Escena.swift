@@ -1,9 +1,7 @@
 import SharedLogic
 import SwiftUI
 
-/// Medidas del diseño desde el centro de abajo.
 struct Encuadre {
-    /// Lo que asoma Ramón; con menos espacio, toda la escena se encoge.
     let alto: CGFloat
     let anchoDeRamon: CGFloat
     let derecha: CGFloat
@@ -19,7 +17,6 @@ struct Encuadre {
     )
 }
 
-/// Ramón sentado en su sillón.
 struct EscenaDeRamon: View {
     let encuadre: Encuadre
 
@@ -37,7 +34,6 @@ struct EscenaDeRamon: View {
     }
 }
 
-/// La misma, con lo que le tocó a esta sesión. En pausa todo se detiene.
 struct EscenaDeLaSesion: View {
     let escena: Escena
     let enPausa: Bool
@@ -63,13 +59,11 @@ struct EscenaDeLaSesion: View {
     }
 }
 
-/// Sol o luna, fondo, sillón y Ramón. Todo se apoya abajo: en pantallas altas crece el espacio de arriba.
 private struct EscenaConSillon<Detras: View, Ramon: View>: View {
     let encuadre: Encuadre
     @ViewBuilder let fondo: (GeometryProxy) -> Detras
     @ViewBuilder let ramon: (_ escala: CGFloat) -> Ramon
 
-    /// El sillón sigue debajo del panel para verse en sus esquinas redondas.
     private let sillonBajoElPanel: CGFloat = 44
 
     var body: some View {
@@ -114,7 +108,6 @@ private struct Astro: View {
 }
 
 struct Estrellas: View {
-    /// Posición en la pantalla, de 0 a 1, y radio en puntos.
     private let estrellas: [(x: CGFloat, y: CGFloat, radio: CGFloat)] = [
         (0.50, 0.130, 1.6), (0.88, 0.282, 2.2), (0.12, 0.314, 1.8), (0.08, 0.456, 2.2),
     ]
@@ -132,10 +125,8 @@ struct Estrellas: View {
     }
 }
 
-/// La tela del sillón: puntos verdes y naranjas alternados cada 22 puntos.
 struct TelaDePuntos: View {
     private let paso: CGFloat = 22
-    /// La fila de botones; más abajo va el menú y no lleva puntos.
     private let alto: CGFloat = 100
 
     var body: some View {

@@ -29,7 +29,6 @@ import com.mevi.pupfocus.ramon.RamonSaluda
 import com.mevi.pupfocus.tema.Crema
 import com.mevi.pupfocus.tema.Tema
 
-/** El primer día, sin ninguna sesión. */
 @Composable
 fun PantallaProgresoVacio(alEmpezar: () -> Unit, alElegir: (Destino) -> Unit) {
     Column(Modifier.fillMaxSize().background(Tema.colores.pared).windowInsetsPadding(WindowInsets.statusBars)) {
@@ -38,7 +37,6 @@ fun PantallaProgresoVacio(alEmpezar: () -> Unit, alElegir: (Destino) -> Unit) {
             Texto("Aquí todavía no hay nada, y está bien.", Tema.colores.texto, Modifier.padding(top = 6.dp, bottom = 20.dp))
             RepisaVacia()
         }
-        // Lo que asoma Ramón en el diseño, en dp: con menos espacio se encoge.
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.BottomCenter) {
             val escala = (maxHeight.value / 212f).coerceIn(0f, 1f)
             RamonSaluda(

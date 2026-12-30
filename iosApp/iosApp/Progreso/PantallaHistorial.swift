@@ -49,7 +49,6 @@ struct PantallaHistorial: View {
         )) {
             ForEach(estado.filtros, id: \.nombre) { Text($0.nombre).tag($0.actividad) }
         }
-        // Las opciones en fila no crecen con la letra: con letra muy grande es un menú.
         if letra.isAccessibilitySize { opciones.pickerStyle(.menu) } else { opciones.pickerStyle(.segmented) }
     }
 }

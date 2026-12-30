@@ -6,7 +6,6 @@ import com.mevi.pupfocus.dominio.premios.Lugar
 import com.mevi.pupfocus.dominio.premios.abierto
 import com.mevi.pupfocus.presentacion.texto.contar
 
-/** Muestra un lugar a la vez; también se pueden visitar los cerrados. */
 class PresentadorRincon(private val arreglo: ArregloDelRincon, private val registro: RegistroDeSesiones) {
     private var lugar = Lugar.entries.first()
 
@@ -20,7 +19,6 @@ class PresentadorRincon(private val arreglo: ArregloDelRincon, private val regis
             habitacion = Habitacion(
                 lugar = lugar,
                 detras = dibujados - DELANTE_DE_RAMON,
-                // Sin Ramón no hay a quién tapar.
                 delante = dibujados.filter { it == DELANTE_DE_RAMON && !cerrado },
                 cerrada = cerrado,
             ),

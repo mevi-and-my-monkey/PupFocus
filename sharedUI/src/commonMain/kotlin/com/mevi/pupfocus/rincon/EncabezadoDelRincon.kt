@@ -32,7 +32,6 @@ import pupfocus.sharedui.generated.resources.Res
 import pupfocus.sharedui.generated.resources.ic_adelante
 import pupfocus.sharedui.generated.resources.ic_atras
 
-/** Los lados miden lo mismo para que el título quede al centro. */
 private val Lado = 92.dp
 
 @Composable
@@ -48,7 +47,6 @@ fun EncabezadoDelRincon(
     ) {
         Box(Modifier.width(Lado)) { izquierda() }
         Column(
-            // Al cambiar de lugar, los lectores de pantalla dicen cuál es.
             Modifier.weight(1f).clearAndSetSemantics {
                 contentDescription = "$titulo, $detalle"
                 heading()

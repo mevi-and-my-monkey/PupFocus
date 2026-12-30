@@ -72,7 +72,6 @@ fun PantallaRincon(
     }
 }
 
-/** fondo sigue detrás del encabezado y en las esquinas del panel. Con letra muy grande el panel se desliza, para que Ramón siempre se vea. */
 @Composable
 internal fun EscenaYPanel(
     actual: Destino,

@@ -24,7 +24,6 @@ import androidx.compose.ui.unit.sp
 import com.mevi.pupfocus.tema.Tema
 import org.jetbrains.compose.resources.painterResource
 
-/** Sin fondo propio: cada pantalla lo pone sobre su panel y elige los colores. */
 @Composable
 fun MenuInferior(
     actual: Destino,
@@ -55,7 +54,6 @@ fun MenuInferior(
                         fontWeight = if (elegido) FontWeight.ExtraBold else FontWeight.SemiBold,
                     ),
                     maxLines = 1,
-                    // Con letra muy grande baja lo justo para no cortar el nombre.
                     autoSize = TextAutoSize.StepBased(minFontSize = 6.sp, maxFontSize = 12.sp, stepSize = 0.5.sp),
                 )
             }

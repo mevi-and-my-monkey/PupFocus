@@ -8,19 +8,13 @@ import com.mevi.pupfocus.dominio.sesiones.SesionHecha
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
 
-/**
- * Las sesiones van en una parte por mes: así la copia puede crecer por años
- * y cada vez solo se sube lo que cambió.
- */
 class CopiaEnPartes(private val nube: Nube) : CopiaEnLaNube {
-    /** Lo que la cuenta ya tiene, para no volver a subirlo. */
     private var enLaNube: Pair<String, Map<String, String>>? = null
 
     override fun leer(cuenta: String, alTerminar: (Avance?, Falla?) -> Unit) = nube.leer(cuenta) { partes, falla ->
         val avance = if (falla == null) avanceDe(partes) else null
         when {
             falla != null -> alTerminar(null, falla)
-            // Si no se entiende, no se toca: puede ser de una versión más nueva de la app.
             avance == null && partes.isNotEmpty() -> alTerminar(null, Falla.OTRA)
             else -> {
                 enLaNube = cuenta to partes
@@ -52,7 +46,6 @@ class CopiaEnPartes(private val nube: Nube) : CopiaEnLaNube {
         } + (GENERAL to aJson(GeneralGuardado.serializer(), general))
     }
 
-    /** null si falta algo o no se entiende. */
     private fun avanceDe(partes: Map<String, String>): Avance? {
         val general = partes[GENERAL] ?: return null
         val sesiones = (partes - GENERAL).values.map { texto ->
@@ -63,7 +56,6 @@ class CopiaEnPartes(private val nube: Nube) : CopiaEnLaNube {
         }
     }
 
-    /** El mes universal, para que no cambie al viajar. */
     private fun mesDe(sesion: SesionHecha): String {
         val fecha = fechaDe(sesion.inicio.floorDiv(DIA_MS))
         return "sesiones-${fecha.anio}-${fecha.mes.toString().padStart(2, '0')}"

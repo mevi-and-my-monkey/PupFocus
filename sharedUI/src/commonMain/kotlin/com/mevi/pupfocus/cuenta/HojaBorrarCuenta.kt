@@ -7,7 +7,6 @@ import com.mevi.pupfocus.componentes.BotonPrincipal
 import com.mevi.pupfocus.componentes.HojaDePregunta
 import com.mevi.pupfocus.tema.Tema
 
-/** Tocar afuera es igual a "Conservar mi cuenta". */
 @Composable
 fun HojaBorrarCuenta(alConservar: () -> Unit, alBorrar: () -> Unit) = HojaDePregunta(
     pregunta = "¿Borrar tu cuenta?",

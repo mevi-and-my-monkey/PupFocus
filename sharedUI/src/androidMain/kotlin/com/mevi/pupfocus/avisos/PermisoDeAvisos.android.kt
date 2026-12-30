@@ -24,7 +24,6 @@ actual fun recordarPermisoDeAvisos(): PermisoDeAvisos {
     return permiso
 }
 
-/** Antes de Android 13 los avisos no necesitan permiso, pero se pueden apagar en los ajustes. */
 private class PermisoDelTelefono(private val actividad: Activity) : PermisoDeAvisos {
     var preguntar: () -> Unit = {}
     private var alCerrar: () -> Unit = {}
@@ -47,7 +46,6 @@ private class PermisoDelTelefono(private val actividad: Activity) : PermisoDeAvi
         val yaDijoQueNo = dijoQueNoUnaVez()
         pedir {
             alResponder()
-            // Tras el primer "no", Android todavía puede preguntar otra vez.
             if (!concedido && !yaDijoQueNo && !dijoQueNoUnaVez()) abrirAjustes()
         }
     }

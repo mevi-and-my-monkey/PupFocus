@@ -17,7 +17,6 @@ import pupfocus.sharedui.generated.resources.figtree_regular
 import pupfocus.sharedui.generated.resources.figtree_semibold
 import pupfocus.sharedui.generated.resources.young_serif
 
-/** titulo es Young Serif; texto es Figtree. */
 @Immutable
 data class Letras(val titulo: FontFamily, val texto: FontFamily)
 

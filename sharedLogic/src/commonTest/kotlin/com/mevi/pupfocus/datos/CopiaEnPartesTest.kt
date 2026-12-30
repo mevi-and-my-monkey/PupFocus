@@ -22,7 +22,6 @@ class CopiaEnPartesTest {
     })
     private val avance = Avance(
         Preferencias("Sam", Rincon(setOf("tapete")), Ajustes(foco = 50)),
-        // 5 de enero y 9 de febrero de 1970.
         listOf(sesion(4, 0), sesion(39, 0)),
         Racha(1, 39, mejor = 3),
     )

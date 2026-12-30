@@ -5,14 +5,12 @@ import com.mevi.pupfocus.presentacion.texto.duracionDe
 import com.mevi.pupfocus.presentacion.texto.enLetras
 import com.mevi.pupfocus.presentacion.texto.nombre
 
-/** Ramón pregunta cuáles sesiones sí se hicieron. */
 data class EstadoAlVolver(
     val explicacion: String,
     val sesiones: List<SesionPorConfirmar>,
     val boton: String,
 ) : EstadoInicio
 
-/** inicio y fin en milisegundos; cada teléfono los escribe con su formato de 12 o 24 horas. */
 data class SesionPorConfirmar(
     val id: String,
     val actividad: String,

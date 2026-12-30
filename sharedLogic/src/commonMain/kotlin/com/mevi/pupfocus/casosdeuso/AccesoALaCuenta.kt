@@ -5,7 +5,6 @@ import com.mevi.pupfocus.dominio.cuenta.Cuenta
 import com.mevi.pupfocus.dominio.cuenta.Falla
 import com.mevi.pupfocus.dominio.cuenta.ServicioDeCuentas
 
-/** Crear la cuenta, entrar y salir. Al entrar se junta el avance de una vez. */
 class AccesoALaCuenta(
     private val cuentas: ServicioDeCuentas,
     private val copia: CopiaDelAvance,
@@ -25,10 +24,8 @@ class AccesoALaCuenta(
     fun recuperarContrasena(correo: String, alTerminar: (Falla?) -> Unit) =
         cuentas.mandarCorreoDeContrasena(correo.trim(), alTerminar)
 
-    /** Lo del teléfono se queda: solo deja de copiarse. */
     fun cerrar() = cuentas.cerrar()
 
-    /** Si la copia falla, la persona ya entró: la copia se vuelve a intentar después. */
     private fun alEntrar(ahora: Long, alTerminar: (Falla?) -> Unit): (Falla?) -> Unit = { falla ->
         if (falla != null) {
             alTerminar(falla)

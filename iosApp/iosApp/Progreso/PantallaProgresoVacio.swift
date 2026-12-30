@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// El primer día, sin ninguna sesión.
 struct PantallaProgresoVacio: View {
     let alEmpezar: () -> Void
 
@@ -8,7 +7,6 @@ struct PantallaProgresoVacio: View {
 
     var body: some View {
         Group {
-            // Con letra muy grande no cabe en la pantalla: se desliza.
             if letra.isAccessibilitySize { ScrollView { contenido } } else { contenido }
         }
         .background(Color(.pared).ignoresSafeArea())
@@ -23,7 +21,6 @@ struct PantallaProgresoVacio: View {
             .foregroundStyle(Color(.texto))
             .padding(.horizontal, 20)
             GeometryReader { espacio in
-                // Lo que asoma Ramón en el diseño: con menos espacio se encoge.
                 let escala = max(0, min(1, espacio.size.height / 212))
                 RamonSaluda()
                     .frame(width: 172 * escala, height: 172 * escala / RamonSentado.proporcion)

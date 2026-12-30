@@ -10,7 +10,6 @@ import com.mevi.pupfocus.tema.Tema
 actual fun BarraClara() {
     val ventana = LocalActivity.current?.window ?: return
     val deNoche = Tema.deNoche
-    // Al mismo tiempo que BarraDelTelefono y después de ella; si no, ella la volvería a oscurecer.
     LifecycleResumeEffect(ventana, deNoche) {
         val barra = WindowCompat.getInsetsController(ventana, ventana.decorView)
         barra.isAppearanceLightStatusBars = false

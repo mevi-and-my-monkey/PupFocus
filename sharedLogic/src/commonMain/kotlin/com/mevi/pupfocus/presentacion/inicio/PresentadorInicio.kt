@@ -30,7 +30,6 @@ import com.mevi.pupfocus.presentacion.texto.nombre
 import com.mevi.pupfocus.presentacion.texto.sigueSolaEn
 import com.mevi.pupfocus.presentacion.texto.tiempoDe
 
-/** El estado se calcula con la hora que le pasan; aquí no hay ningún contador. */
 class PresentadorInicio(
     private val control: ControlDelCiclo,
     private val registro: RegistroDeSesiones,
@@ -38,15 +37,12 @@ class PresentadorInicio(
     private val encuentro: PrimerEncuentro,
     private val escenas: EleccionDeEscena,
 ) {
-    /** null mientras no elija: entonces es la del último ciclo. */
     private var elegida: Actividad? = null
     private var pidiendoPermiso = false
     private var desmarcadas = emptySet<String>()
 
-    /** La sesión que acaba de terminar con la app abierta. */
     private var celebrada: SesionHecha? = null
 
-    /** El tramo que ya se mostró en la pantalla de bloqueo. */
     private var tramoEnBloqueo: Tramo? = null
 
     fun estado(ahora: Long): EstadoInicio {
@@ -61,13 +57,11 @@ class PresentadorInicio(
         }
     }
 
-    /** Milisegundos hasta que el texto de la pantalla cambie. */
     fun esperaHastaElCambio(ahora: Long): Long {
         val ciclo = control.enCurso(ahora)
         val alSiguienteMinuto = MINUTO_MS - ahora.mod(MINUTO_MS)
         return when {
             ciclo == null -> alSiguienteMinuto
-            // Se puede continuar desde la pantalla de bloqueo: por eso se vuelve a ver pronto.
             ciclo.enPausa -> ciclo.pausaHasta?.let { alSiguienteSegundo(it - ahora) } ?: SEGUNDO_MS
             else -> alSiguienteSegundo(ciclo.faltaEn(ahora))
         }
@@ -75,22 +69,15 @@ class PresentadorInicio(
 
     private fun alSiguienteSegundo(faltanMs: Long): Long = (faltanMs - 1).mod(SEGUNDO_MS) + 1
 
-    /**
-     * Se llama cada vez que la pantalla consulta el reloj: anota la sesión que acaba de terminar.
-     * Dice si anotó algo, porque entonces también cambian el rincón y el progreso.
-     * Si empezó otro tramo, también cambia la pantalla de bloqueo.
-     */
     fun alPasarElTiempo(ahora: Long): Boolean {
         val tramo = control.enCurso(ahora)?.tramoEn(ahora)
         if (tramo != tramoEnBloqueo) control.actualizarBloqueo(ahora)
         tramoEnBloqueo = tramo
         val nuevas = registro.ponerAlDia(ahora)
-        // Si terminó hace más, la app estaba cerrada y no se celebra.
         nuevas.singleOrNull()?.takeIf { ahora - it.fin < RECIEN_MS }?.let { celebrada = it }
         return nuevas.isNotEmpty()
     }
 
-    /** Los avisos se vuelven a poner, por si el teléfono los borró. */
     fun alAbrirLaApp(ahora: Long) = control.reprogramarAvisos(ahora)
 
     fun elegir(actividad: Actividad) {
@@ -100,12 +87,10 @@ class PresentadorInicio(
     fun sumarMinutos() = ajustes.sumar(Medida.FOCO)
     fun restarMinutos() = ajustes.restar(Medida.FOCO)
 
-    /** La primera vez pregunta por los avisos antes de empezar. */
     fun empezar(ahora: Long) {
         if (ajustes.leer().avisos == null) pidiendoPermiso = true else control.empezar(actividad(), ahora)
     }
 
-    /** Con avisos o sin ellos, la sesión empieza. */
     fun responderPermiso(quiereAvisos: Boolean, ahora: Long) {
         ajustes.avisar(quiereAvisos, ahora)
         pidiendoPermiso = false
@@ -117,10 +102,8 @@ class PresentadorInicio(
     fun reiniciar(ahora: Long) = control.reiniciar(ahora)
     fun terminar(ahora: Long) = control.terminar(ahora)
 
-    /** También es "Seguir concentrado" en Sesión completa y "Empezar otro ciclo" en el descanso largo. */
     fun saltarDescanso(ahora: Long) = control.saltarDescanso(ahora)
 
-    /** El descanso ya empezó solo: esto únicamente deja de celebrar. */
     fun tomarDescanso() {
         celebrada = null
     }
@@ -156,7 +139,6 @@ class PresentadorInicio(
         }
     }
 
-    /** Con "Empezar automáticamente" apagado, aquí también se espera la siguiente sesión del ciclo. */
     private fun antesDeEmpezar(valores: Ajustes, ahora: Long): EstadoAntesDeEmpezar {
         val sesion = control.sesionPorEmpezar(ahora)
         val actividad = actividad()

@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// El botón ancho color durazno del panel verde. En las hojas cambia de color.
 struct BotonPrincipal: View {
     let texto: String
     var color = Color(.durazno)
@@ -18,7 +17,6 @@ struct BotonPrincipal: View {
     }
 }
 
-/// La opción secundaria: solo letras.
 struct BotonDeTexto: View {
     let texto: String
     var color = Color(.crema)
@@ -34,7 +32,6 @@ struct BotonDeTexto: View {
     }
 }
 
-/// Con letra muy grande se encoge un poco, para no cortarse.
 struct LetraDeBoton: View {
     let texto: String
 

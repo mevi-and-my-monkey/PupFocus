@@ -1,9 +1,6 @@
 import FirebaseFirestore
 import SharedLogic
 
-/// La copia en Firestore: cuentas/{id}/partes/{clave}, con un solo campo de texto.
-/// Siempre habla con el servidor y no guarda nada aparte: lo del teléfono ya está en su almacén.
-/// Se escribe con transacciones porque sin internet fallan; lo demás se quedaría esperando sin avisar.
 final class NubeDeFirestore: Nube {
     private static let texto = "texto"
     private let firestore: Firestore

@@ -1,11 +1,9 @@
 import SharedLogic
 import SwiftUI
 
-/// Va detrás del sillón, desde arriba de la pantalla hasta los botones.
 struct FondoVivo: View {
     let fondo: Fondo
     let segundos: Double
-    /// Hasta dónde llegan los textos: detrás de ellos casi se borra, para que siempre se lean.
     let letras: CGFloat
 
     @Environment(\.colorScheme) private var modo
@@ -21,7 +19,6 @@ struct FondoVivo: View {
                 cielo.nubes(Cielo.deLluvia)
             case .pajaritos: cielo.pajaritos()
             case .estrellasFugaces: cielo.estrellas()
-            // Las luciérnagas van delante de Ramón.
             default: break
             }
         }
@@ -29,11 +26,9 @@ struct FondoVivo: View {
     }
 }
 
-/// Van delante de Ramón, a los lados.
 struct Luciernagas: View {
     let segundos: Double
 
-    /// De 0 a 1 en el ancho, y puntos desde los botones.
     private static let lugares: [(x: CGFloat, abajo: CGFloat)] = [
         (0.05, 292), (0.13, 214), (0.06, 150), (0.12, 96), (0.04, 48), (0.22, 318), (0.95, 300),
         (0.84, 330), (0.97, 196), (0.88, 168), (0.95, 118), (0.90, 60), (0.55, 338),
@@ -41,7 +36,6 @@ struct Luciernagas: View {
     private static let vueloX = Pista(1, [(0, 0), (0.5, 12), (1, 0)])
     private static let vueloY = Pista(1, [(0, 0), (0.5, -18), (1, 0)])
     private static let brillo = Pista(1, [(0, 0.1), (0.3, 1), (0.5, 0.25), (0.75, 1), (1, 0.1)])
-    /// Para que no se corten las que vuelan por arriba.
     private let margen: CGFloat = 60
 
     var body: some View {
@@ -64,7 +58,6 @@ struct Luciernagas: View {
 
 private let luz = Color(red: 1, green: 0.914, blue: 0.659)
 
-/// Siempre el mismo número para la misma pareja, de 0 a 1: así las dos apps se ven igual.
 private func azar(_ i: Int, _ cual: Int) -> Double {
     let revuelto = (i + 1) * 7_919 + (cual + 1) * 104_729
     return Double((revuelto ^ (revuelto >> 5)) * 48_271 % 1_009) / 1_009
@@ -173,7 +166,6 @@ private struct Cielo {
         }
     }
 
-    /// Su opacidad y lo que ha recorrido.
     private static let brilloFugaz = Pista(9, [(0, 0), (0.72, 0), (0.74, 1), (0.84, 0), (1, 0)])
     private static let caminoFugaz = Pista(9, [(0, 0), (0.72, 0), (0.84, 1), (1, 1)])
 

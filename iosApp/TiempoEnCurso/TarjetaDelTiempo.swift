@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// La tarjeta de la pantalla de bloqueo. En el diseño es del mismo color de día y de noche.
 struct TarjetaDelTiempo: View {
     let tarjeta: AtributosDelTiempo.Tarjeta
 
@@ -27,9 +26,7 @@ struct TarjetaDelTiempo: View {
         }
         .foregroundStyle(Color.tintaDelPapel)
         .padding(14)
-        // El tinte del sistema se mezcla con el fondo de pantalla; así el color es el del diseño.
         .background(Color.papel)
-        // Una Live Activity mide como mucho 160 puntos: con letra más grande se cortarían los botones.
         .dynamicTypeSize(...DynamicTypeSize.xLarge)
     }
 }
@@ -42,14 +39,12 @@ struct Retrato: View {
         Image(dormido ? "retrato_dormido" : "retrato_paliacate")
             .resizable()
             .scaledToFill()
-            // La cara está arriba; dormido, abajo.
             .frame(width: lado, height: lado, alignment: dormido ? .bottom : .top)
             .clipShape(.rect(cornerRadius: lado * 0.2))
             .accessibilityHidden(true)
     }
 }
 
-/// Lo que falta. Lo cuenta iOS a partir de la hora de fin.
 struct Cuenta: View {
     let reloj: AtributosDelTiempo.Reloj?
 

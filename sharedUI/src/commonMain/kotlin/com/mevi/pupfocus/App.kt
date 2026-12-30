@@ -21,14 +21,12 @@ import com.mevi.pupfocus.ramon.LocalAtuendo
 import com.mevi.pupfocus.rincon.Rincon
 import com.mevi.pupfocus.tema.PupFocusTema
 
-/** alVerInicio dice si Inicio está a la vista: ahí el aviso no hace falta, porque la pantalla ya lo cuenta. */
 @Composable
 fun App(dependencias: Dependencias, alVerInicio: (Boolean) -> Unit = {}) {
     val inicio = recordarInicio(dependencias.inicio)
     val ajustes = recordarAjustes(dependencias.ajustes, inicio.acciones)
     val pasos = recordarModelo(dependencias.pasos, inicio.novedades) { estado() }
     val cuenta = recordarModelo(dependencias.cuenta, inicio.novedades) { estado(it) }
-    // La copia se hace al abrir la app y con cada sesión que se anota.
     LifecycleStartEffect(cuenta, inicio.anotadas) {
         cuenta.hacer { guardarCopia(horaDelTelefono(), inicio::volverALeer) }
         onStopOrDispose {}

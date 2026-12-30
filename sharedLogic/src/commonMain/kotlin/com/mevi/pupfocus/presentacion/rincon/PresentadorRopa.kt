@@ -5,7 +5,6 @@ import com.mevi.pupfocus.dominio.premios.Prenda
 
 data class EstadoRopa(val detalle: String, val prendas: List<Opcion>, val atuendo: Atuendo)
 
-/** Lo que Ramón lleva puesto. cuello es el id de la prenda, o null si no trae nada. */
 data class Atuendo(val cuello: String?, val lentes: Boolean, val gorro: Boolean)
 
 class PresentadorRopa(private val arreglo: ArregloDelRincon) {

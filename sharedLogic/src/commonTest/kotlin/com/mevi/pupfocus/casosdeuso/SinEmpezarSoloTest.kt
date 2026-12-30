@@ -15,7 +15,6 @@ import kotlin.test.assertEquals
 import kotlin.test.assertIs
 import kotlin.test.assertNull
 
-/** Con "Empezar automáticamente" apagado, el descanso empieza solo pero la siguiente sesión espera. */
 class SinEmpezarSoloTest {
     private val almacen = AlmacenEnMemoria()
     private val programador = ProgramadorDePrueba()

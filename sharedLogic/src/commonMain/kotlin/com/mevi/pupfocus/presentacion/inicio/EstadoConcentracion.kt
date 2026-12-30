@@ -7,10 +7,6 @@ import com.mevi.pupfocus.presentacion.texto.contar
 import com.mevi.pupfocus.presentacion.texto.entreHaciaArriba
 import com.mevi.pupfocus.presentacion.texto.tiempoDe
 
-/**
- * sesion dice en cuál va y si está en pausa. sigueEn solo viene en la pausa que termina sola.
- * alTerminarAntes es el texto de la hoja "¿Terminamos antes?".
- */
 data class EstadoConcentracion(
     val saludo: String,
     val racha: String,

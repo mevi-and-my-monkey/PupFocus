@@ -53,7 +53,6 @@ fun PantallaAlVolver(estado: EstadoAlVolver, alMarcar: (String) -> Unit, alConta
         PanelInferior(color = colores.hoja) {
             Column(
                 Modifier
-                    // Con muchas sesiones o letra grande se desliza; el botón siempre queda a la vista.
                     .weight(1f, fill = false)
                     .verticalScroll(rememberScrollState())
                     .padding(start = 24.dp, end = 24.dp, top = 24.dp),

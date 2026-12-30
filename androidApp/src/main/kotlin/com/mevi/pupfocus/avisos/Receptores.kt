@@ -24,7 +24,6 @@ class AlTocarUnBoton : BroadcastReceiver() {
     override fun onReceive(contexto: Context, intent: Intent) {
         val accion = intent.accionDeAviso ?: return
         contexto.control.responder(accion, intent.avisoDe, horaDelTelefono())
-        // Un aviso viejo no cambia el plan, pero al tocarlo también se quita.
         contexto.quitarAviso(intent.avisoDe)
     }
 }
@@ -36,7 +35,6 @@ class AlTocarElTiempo : BroadcastReceiver() {
     }
 }
 
-/** Android borra las alarmas al reiniciar el teléfono. */
 class AlReiniciar : BroadcastReceiver() {
     override fun onReceive(contexto: Context, intent: Intent) {
         if (intent.action != Intent.ACTION_BOOT_COMPLETED && intent.action != Intent.ACTION_MY_PACKAGE_REPLACED) return

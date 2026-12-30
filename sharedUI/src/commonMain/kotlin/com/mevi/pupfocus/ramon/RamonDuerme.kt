@@ -23,23 +23,17 @@ import pupfocus.sharedui.generated.resources.ramon_duerme
 
 private const val PROPORCION_DORMIDO = 1000f / 687f
 
-/**
- * Ramón dormido, respirando despacio. Con "reducir movimiento" se queda quieto.
- * respira es false cuando lo mueve su escena, para que suba junto con la cobija.
- */
 @Composable
 fun RamonDuerme(modifier: Modifier = Modifier, respira: Boolean = true) {
     val dormido = modifier.aspectRatio(PROPORCION_DORMIDO).esRamon()
     Box(if (respira) dormido.respiraDormido() else dormido) { Capa(Res.drawable.ramon_duerme) }
 }
 
-/** El mismo, en su cama gris y con cobija. Es la escena de la recámara, de 320 × 336 dp, recortada a la cama. */
 @Composable
 fun RamonEnSuCama(modifier: Modifier = Modifier) {
     Box(modifier.requiredSize(320.dp, 144.dp)) {
         Box(Modifier.requiredSize(320.dp, 336.dp).offset(y = (-75).dp)) {
             Capa(Res.drawable.objeto_camagris)
-            // La cobija sube y baja con él.
             Box(Modifier.fillMaxSize().respiraDormido(EnSuCama)) {
                 RamonDuerme(Modifier.align(Alignment.TopStart).offset(62.dp, 158.dp).width(196.dp), respira = false)
                 Capa(Res.drawable.objeto_cobija)
@@ -48,7 +42,6 @@ fun RamonEnSuCama(modifier: Modifier = Modifier) {
     }
 }
 
-/** Donde Ramón toca la cama, en la escena de la recámara. */
 internal val EnSuCama = TransformOrigin(0.5f, 0.87f)
 
 @Composable
@@ -61,7 +54,6 @@ internal fun Modifier.respiraDormido(apoyo: TransformOrigin = Pies): Modifier {
     }
 }
 
-/** De 0 a 1 y de regreso, en 4.8 segundos. */
 @Composable
 private fun suenio(): State<Float> = if (movimientoReducido()) {
     remember { mutableFloatStateOf(0f) }

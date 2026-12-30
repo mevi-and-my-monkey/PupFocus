@@ -119,7 +119,6 @@ fun PantallaAcceso(
     }
 }
 
-/** Ramón se para sobre la hoja y se asoma por la orilla, como en el diseño. */
 @Composable
 private fun Encabezado(estado: EstadoAcceso) = Column(Modifier.background(Tema.colores.pared)) {
     Row(
@@ -151,7 +150,6 @@ private fun Formulario(
     alOlvidar: (String) -> Unit,
 ) {
     var correo by rememberSaveable { mutableStateOf("") }
-    // Las contraseñas no se guardan ni para girar la pantalla.
     var contrasena by remember { mutableStateOf("") }
     var repetida by remember(estado.modo) { mutableStateOf("") }
     var visible by remember { mutableStateOf(false) }
@@ -163,7 +161,6 @@ private fun Formulario(
         alMandar(correo, contrasena, repetida)
     }
     val transformacion = if (visible) VisualTransformation.None else PasswordVisualTransformation()
-    // Se dice a qué campo ir, porque lo siguiente en la pantalla es "Mostrar".
     val alAcabar = KeyboardActions(onNext = { enRepetida.requestFocus() }, onDone = { mandar() })
 
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -234,7 +231,6 @@ private fun Formulario(
 
 private fun EstadoAcceso.problemaDe(campo: CampoDeAcceso): String? = problema?.takeIf { it.campo == campo }?.texto
 
-/** El nombre del campo arriba y, si hay, su problema abajo. */
 @Composable
 private fun ConEtiqueta(
     etiqueta: String,
@@ -243,7 +239,6 @@ private fun ConEtiqueta(
     campo: @Composable (problema: String?) -> Unit,
 ) = Column {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        // El campo ya lo dice.
         Letras(etiqueta, Modifier.weight(1f).padding(bottom = 4.dp).clearAndSetSemantics {}, peso = FontWeight.ExtraBold)
         alLado()
     }
@@ -280,7 +275,6 @@ private fun Separador(texto: String) = Row(
     HorizontalDivider(Modifier.weight(1f), color = Tema.colores.raya)
 }
 
-/** Blanco de día y de noche. */
 @Composable
 private fun BotonDeAcceso(opcion: OpcionDeAcceso, activo: Boolean, alTocar: () -> Unit) =
     BotonDeOrilla(opcion.nombre, alTocar, color = Tinta, fondo = Color.White, activo = activo)

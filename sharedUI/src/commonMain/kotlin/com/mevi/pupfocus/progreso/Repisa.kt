@@ -29,7 +29,6 @@ import com.mevi.pupfocus.tema.Tema
 
 private val Lomo = RoundedCornerShape(topStart = 3.dp, topEnd = 3.dp)
 
-/** Un libro por cada día de la semana; el más alto es el día con más tiempo. */
 @Composable
 fun RepisaDeLaSemana(semana: List<DiaDeLaSemana>, modifier: Modifier = Modifier) {
     val colores = ColoresDeLibros.semana
@@ -38,7 +37,6 @@ fun RepisaDeLaSemana(semana: List<DiaDeLaSemana>, modifier: Modifier = Modifier)
     }
 }
 
-/** La repisa del primer día, con el hueco de cada libro. */
 @Composable
 fun RepisaVacia(modifier: Modifier = Modifier) {
     val color = Tema.colores.tenue

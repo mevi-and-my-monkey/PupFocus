@@ -13,7 +13,6 @@ import com.mevi.pupfocus.dominio.rincon.RepositorioDeRincon
 import com.mevi.pupfocus.dominio.rincon.Rincon
 import com.mevi.pupfocus.dominio.sesiones.RepositorioDeSesiones
 
-/** Todo lo que la persona tiene guardado en este teléfono, junto. */
 class AvanceDelTelefono(
     private val sesiones: RepositorioDeSesiones,
     private val rachas: RepositorioDeRacha,
@@ -35,7 +34,6 @@ class AvanceDelTelefono(
         perfiles.guardar(perfiles.leer().conNombre(avance.preferencias.nombre))
     }
 
-    /** La app queda como recién instalada. */
     fun borrar() {
         sesiones.guardar(emptyList())
         rachas.guardar(Racha(0, 0))

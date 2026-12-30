@@ -5,10 +5,6 @@ import com.mevi.pupfocus.dominio.cuenta.ENTRADA_RECIENTE_MS
 import com.mevi.pupfocus.dominio.cuenta.Falla
 import com.mevi.pupfocus.dominio.cuenta.ServicioDeCuentas
 
-/**
- * Revisa la sesión y borra la copia, la cuenta y lo del teléfono, en ese orden. Si algo falla se detiene ahí:
- * lo del teléfono sigue completo y, si la copia ya se había borrado, se vuelve a subir.
- */
 class BorradoDeLaCuenta(
     private val cuentas: ServicioDeCuentas,
     private val nube: CopiaEnLaNube,

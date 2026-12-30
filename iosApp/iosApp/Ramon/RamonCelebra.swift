@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// Dos brincos cada 3 segundos y la cola muy rápida. Con "reducir movimiento" se queda quieto.
 struct RamonCelebra: View {
     @Environment(\.accessibilityReduceMotion) private var quieto
 

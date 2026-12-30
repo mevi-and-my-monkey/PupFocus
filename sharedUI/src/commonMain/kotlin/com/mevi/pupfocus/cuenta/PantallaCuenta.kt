@@ -91,7 +91,6 @@ private fun Quien(estado: ConCuenta) = Row(
     }
 }
 
-/** Verde si todo está guardado; con orilla si todavía no. */
 @Composable
 private fun Copia(copia: EstadoDeLaCopia) {
     val forma = RoundedCornerShape(20.dp)

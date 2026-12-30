@@ -17,7 +17,6 @@ import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
-/** Con 25 y 5 minutos, la sesión 2 empieza en el minuto 30. */
 class AvisosDelCicloTest {
     private val almacen = AlmacenEnMemoria()
     private val programador = ProgramadorDePrueba()

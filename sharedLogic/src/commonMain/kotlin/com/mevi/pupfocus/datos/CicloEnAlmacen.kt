@@ -37,7 +37,6 @@ private data class CicloGuardado(
 @Serializable
 private data class TramoGuardado(val fase: String, val sesion: Int, val inicio: Long, val fin: Long)
 
-/** Un ciclo guardado por una versión anterior puede no traer vistoHasta ni empezo: se cuentan desde su inicio. */
 private fun CicloGuardado.aCiclo(): Ciclo {
     val ciclo = Ciclo(
         plan = plan.map { Tramo(Fase.valueOf(it.fase), it.sesion, it.inicio, it.fin) },

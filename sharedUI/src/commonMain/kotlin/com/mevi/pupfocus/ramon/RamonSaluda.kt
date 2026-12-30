@@ -15,7 +15,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import pupfocus.sharedui.generated.resources.Res
 import pupfocus.sharedui.generated.resources.ramon_saluda
 
-/** Ramón saluda meciéndose. Con "reducir movimiento" se queda quieto. */
 @Composable
 fun RamonSaluda(modifier: Modifier = Modifier) {
     val giro = if (movimientoReducido()) remember { mutableFloatStateOf(0f) } else saludo()

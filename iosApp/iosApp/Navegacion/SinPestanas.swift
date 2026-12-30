@@ -1,13 +1,10 @@
 import SwiftUI
 
 extension EnvironmentValues {
-    /// Si la pestaña de Inicio es la que está a la vista.
     @Entry var inicioALaVista = true
 }
 
 extension View {
-    /// Esconde las pestañas en un momento de Inicio. Si el momento llega
-    /// mientras se ve otra pestaña, se quedan: ahí hacen falta para moverse.
     func sinPestanas() -> some View { modifier(SinPestanas()) }
 }
 

@@ -20,11 +20,9 @@ struct PantallaRopa: View {
     }
 }
 
-/// Ramón de cuerpo entero sobre su tapete. Medidas del diseño; crece con la pantalla.
 private struct Probador: View {
     var body: some View {
         GeometryReader { espacio in
-            // 345 es lo que mide con gorro.
             let escala = max(0, min(espacio.size.width / 320, espacio.size.height / 345))
             ZStack(alignment: .bottom) {
                 Ellipse()

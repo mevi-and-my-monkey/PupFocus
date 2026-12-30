@@ -1,7 +1,6 @@
 import SharedLogic
 import SwiftUI
 
-/// Los objetos de un lugar o la ropa. siluetas dice si se ve la forma de lo que falta por ganar.
 struct Opciones: View {
     let titulo: String
     let opciones: [Opcion]
@@ -104,7 +103,6 @@ private struct Miniatura: View {
     var alto: CGFloat = 40
 
     var body: some View {
-        // La imagen es cuadrada: la de un dibujo ancho sale de la casilla solo con su parte vacía.
         let lado = opcion.esAncha ? alto * 1.4 : alto
         Image("mini_\(opcion.id)")
             .renderingMode(opcion.falta == nil ? .original : .template)

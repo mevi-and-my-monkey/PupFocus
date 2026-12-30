@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// Un valor que se repite cada periodo, en segundos. Los puntos van de 0 a 1 dentro del periodo.
 struct Pista {
     let periodo: Double
     let puntos: [(cuando: Double, valor: Double)]
@@ -14,7 +13,6 @@ struct Pista {
         self.ritmo = ritmo
     }
 
-    /// Va de un valor a otro y regresa.
     static func vaiven(_ desde: Double, _ hasta: Double, ida: Double, desfase: Double = 0) -> Pista {
         Pista(ida * 2, [(0, desde), (0.5, hasta), (1, desde)], desfase: desfase)
     }
@@ -29,24 +27,20 @@ struct Pista {
     }
 }
 
-/// Qué parte del periodo ha pasado, de 0 a 1.
 func vuelta(_ segundos: Double, _ periodo: Double) -> Double {
     (segundos / periodo).truncatingRemainder(dividingBy: 1)
 }
 
-/// Da los segundos de la escena. En pausa se detienen y después siguen desde ahí.
 struct ConSegundos<Contenido: View>: View {
     let enMarcha: Bool
     @ViewBuilder let contenido: (Double) -> Contenido
 
-    /// En este segundo todo se ve completo: así se queda con "reducir movimiento".
     @State private var llevaba = 3.0
     @State private var desde = Date.now
     @Environment(\.accessibilityReduceMotion) private var quieto
 
     var body: some View {
         let avanza = enMarcha && !quieto
-        // 30 veces por segundo: la pantalla queda abierta mucho rato y así gasta menos batería.
         TimelineView(.animation(minimumInterval: 1 / 30, paused: !avanza)) { reloj in
             contenido(avanza ? llevaba + max(0, reloj.date.timeIntervalSince(desde)) : llevaba)
         }

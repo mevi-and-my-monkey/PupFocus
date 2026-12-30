@@ -1,6 +1,5 @@
 import AppIntents
 
-/// Un botón de la Live Activity. iOS lo ejecuta dentro de la app, aunque esté cerrada.
 struct TocarElTiempo: LiveActivityIntent {
     static let title: LocalizedStringResource = "Cambiar el tiempo en curso"
     static let isDiscoverable = false
@@ -17,7 +16,6 @@ struct TocarElTiempo: LiveActivityIntent {
     }
 }
 
-/// La app dice aquí qué hace cada botón; la extensión no lo sabe.
 struct BotonesDelTiempo: Sendable {
     let alTocar: @MainActor @Sendable (String) async -> Void
 }

@@ -10,7 +10,6 @@ import com.mevi.pupfocus.tema.Tema
 actual fun BarraDelTelefono() {
     val ventana = LocalActivity.current?.window ?: return
     val deNoche = Tema.deNoche
-    // Al volver a crear la pantalla, Android pone los suyos después: por eso se espera a que esté lista.
     LifecycleResumeEffect(ventana, deNoche) {
         WindowCompat.getInsetsController(ventana, ventana.decorView).apply {
             isAppearanceLightStatusBars = !deNoche
