@@ -10,6 +10,7 @@ struct Raiz: View {
 
     @Environment(\.scenePhase) private var fase
     @Environment(\.colorScheme) private var modo
+    @State private var barraClara = false
     @State private var pasos: Modelo<PresentadorPasos, EstadoPasos>
     @State private var ajustes: ModeloAjustes
     @State private var cuenta: ModeloCuenta
@@ -45,7 +46,7 @@ struct Raiz: View {
                 PrimerosPasos(modelo: pasos, acceso: acceso, alEntrar: inicio.volverALeer)
             }
         }
-        .preferredColorScheme(ajustes.estado.sigueAlTelefono ? nil : ajustes.estado.modoNoche ? .dark : .light)
+        .conBarraClara($barraClara, modo: modoDeLaApp, elegido: ajustes.estado.sigueAlTelefono ? nil : modoDeLaApp)
         .alDia(ajustes, novedades: inicio.acciones)
         .alDia(pasos, novedades: inicio.novedades)
         .alDia(cuenta, novedades: inicio.novedades)
@@ -55,10 +56,14 @@ struct Raiz: View {
             cuenta.hacer { $0.guardarCopia(ahora: RelojKt.horaDelTelefono(), alTerminar: inicio.volverALeer) }
         }
         .onChange(of: modo) { ajustes.refrescar() }
+        // Con la barra clara no se nota si el teléfono cambió de modo.
+        .onChange(of: barraClara) { ajustes.refrescar() }
         .onChange(of: permiso.concedido) { ajustes.refrescar() }
         // El permiso se puede cambiar en los ajustes del teléfono.
         .task(id: fase) { if fase == .active { await permiso.actualizar() } }
     }
+
+    private var modoDeLaApp: ColorScheme { ajustes.estado.modoNoche ? .dark : .light }
 }
 
 private struct MomentoDeCopiar: Equatable {
