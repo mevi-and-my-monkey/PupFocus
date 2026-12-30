@@ -9,6 +9,8 @@ final class ModeloInicio {
     private(set) var estado: any EstadoInicio
     /// Cambia con cada acción, para volver a calcular cuánto falta para el siguiente cambio.
     private(set) var acciones = 0
+    /// Cambia cuando se anota una sesión, porque también cambian el rincón y el progreso.
+    private(set) var novedades = 0
     private let presentador: PresentadorInicio
 
     init(presentador: PresentadorInicio) {
@@ -33,7 +35,7 @@ final class ModeloInicio {
     func seguirElReloj() async {
         while !Task.isCancelled {
             let ahora = RelojKt.horaDelTelefono()
-            presentador.alPasarElTiempo(ahora: ahora)
+            if presentador.alPasarElTiempo(ahora: ahora) { novedades += 1 }
             estado = presentador.estado(ahora: ahora)
             try? await Task.sleep(for: .milliseconds(presentador.esperaHastaElCambio(ahora: ahora)))
         }

@@ -30,7 +30,7 @@ struct PantallaSesionCompleta: View {
             .panelInferior(esquina: 0)
         }
         .background(Color(.pared).ignoresSafeArea())
-        .toolbar(.hidden, for: .tabBar)
+        .sinPestanas()
         .onAppear { AccessibilityNotification.ScreenChanged().post() }
     }
 }

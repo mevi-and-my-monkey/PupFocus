@@ -32,9 +32,13 @@ import com.mevi.pupfocus.tema.Tema
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import pupfocus.sharedui.generated.resources.Res
+import pupfocus.sharedui.generated.resources.allDrawableResources
 import pupfocus.sharedui.generated.resources.ramon_cola_sentado
-import pupfocus.sharedui.generated.resources.ramon_cuerpo_sentado
 import pupfocus.sharedui.generated.resources.ramon_parpados
+import pupfocus.sharedui.generated.resources.ramon_ropa_cabeza
+import pupfocus.sharedui.generated.resources.ramon_ropa_gorro
+import pupfocus.sharedui.generated.resources.ramon_ropa_lentes
+import pupfocus.sharedui.generated.resources.ramon_ropa_torso
 
 /** Ancho entre alto de Ramón sentado y saludando. */
 const val PROPORCION_RAMON = 596f / 1000f
@@ -44,9 +48,10 @@ internal val BaseDeLaCola = TransformOrigin(0.69f, 0.766f)
 internal val SuaveEntradaYSalida = CubicBezierEasing(0.42f, 0f, 0.58f, 1f)
 private val BrilloDeNoche = ColorFilter.colorMatrix(ColorMatrix().apply { setToScale(0.9f, 0.9f, 0.9f, 1f) })
 
-/** Ramón respira, mueve la cola y parpadea. Con "reducir movimiento" se queda quieto. */
+/** Ramón, con su ropa, respira, mueve la cola y parpadea. Con "reducir movimiento" se queda quieto. */
 @Composable
 fun RamonSentado(modifier: Modifier = Modifier) {
+    val atuendo = LocalAtuendo.current
     val gestos = if (movimientoReducido()) gestosQuietos() else gestosVivos()
     Box(
         modifier
@@ -65,8 +70,12 @@ fun RamonSentado(modifier: Modifier = Modifier) {
                 rotationZ = gestos.cola.value
             },
         )
-        Capa(Res.drawable.ramon_cuerpo_sentado)
+        Capa(Res.drawable.ramon_ropa_torso)
+        atuendo.cuello?.let { Capa(Res.allDrawableResources.getValue("ramon_ropa_$it")) }
+        Capa(Res.drawable.ramon_ropa_cabeza)
         Capa(Res.drawable.ramon_parpados, Modifier.graphicsLayer { alpha = gestos.parpados.value })
+        if (atuendo.lentes) Capa(Res.drawable.ramon_ropa_lentes)
+        if (atuendo.gorro) Capa(Res.drawable.ramon_ropa_gorro)
     }
 }
 

@@ -86,7 +86,7 @@ private struct Descanso<Ramon: View, Mensaje: View, Botones: View>: View {
         .padding(.top, 12)
         .padding(.bottom, 8)
         .background(Color(.verde).ignoresSafeArea())
-        .toolbar(.hidden, for: .tabBar)
+        .sinPestanas()
     }
 
     private var texto: some View {

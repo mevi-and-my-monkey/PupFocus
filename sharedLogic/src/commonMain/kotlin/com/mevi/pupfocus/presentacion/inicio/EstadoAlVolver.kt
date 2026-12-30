@@ -1,6 +1,7 @@
 package com.mevi.pupfocus.presentacion.inicio
 
 import com.mevi.pupfocus.dominio.sesiones.SesionHecha
+import com.mevi.pupfocus.presentacion.texto.duracionDe
 import com.mevi.pupfocus.presentacion.texto.enLetras
 import com.mevi.pupfocus.presentacion.texto.nombre
 
@@ -31,7 +32,7 @@ internal fun estadoAlVolver(sesiones: List<SesionHecha>, desmarcadas: Set<String
                 actividad = it.actividad.nombre(),
                 inicio = it.inicio,
                 fin = it.fin,
-                duracion = "${it.minutos} min",
+                duracion = duracionDe(it.minutos),
                 marcada = it.id !in desmarcadas,
             )
         },

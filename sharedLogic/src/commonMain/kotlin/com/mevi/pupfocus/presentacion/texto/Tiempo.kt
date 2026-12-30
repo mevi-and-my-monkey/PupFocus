@@ -14,6 +14,18 @@ fun tiempoDe(faltanMs: Long): Tiempo {
     )
 }
 
+/** "50 min", "1h 15m" o "2h". */
+internal fun duracionDe(minutos: Int): String {
+    val horas = minutos / MINUTOS_POR_HORA
+    val resto = minutos % MINUTOS_POR_HORA
+    return when {
+        horas == 0 -> "$resto min"
+        resto == 0 -> "${horas}h"
+        else -> "${horas}h ${resto}m"
+    }
+}
+
+private const val MINUTOS_POR_HORA = 60
 internal const val SEGUNDO_MS = 1_000L
 private const val SEGUNDOS_POR_MINUTO = 60L
 

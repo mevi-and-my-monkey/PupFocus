@@ -25,4 +25,11 @@ class RachaTest {
         assertEquals(racha, racha.conSesion(10))
         assertEquals(2, racha.visible(10))
     }
+
+    @Test
+    fun laMejorNoSePierdeAlRomperse() {
+        val rota = Racha(6, 11).conSesion(20)
+        assertEquals(Racha(dias = 1, ultimoDia = 20, mejor = 6), rota)
+        assertEquals(6, rota.conSesion(21).mejor)
+    }
 }

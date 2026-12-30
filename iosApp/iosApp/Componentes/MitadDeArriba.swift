@@ -13,6 +13,6 @@ struct MitadDeArriba<Contenido: View>: View {
                 .ignoresSafeArea()
         }
         .background(Color(.pared).ignoresSafeArea())
-        .toolbar(.hidden, for: .tabBar)
+        .sinPestanas()
     }
 }

@@ -1,10 +1,12 @@
+import SharedLogic
 import SwiftUI
 
-/// Ramón respira, mueve la cola y parpadea. Con "reducir movimiento" se queda quieto.
+/// Ramón, con su ropa, respira, mueve la cola y parpadea. Con "reducir movimiento" se queda quieto.
 struct RamonSentado: View {
     static let proporcion: CGFloat = 596 / 1000
 
     @Environment(\.accessibilityReduceMotion) private var quieto
+    @Environment(\.atuendo) private var atuendo
 
     var body: some View {
         capas
@@ -17,7 +19,8 @@ struct RamonSentado: View {
         if quieto {
             ZStack {
                 Image(.ramonColaSentado).resizable()
-                Image(.ramonCuerpoSentado).resizable()
+                cuerpo
+                sobreLosOjos
             }
         } else {
             ZStack {
@@ -27,7 +30,7 @@ struct RamonSentado: View {
                     } keyframes: { _ in
                         vaiven(de: 4, a: -13)
                     }
-                Image(.ramonCuerpoSentado).resizable()
+                cuerpo
                 Image(.ramonParpados).resizable()
                     .keyframeAnimator(initialValue: 0.0, repeating: true) { parpados, opacidad in
                         parpados.opacity(opacidad)
@@ -38,6 +41,7 @@ struct RamonSentado: View {
                         LinearKeyframe(0, duration: 0.051)
                         LinearKeyframe(0, duration: 0.115)
                     }
+                sobreLosOjos
             }
             .keyframeAnimator(initialValue: 0.0, repeating: true) { ramon, aire in
                 ramon.scaleEffect(x: 1 + 0.008 * aire, y: 1 + 0.018 * aire, anchor: .bottom)
@@ -45,6 +49,19 @@ struct RamonSentado: View {
                 vaiven(de: 0, a: 1)
             }
         }
+    }
+
+    @ViewBuilder
+    private var cuerpo: some View {
+        Image(.ramonRopaTorso).resizable()
+        if let cuello = atuendo.cuello { Image("ramon_ropa_\(cuello)").resizable() }
+        Image(.ramonRopaCabeza).resizable()
+    }
+
+    @ViewBuilder
+    private var sobreLosOjos: some View {
+        if atuendo.lentes { Image(.ramonRopaLentes).resizable() }
+        if atuendo.gorro { Image(.ramonRopaGorro).resizable() }
     }
 
     /// Ida de 1.9 s y regreso igual: la cola del diseño, y media respiración de 3.8 s.

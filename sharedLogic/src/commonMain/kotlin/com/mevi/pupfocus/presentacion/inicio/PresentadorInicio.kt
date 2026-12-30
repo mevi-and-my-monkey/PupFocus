@@ -61,10 +61,15 @@ class PresentadorInicio(
         }
     }
 
-    /** Se llama cada vez que la pantalla consulta el reloj: anota la sesión que acaba de terminar. */
-    fun alPasarElTiempo(ahora: Long) {
+    /**
+     * Se llama cada vez que la pantalla consulta el reloj: anota la sesión que acaba de terminar.
+     * Dice si anotó algo, porque entonces también cambian el rincón y el progreso.
+     */
+    fun alPasarElTiempo(ahora: Long): Boolean {
+        val nuevas = registro.ponerAlDia(ahora)
         // Si terminó hace más, la app estaba cerrada y no se celebra.
-        registro.ponerAlDia(ahora).singleOrNull()?.takeIf { ahora - it.fin < RECIEN_MS }?.let { celebrada = it }
+        nuevas.singleOrNull()?.takeIf { ahora - it.fin < RECIEN_MS }?.let { celebrada = it }
+        return nuevas.isNotEmpty()
     }
 
     /** Los avisos se vuelven a poner, por si el teléfono los borró. */

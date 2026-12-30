@@ -4,7 +4,9 @@ import com.mevi.pupfocus.dominio.ajustes.Ajustes
 import com.mevi.pupfocus.dominio.ciclo.Actividad
 import com.mevi.pupfocus.dominio.ciclo.Ciclo
 import com.mevi.pupfocus.dominio.ciclo.planCiclo
+import com.mevi.pupfocus.dominio.premios.Prenda
 import com.mevi.pupfocus.dominio.premios.Racha
+import com.mevi.pupfocus.dominio.rincon.Rincon
 import com.mevi.pupfocus.dominio.sesiones.SesionHecha
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -51,12 +53,29 @@ class RepositoriosTest {
     @Test
     fun lasSesionesYLaRachaSeGuardan() {
         val hechas = listOf(true, false, null).mapIndexed { i, cuenta ->
-            SesionHecha("$i", Actividad.LEER, 0, 25 * 60_000, 25, cuenta)
+            SesionHecha("$i", Actividad.LEER, 0, 25 * 60_000, 25, cuenta, cierraCiclo = i == 2)
         }
         SesionesEnAlmacen(almacen).guardar(hechas)
         assertEquals(hechas, SesionesEnAlmacen(almacen).leer())
         assertEquals(Racha(0, 0), RachaEnAlmacen(almacen).leer())
         RachaEnAlmacen(almacen).guardar(Racha(3, 20_000))
         assertEquals(Racha(3, 20_000), RachaEnAlmacen(almacen).leer())
+    }
+
+    @Test
+    fun elRinconSeGuardaYEmpiezaConPaliacate() {
+        assertEquals(setOf(Prenda.PALIACATE), RinconEnAlmacen(almacen).leer().ropa)
+        val rincon = Rincon(quitados = setOf("tapete"), ropa = setOf(Prenda.GORRO, Prenda.CAPA))
+        RinconEnAlmacen(almacen).guardar(rincon)
+        assertEquals(rincon, RinconEnAlmacen(almacen).leer())
+    }
+
+    @Test
+    fun loGuardadoAntesDeEstaVersionSigueSirviendo() {
+        almacen.valores["racha"] = """{"dias":4,"ultimoDia":9}"""
+        almacen.valores["sesiones"] =
+            """[{"id":"1","actividad":"LEER","inicio":1,"fin":2,"minutos":25,"cuenta":true}]"""
+        assertEquals(4, RachaEnAlmacen(almacen).leer().mejor)
+        assertEquals(false, SesionesEnAlmacen(almacen).leer().single().cierraCiclo)
     }
 }

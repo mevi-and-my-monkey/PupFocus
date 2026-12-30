@@ -26,6 +26,10 @@ class ModeloInicio(private val presentador: PresentadorInicio) {
     internal var acciones by mutableIntStateOf(0)
         private set
 
+    /** Cambia cuando se anota una sesión, porque también cambian el rincón y el progreso. */
+    var novedades by mutableIntStateOf(0)
+        private set
+
     fun hacer(accion: PresentadorInicio.(Long) -> Unit) {
         val ahora = horaDelTelefono()
         presentador.accion(ahora)
@@ -37,7 +41,7 @@ class ModeloInicio(private val presentador: PresentadorInicio) {
     internal suspend fun seguirElReloj() {
         while (true) {
             val ahora = horaDelTelefono()
-            presentador.alPasarElTiempo(ahora)
+            if (presentador.alPasarElTiempo(ahora)) novedades++
             estado = presentador.estado(ahora)
             delay(presentador.esperaHastaElCambio(ahora))
         }

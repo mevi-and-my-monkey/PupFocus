@@ -43,6 +43,7 @@ class RegistroDeSesionesTest {
         listOf(30, 60, 90, 116).forEach { mirar(it) }
         assertTrue(registro.porConfirmar().isEmpty())
         assertEquals(4, registro.contadas())
+        assertEquals(listOf(false, false, false, true), registro.hechas().map { it.cierraCiclo })
     }
 
     @Test

@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.sp
 import com.mevi.pupfocus.componentes.BotonDeTexto
 import com.mevi.pupfocus.componentes.BotonPrincipal
 import com.mevi.pupfocus.componentes.PanelInferior
+import com.mevi.pupfocus.componentes.imagen
 import com.mevi.pupfocus.presentacion.inicio.EstadoSesionCompleta
 import com.mevi.pupfocus.presentacion.inicio.Premio
 import com.mevi.pupfocus.ramon.EnCirculo
@@ -38,9 +39,6 @@ import com.mevi.pupfocus.ramon.RamonEnSuCirculo
 import com.mevi.pupfocus.tema.Crema
 import com.mevi.pupfocus.tema.PupFocusTema
 import com.mevi.pupfocus.tema.Tema
-import org.jetbrains.compose.resources.painterResource
-import pupfocus.sharedui.generated.resources.Res
-import pupfocus.sharedui.generated.resources.allDrawableResources
 
 @Composable
 fun PantallaSesionCompleta(estado: EstadoSesionCompleta, alSeguir: () -> Unit, alDescansar: () -> Unit) {
@@ -85,7 +83,7 @@ private fun PremioNuevo(premio: Premio) {
         // Sobre crema se distinguen todos los objetos, como en su rincón.
         Box(Modifier.background(Crema, RoundedCornerShape(14.dp)).padding(6.dp)) {
             Image(
-                painter = painterResource(Res.allDrawableResources.getValue("mini_${premio.id}")),
+                painter = imagen("mini", premio.id),
                 contentDescription = null,
                 modifier = Modifier.size(40.dp),
             )

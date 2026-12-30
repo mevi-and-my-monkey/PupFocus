@@ -34,9 +34,11 @@ private data class SesionGuardada(
     val fin: Long,
     val minutos: Int,
     val cuenta: Boolean? = null,
+    val cierraCiclo: Boolean = false,
 )
 
 private fun SesionGuardada.aSesion() =
-    SesionHecha(id, Actividad.valueOf(actividad), inicio, fin, minutos, cuenta)
+    SesionHecha(id, Actividad.valueOf(actividad), inicio, fin, minutos, cuenta, cierraCiclo)
 
-private fun SesionHecha.aGuardada() = SesionGuardada(id, actividad.name, inicio, fin, minutos, cuenta)
+private fun SesionHecha.aGuardada() =
+    SesionGuardada(id, actividad.name, inicio, fin, minutos, cuenta, cierraCiclo)

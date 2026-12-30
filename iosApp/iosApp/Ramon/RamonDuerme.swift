@@ -4,9 +4,12 @@ import SwiftUI
 struct RamonDuerme: View {
     static let proporcion: CGFloat = 1000 / 687
 
+    /// Es false cuando lo mueve su escena, para que suba junto con la cobija.
+    var respira = true
+
     var body: some View {
         Image(.ramonDuerme).resizable()
-            .modifier(RespiraDormido(anclaje: .bottom))
+            .respiraDormido(respira ? .bottom : nil)
             .aspectRatio(Self.proporcion, contentMode: .fit)
             .esRamon()
     }
@@ -21,17 +24,29 @@ struct RamonEnSuCama: View {
             Image(.objetoCamagris).resizable()
             // La cobija sube y baja con él.
             ZStack(alignment: .topLeading) {
-                Image(.ramonDuerme).resizable()
+                RamonDuerme(respira: false)
                     .frame(width: 196, height: 196 / RamonDuerme.proporcion)
                     .offset(x: 62, y: 158)
                 Image(.objetoCobija).resizable()
             }
-            .modifier(RespiraDormido(anclaje: UnitPoint(x: 0.5, y: 0.87)))
+            .respiraDormido(.enSuCama)
         }
         .frame(width: 320, height: 336)
         .offset(y: -75)
         .frame(width: Self.tamano.width, height: Self.tamano.height)
-        .esRamon()
+    }
+}
+
+extension UnitPoint {
+    /// Donde Ramón toca la cama, en la escena de la recámara.
+    static let enSuCama = UnitPoint(x: 0.5, y: 0.87)
+}
+
+extension View {
+    /// Sin apoyo se queda quieto.
+    @ViewBuilder
+    func respiraDormido(_ apoyo: UnitPoint?) -> some View {
+        if let apoyo { modifier(RespiraDormido(anclaje: apoyo)) } else { self }
     }
 }
 

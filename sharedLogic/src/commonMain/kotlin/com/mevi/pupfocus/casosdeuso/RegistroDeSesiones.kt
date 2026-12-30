@@ -21,7 +21,7 @@ class RegistroDeSesiones(
     /** Anota lo que terminó desde la última vez y lo devuelve. */
     fun ponerAlDia(ahora: Long): List<SesionHecha> {
         val ciclo = ciclos.leer()?.alDia(ahora) ?: return emptyList()
-        val nuevas = sesionesHechas(ciclo.terminadasEn(ahora), ciclo.actividad)
+        val nuevas = sesionesHechas(ciclo.terminadasEn(ahora), ciclo.actividad, ciclo.sesiones)
         if (nuevas.isEmpty()) return nuevas
         sesiones.guardar(sesiones.leer() + nuevas)
         // La racha sube con terminar: desmarcar una sesión después no la quita.
@@ -37,8 +37,14 @@ class RegistroDeSesiones(
         sesiones.leer().map { if (it.cuenta == null) it.copy(cuenta = it.id in hechas) else it },
     )
 
+    /** Las que sí se hicieron, en el orden en que terminaron. */
+    fun hechas(): List<SesionHecha> = sesiones.leer().filter { it.cuenta == true }
+
     /** Con estas se ganan los objetos. */
-    fun contadas(): Int = sesiones.leer().count { it.cuenta == true }
+    fun contadas(): Int = hechas().size
 
     fun diasDeRacha(ahora: Long): Int = rachas.leer().visible(calendario.diaDe(ahora))
+
+    /** Con esta se gana la ropa. */
+    fun mejorRacha(): Int = rachas.leer().mejor
 }
