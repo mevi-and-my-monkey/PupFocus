@@ -21,6 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -34,6 +35,7 @@ import com.mevi.pupfocus.componentes.PanelInferior
 import com.mevi.pupfocus.componentes.imagen
 import com.mevi.pupfocus.presentacion.inicio.EstadoSesionCompleta
 import com.mevi.pupfocus.presentacion.inicio.Premio
+import com.mevi.pupfocus.presentacion.texto.tiempoDe
 import com.mevi.pupfocus.ramon.EnCirculo
 import com.mevi.pupfocus.ramon.RamonEnSuCirculo
 import com.mevi.pupfocus.tema.Crema
@@ -59,6 +61,7 @@ fun PantallaSesionCompleta(estado: EstadoSesionCompleta, alSeguir: () -> Unit, a
             fontSize = 47.sp,
             lineHeight = 49.sp,
         )
+        EnQueVa(estado)
         RamonEnSuCirculo(EnCirculo.CELEBRA, Modifier.weight(1f).fillMaxWidth())
         PanelInferior(redondo = false) {
             Column(
@@ -70,6 +73,26 @@ fun PantallaSesionCompleta(estado: EstadoSesionCompleta, alSeguir: () -> Unit, a
                 BotonDeTexto("Tomar un descanso", alDescansar)
             }
         }
+    }
+}
+
+/** Cuántas sesiones lleva y que el descanso ya está corriendo. */
+@Composable
+private fun EnQueVa(estado: EstadoSesionCompleta) {
+    Column(
+        modifier = Modifier
+            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
+            .padding(start = 26.dp, end = 26.dp, top = 8.dp, bottom = 8.dp),
+    ) {
+        Text(estado.avance, color = Tema.colores.texto, fontFamily = Tema.letras.texto, fontSize = 17.sp)
+        Text(
+            text = estado.descanso.texto,
+            modifier = Modifier.semantics { contentDescription = estado.descanso.hablado },
+            color = Tema.colores.texto,
+            fontFamily = Tema.letras.texto,
+            fontWeight = FontWeight.ExtraBold,
+            fontSize = 17.sp,
+        )
     }
 }
 
@@ -104,11 +127,11 @@ private fun PremioNuevo(premio: Premio) {
 @Preview
 @Composable
 private fun DeDia() = PupFocusTema(deNoche = false) {
-    PantallaSesionCompleta(EstadoSesionCompleta(Premio("lampara", "Lámpara cálida")), {}, {})
+    PantallaSesionCompleta(EstadoSesionCompleta("Terminaste la sesión 2 de 4", tiempoDe(300_000), Premio("lampara", "Lámpara cálida")), {}, {})
 }
 
 @Preview
 @Composable
 private fun DeNocheSinPremio() = PupFocusTema(deNoche = true) {
-    PantallaSesionCompleta(EstadoSesionCompleta(null), {}, {})
+    PantallaSesionCompleta(EstadoSesionCompleta("Terminaste las 4 sesiones", tiempoDe(900_000), null), {}, {})
 }

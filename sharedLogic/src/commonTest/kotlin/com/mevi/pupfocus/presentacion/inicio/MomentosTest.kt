@@ -36,6 +36,27 @@ class MomentosTest {
     }
 
     @Test
+    fun alCelebrarDiceQueElDescansoYaEmpezo() {
+        inicio.empezar(0)
+        val primera = assertIs<EstadoSesionCompleta>(ver(25))
+        assertEquals("Terminaste la sesión 1 de 4", primera.avance)
+        assertEquals("Tu descanso ya empezó: 05:00", primera.descanso.texto)
+        assertEquals("Tu descanso ya empezó: 04:50", assertIs<EstadoSesionCompleta>(ver(25, 10)).descanso.texto)
+        inicio.tomarDescanso()
+        assertEquals("Sigue la sesión 2 de 4", assertIs<EstadoDescansoCorto>(ver(26)).sigue)
+    }
+
+    @Test
+    fun alCelebrarLaUltimaDiceQueTerminoTodas() {
+        inicio.empezar(0)
+        listOf(30, 60, 90).forEach { ver(it) }
+        val ultima = assertIs<EstadoSesionCompleta>(ver(115))
+        assertEquals("Terminaste las 4 sesiones", ultima.avance)
+        assertEquals("Tu descanso largo ya empezó: 15:00", ultima.descanso.texto)
+        assertEquals("Tu descanso largo ya empezó. Faltan 15 minutos y 0 segundos", ultima.descanso.hablado)
+    }
+
+    @Test
     fun alVolverDespuesDeUnaSolaVaDirectoAlDescanso() {
         inicio.empezar(0)
         assertIs<EstadoDescansoCorto>(ver(26))

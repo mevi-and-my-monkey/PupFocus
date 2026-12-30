@@ -79,6 +79,8 @@ fun tramoActual(plan: List<Tramo>, ahora: Long): Tramo? =
 
 Bajo el reloj de Concentración se lee en qué sesión va: “Sesión 2 de 4”. En pausa es una etiqueta llena: “Sesión 2 de 4, en pausa”. Con “Pausar 5 minutos” se agrega “Sigue sola en 04:32”. No está en las imágenes: se añadió porque la pausa no se notaba.
 
+En Sesión completa el descanso ya está corriendo. Por eso, bajo el título se lee “Terminaste la sesión 2 de 4” y “Tu descanso ya empezó: 04:48”. En la última cambia a “Terminaste las 4 sesiones” y “Tu descanso largo ya empezó: 14:48”. En el descanso corto se lee “Sigue la sesión 3 de 4”. Tampoco está en las imágenes: se añadió porque no se sabía si seguía un descanso o si ya había terminado todo.
+
 ### Al volver a la app
 
 Si terminaron dos o más sesiones sin abrir la app ni tocar un aviso, Ramón pregunta “¿Estuviste concentrado?”. Las que la persona desmarca no cuentan para horas ni premios. La racha no se quita.

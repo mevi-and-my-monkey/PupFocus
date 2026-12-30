@@ -22,7 +22,10 @@ import com.mevi.pupfocus.dominio.ciclo.tramoEn
 import com.mevi.pupfocus.dominio.premios.premioDe
 import com.mevi.pupfocus.dominio.sesiones.SesionHecha
 import com.mevi.pupfocus.presentacion.texto.SEGUNDO_MS
+import com.mevi.pupfocus.presentacion.texto.descansoQueCorre
 import com.mevi.pupfocus.presentacion.texto.enQueSesionVa
+import com.mevi.pupfocus.presentacion.texto.loQueSigue
+import com.mevi.pupfocus.presentacion.texto.loQueTermino
 import com.mevi.pupfocus.presentacion.texto.nombre
 import com.mevi.pupfocus.presentacion.texto.sigueSolaEn
 import com.mevi.pupfocus.presentacion.texto.tiempoDe
@@ -144,9 +147,11 @@ class PresentadorInicio(
                 escena = escenas.de(ciclo, tramo.sesion),
             )
             celebrada?.fin == tramo.inicio -> EstadoSesionCompleta(
+                avance = loQueTermino(ciclo, tramo),
+                descanso = descansoQueCorre(tramo.fase, falta),
                 premio = premioDe(registro.contadas())?.let { Premio(it.id, it.alGanarlo) },
             )
-            tramo.fase == Fase.CORTO -> EstadoDescansoCorto(tiempoDe(falta))
+            tramo.fase == Fase.CORTO -> EstadoDescansoCorto(tiempoDe(falta), loQueSigue(ciclo, tramo))
             else -> EstadoDescansoLargo(tiempoDe(falta), ciclo.sesiones)
         }
     }

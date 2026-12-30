@@ -56,7 +56,10 @@ fun PantallaDescansoCorto(estado: EstadoDescansoCorto, alSaltar: () -> Unit) = D
     altoDeRamon = 206.dp,
     ramon = { RamonDuerme(it.requiredWidth(300.dp)) },
 ) {
-    Mensaje("Respira hondo. Ramón ya se durmió.")
+    Column {
+        Destacado(estado.sigue)
+        Mensaje("Respira hondo. Ramón ya se durmió.")
+    }
     BotonPrincipal("Saltar descanso", alSaltar)
 }
 
@@ -69,13 +72,7 @@ fun PantallaDescansoLargo(estado: EstadoDescansoLargo, alEmpezarOtro: () -> Unit
     huellas = estado.sesiones,
 ) {
     Column {
-        Text(
-            text = "¡Completaste el ciclo!",
-            color = Crema,
-            fontFamily = Tema.letras.texto,
-            fontWeight = FontWeight.ExtraBold,
-            fontSize = 20.sp,
-        )
+        Destacado("¡Completaste el ciclo!")
         Mensaje("Al acabar el descanso no empieza nada solo. Tú decides si seguimos.")
     }
     Column {
@@ -137,13 +134,22 @@ private fun Huellas(cuantas: Int) {
 }
 
 @Composable
+private fun Destacado(texto: String) = Text(
+    text = texto,
+    color = Crema,
+    fontFamily = Tema.letras.texto,
+    fontWeight = FontWeight.ExtraBold,
+    fontSize = 20.sp,
+)
+
+@Composable
 private fun Mensaje(texto: String) =
     Text(texto, color = Crema, fontFamily = Tema.letras.texto, fontSize = 17.sp, lineHeight = 23.sp)
 
 @Preview
 @Composable
 private fun Corto() = PupFocusTema(deNoche = false) {
-    PantallaDescansoCorto(EstadoDescansoCorto(tiempoDe(252_000)), {})
+    PantallaDescansoCorto(EstadoDescansoCorto(tiempoDe(252_000), "Sigue la sesión 2 de 4"), {})
 }
 
 @Preview

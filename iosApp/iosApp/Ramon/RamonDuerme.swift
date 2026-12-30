@@ -21,13 +21,13 @@ struct RamonEnSuCama: View {
 
     var body: some View {
         ZStack(alignment: .topLeading) {
-            Image(.objetoCamagris).resizable()
+            Image(decorative: "objeto_camagris").resizable()
             // La cobija sube y baja con él.
             ZStack(alignment: .topLeading) {
                 RamonDuerme(respira: false)
                     .frame(width: 196, height: 196 / RamonDuerme.proporcion)
                     .offset(x: 62, y: 158)
-                Image(.objetoCobija).resizable()
+                Image(decorative: "objeto_cobija").resizable()
             }
             .respiraDormido(.enSuCama)
         }

@@ -9,7 +9,10 @@ struct PantallaDescansoCorto: View {
         Descanso(titulo: "Descanso corto", tiempo: estado.tiempo, tamanoDeRamon: CGSize(width: 300, height: 206)) {
             RamonDuerme()
         } mensaje: {
-            Text("Respira hondo. Ramón ya se durmió.")
+            VStack(alignment: .leading, spacing: 2) {
+                Text(estado.sigue).font(.title3.bold())
+                Text("Respira hondo. Ramón ya se durmió.")
+            }
         } botones: {
             BotonPrincipal(texto: "Saltar descanso", accion: alSaltar)
         }
@@ -119,7 +122,10 @@ private struct Huellas: View {
 }
 
 #Preview("Corto") {
-    PantallaDescansoCorto(estado: EstadoDescansoCorto(tiempo: TiempoKt.tiempoDe(faltanMs: 252_000)), alSaltar: {})
+    PantallaDescansoCorto(
+        estado: EstadoDescansoCorto(tiempo: TiempoKt.tiempoDe(faltanMs: 252_000), sigue: "Sigue la sesión 2 de 4"),
+        alSaltar: {}
+    )
 }
 
 #Preview("Largo") {

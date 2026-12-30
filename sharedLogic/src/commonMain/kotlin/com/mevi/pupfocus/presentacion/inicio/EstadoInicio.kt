@@ -19,13 +19,16 @@ data class EstadoAntesDeEmpezar(
 /** Ramón pregunta si puede avisar, la primera vez que se toca "Empezar". */
 data object EstadoPermisoDeAvisos : EstadoInicio
 
-/** Al terminar una sesión con la app abierta. premio es null cuando no toca ninguno. */
-data class EstadoSesionCompleta(val premio: Premio?) : EstadoInicio
+/**
+ * Al terminar una sesión con la app abierta. Dice cuántas lleva y que el descanso ya empezó.
+ * premio es null cuando no toca ninguno.
+ */
+data class EstadoSesionCompleta(val avance: String, val descanso: Tiempo, val premio: Premio?) : EstadoInicio
 
 /** id es el del objeto, para encontrar su imagen. */
 data class Premio(val id: String, val nombre: String)
 
-data class EstadoDescansoCorto(val tiempo: Tiempo) : EstadoInicio
+data class EstadoDescansoCorto(val tiempo: Tiempo, val sigue: String) : EstadoInicio
 
 /** Lleva una huella por cada sesión del ciclo que se completó. */
 data class EstadoDescansoLargo(val tiempo: Tiempo, val sesiones: Int) : EstadoInicio
