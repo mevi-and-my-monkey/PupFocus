@@ -48,7 +48,9 @@ android {
     }
     buildTypes {
         release {
-            isMinifyEnabled = false
+            // Quita el código y las imágenes que no se usan. Las reglas están en proguard-rules.pro.
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

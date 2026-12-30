@@ -2,6 +2,7 @@ package com.mevi.pupfocus.cuenta
 
 import android.app.Activity
 import android.content.Context
+import android.util.Log
 import androidx.core.content.ContextCompat
 import androidx.credentials.ClearCredentialStateRequest
 import androidx.credentials.CredentialManager
@@ -39,7 +40,11 @@ class VentanaDeGoogle(private val contexto: Context, private val pantalla: () ->
                     alTerminar(permiso, if (permiso == null) Falla.OTRA else null)
                 }
 
-                override fun onError(e: GetCredentialException) = alTerminar(null, e.falla())
+                override fun onError(e: GetCredentialException) {
+                    // En la tienda casi siempre es la huella que falta en Firebase: ver diseno/PUBLICAR.md.
+                    if (e !is GetCredentialCancellationException) Log.w("PupFocus", "Google no dejó entrar: ${e.type}", e)
+                    alTerminar(null, e.falla())
+                }
             },
         )
     }

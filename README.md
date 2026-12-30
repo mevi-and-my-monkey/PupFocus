@@ -170,7 +170,7 @@ Las reglas compartidas se prueban en los dos sistemas:
 - [ ] Continuar con Apple
 - [ ] Publicar en App Store
 
-Las reglas, medidas y decisiones están en la [guía del proyecto](diseno/GUIA.md).
+Las reglas, medidas y decisiones están en la [guía del proyecto](diseno/GUIA.md). Los pasos para la tienda, en [Publicar en Google Play](diseno/PUBLICAR.md).
 
 ## Privacidad
 
