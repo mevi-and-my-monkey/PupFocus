@@ -11,6 +11,14 @@ import com.mevi.pupfocus.dominio.cuenta.ServicioDeCuentas
 class NubeDeMuestra : ServicioDeCuentas, Nube {
     /** Si no es null, lo siguiente que se pida falla así. */
     var falla: Falla? = null
+
+    var desdeQueEntro = 0L
+
+    /** Como falla, pero al revisar la sesión. ENTRAR_DE_NUEVO también la cierra, como en Android. */
+    var fallaDeLaSesion: Falla? = null
+
+    /** Como falla, pero solo al borrar la cuenta. */
+    var fallaAlBorrarLaCuenta: Falla? = null
     val textos = mutableMapOf<String, Map<String, String>>()
 
     private val contrasenas = mutableMapOf<String, String>()
@@ -44,12 +52,18 @@ class NubeDeMuestra : ServicioDeCuentas, Nube {
         abierta = null
     }
 
+    override fun revisarSesion(alTerminar: (Falla?, Long) -> Unit) {
+        if (fallaDeLaSesion == Falla.ENTRAR_DE_NUEVO) abierta = null
+        alTerminar(falla ?: fallaDeLaSesion, desdeQueEntro)
+    }
+
     override fun borrar(alTerminar: (Falla?) -> Unit) {
-        if (falla == null) {
+        val problema = falla ?: fallaAlBorrarLaCuenta
+        if (problema == null) {
             abierta?.let { contrasenas -= it.correo }
             abierta = null
         }
-        alTerminar(falla)
+        alTerminar(problema)
     }
 
     override fun leer(cuenta: String, alLeer: (Map<String, String>, Falla?) -> Unit) =

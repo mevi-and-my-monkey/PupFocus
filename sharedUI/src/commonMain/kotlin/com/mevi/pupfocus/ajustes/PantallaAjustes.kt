@@ -97,7 +97,7 @@ private fun TarjetaDeCuenta(cuenta: EstadoCuenta, alTocar: () -> Unit, modifier:
     verticalArrangement = Arrangement.spacedBy(12.dp),
 ) {
     val (titulo, texto, boton) = when (cuenta) {
-        SinCuenta -> Triple("Estás sin cuenta", "Tu avance vive solo en este teléfono.", "Iniciar sesión o crear cuenta")
+        is SinCuenta -> Triple("Estás sin cuenta", cuenta.texto, "Iniciar sesión o crear cuenta")
         is ConCuenta -> Triple(cuenta.nombre, cuenta.correo, "Tu cuenta")
     }
     Column(Modifier.semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -213,7 +213,7 @@ private fun Muestra(deNoche: Boolean) = PupFocusTema(deNoche) {
             medidas = listOf(MedidaAjustable(Medida.FOCO, "Concentración", "25 min", "25 minutos", true, true)),
             empiezaSolo = true, ladridos = true, avisos = true, modoNoche = deNoche, sigueAlTelefono = true,
         ),
-        cuenta = SinCuenta, alVerCuenta = {}, alRestar = {}, alSumar = {}, alEmpezarSolo = {}, alLadrar = {}, alAvisar = {},
+        cuenta = SinCuenta("Tu avance vive solo en este teléfono."), alVerCuenta = {}, alRestar = {}, alSumar = {}, alEmpezarSolo = {}, alLadrar = {}, alAvisar = {},
         alPonerModoNoche = {}, alElegir = {},
     )
 }

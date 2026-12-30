@@ -254,6 +254,7 @@ Al crear la cuenta se sube lo que ya había en el teléfono. Al entrar en otro t
 - La copia vive en Firestore, en `cuentas/{id}/partes/{clave}`: una parte `general` y una por cada mes de sesiones. Cada parte es un solo campo, `texto`.
 - Cada persona solo ve lo suyo. Las reglas están en `firestore.rules`; al cambiarlas hay que pegarlas y publicarlas en Firebase.
 - Android usa `CuentasDeFirebase.kt` y `NubeDeFirestore.kt`, en `androidApp`; iPhone, los mismos nombres en Swift. Las reglas de la copia siguen solo en `sharedLogic`.
+- Por seguridad, Firebase solo deja borrar la cuenta a quien entró hace poco. Si no, o si su sesión ya no vale, no se borra nada y la app pide entrar otra vez. Eso se revisa antes de empezar a borrar.
 - `androidApp/google-services.json` y `iosApp/iosApp/GoogleService-Info.plist` se descargan de Firebase y no se suben a GitHub. Sin ellos, Android no compila y iPhone no abre.
 - Al publicar en Play Store hay que agregar a Firebase la huella SHA-1 de la tienda, o “Continuar con Google” no funcionará ahí.
 - En iPhone, si cambia el nombre de la app al tener Apple Developer, hay que registrarla otra vez en Firebase y actualizar `ENLACE_DE_GOOGLE`, en `Config.xcconfig`.

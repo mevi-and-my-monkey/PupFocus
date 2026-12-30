@@ -45,6 +45,18 @@ final class CuentasDeFirebase: ServicioDeCuentas {
         GIDSignIn.sharedInstance.signOut()
     }
 
+    /// Al leer otra vez la cuenta, Firebase dice si la sesión ya no vale. Las dos horas son de su servidor.
+    func revisarSesion(alTerminar: @escaping (Falla?, KotlinLong) -> Void) {
+        guard let persona = firebase.currentUser else { return alTerminar(.entrarDeNuevo, 0) }
+        persona.reload { error in
+            if let error { return alTerminar(error.fallaDeLaSesion, 0) }
+            persona.getIDTokenResult(forcingRefresh: true) { permiso, error in
+                let segundos = permiso.map { $0.issuedAtDate.timeIntervalSince($0.authDate) } ?? 0
+                alTerminar(error?.fallaDeLaSesion, KotlinLong(value: Int64(segundos * 1000)))
+            }
+        }
+    }
+
     func borrar(alTerminar: @escaping (Falla?) -> Void) {
         guard let persona = firebase.currentUser else { return alTerminar(nil) }
         persona.delete { error in
@@ -52,7 +64,7 @@ final class CuentasDeFirebase: ServicioDeCuentas {
                 GIDSignIn.sharedInstance.signOut()
                 return alTerminar(nil)
             }
-            alTerminar(error.laSesionYaNoVale ? .entrarDeNuevo : error.falla)
+            alTerminar(error.fallaDeLaSesion)
         }
     }
 
@@ -79,8 +91,8 @@ private extension Error {
     }
 
     /// Por ejemplo, porque cambió su contraseña en otro teléfono.
-    var laSesionYaNoVale: Bool {
-        [.userTokenExpired, .invalidUserToken, .userNotFound, .userDisabled].contains(codigo)
+    var fallaDeLaSesion: Falla {
+        [.userTokenExpired, .invalidUserToken, .userNotFound, .userDisabled].contains(codigo) ? .entrarDeNuevo : falla
     }
 
     var falla: Falla {

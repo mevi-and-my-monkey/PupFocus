@@ -54,15 +54,20 @@ class CuentasDeFirebase(private val google: VentanaDeGoogle) : ServicioDeCuentas
         google.olvidar()
     }
 
+    /** Al leer otra vez la cuenta, Firebase dice si la sesión ya no vale. Las dos horas son de su servidor. */
+    override fun revisarSesion(alTerminar: (Falla?, Long) -> Unit) {
+        val persona = firebase.currentUser ?: return alTerminar(Falla.ENTRAR_DE_NUEVO, 0)
+        persona.reload().onSuccessTask { persona.getIdToken(true) }.addOnCompleteListener {
+            val permiso = if (it.isSuccessful) it.result else null
+            val segundos = permiso?.run { issuedAtTimestamp - authTimestamp } ?: 0
+            alTerminar(it.exception?.fallaDeLaSesion(), segundos * 1000)
+        }
+    }
+
     override fun borrar(alTerminar: (Falla?) -> Unit) {
         val persona = firebase.currentUser ?: return alTerminar(null)
         persona.delete().addOnCompleteListener {
-            val falla = when (it.exception) {
-                null -> null
-                // La sesión ya no vale: por ejemplo, cambió su contraseña en otro teléfono.
-                is FirebaseAuthInvalidUserException -> Falla.ENTRAR_DE_NUEVO
-                else -> it.exception?.falla()
-            }
+            val falla = it.exception?.fallaDeLaSesion()
             if (falla == null) google.olvidar()
             alTerminar(falla)
         }
@@ -72,6 +77,10 @@ class CuentasDeFirebase(private val google: VentanaDeGoogle) : ServicioDeCuentas
 private fun Task<*>.avisar(alTerminar: (Falla?) -> Unit) {
     addOnCompleteListener { alTerminar(it.exception?.falla()) }
 }
+
+/** La sesión puede dejar de valer: por ejemplo, si cambió su contraseña en otro teléfono. */
+private fun Exception.fallaDeLaSesion(): Falla =
+    if (this is FirebaseAuthInvalidUserException) Falla.ENTRAR_DE_NUEVO else falla()
 
 /** La contraseña débil va antes: Firebase la cuenta también como dato incorrecto. */
 private fun Exception.falla(): Falla = when (this) {

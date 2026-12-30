@@ -59,7 +59,7 @@ class CuentaTest {
     fun sinCuentaNoSeSubeNada() {
         app.hacerSesion(hoy)
         app.cuenta.guardarCopia(hoy) {}
-        assertEquals(SinCuenta, app.cuenta.estado(hoy))
+        assertIs<SinCuenta>(app.cuenta.estado(hoy))
         assertTrue(nube.textos.isEmpty())
     }
 
@@ -116,7 +116,7 @@ class CuentaTest {
         app.hacerSesion(hoy)
         app.crear()
         app.cuenta.cerrarSesion()
-        assertEquals(SinCuenta, app.cuenta.estado(hoy))
+        assertIs<SinCuenta>(app.cuenta.estado(hoy))
         assertFalse(app.progreso.estado(hoy) == ProgresoVacio)
         assertTrue(app.pasos.estado().terminados)
     }
@@ -150,7 +150,7 @@ class CuentaTest {
 
         app.cuenta.borrar(hoy) {}
         app.pasos.volverAEmpezar()
-        assertEquals(SinCuenta, app.cuenta.estado(hoy))
+        assertIs<SinCuenta>(app.cuenta.estado(hoy))
         assertTrue(nube.textos.isEmpty())
         assertTrue(programador.avisos.isEmpty())
         assertNull(app.control.enCurso(hoy))
@@ -177,6 +177,54 @@ class CuentaTest {
     }
 
     @Test
+    fun siHayQueEntrarDeNuevoLaCopiaSeVuelveASubir() {
+        app.hacerSesion(hoy)
+        app.crear()
+        val copiado = nube.textos.toMap()
+        nube.fallaAlBorrarLaCuenta = Falla.ENTRAR_DE_NUEVO
+        app.cuenta.borrar(hoy) {}
+        assertEquals("Por seguridad, cierra sesión, vuelve a entrar y borra tu cuenta.", app.conCuenta().problema)
+        assertFalse(app.conCuenta().borrando)
+        assertEquals(copiado, nube.textos.toMap())
+
+        nube.fallaAlBorrarLaCuenta = null
+        app.cuenta.cerrarSesion()
+        assertTrue(app.entrar())
+        app.cuenta.borrar(hoy) {}
+        assertIs<SinCuenta>(app.cuenta.estado(hoy))
+        assertTrue(nube.textos.isEmpty())
+    }
+
+    @Test
+    fun siEntroHaceMuchoNoSeBorraNadaYSePideEntrar() {
+        app.hacerSesion(hoy)
+        app.crear()
+        val copiado = nube.textos.toMap()
+        nube.desdeQueEntro = 10 * MINUTO_MS
+        app.cuenta.borrar(hoy) {}
+        assertEquals("Por seguridad, cierra sesión, vuelve a entrar y borra tu cuenta.", app.conCuenta().problema)
+        assertEquals(copiado, nube.textos.toMap())
+    }
+
+    @Test
+    fun siLaSesionYaNoValiaNoSeBorraNadaYSeDice() {
+        app.hacerSesion(hoy)
+        app.crear()
+        val copiado = nube.textos.toMap()
+        nube.fallaDeLaSesion = Falla.ENTRAR_DE_NUEVO
+        app.cuenta.borrar(hoy) {}
+        val aviso = "Tu sesión se cerró y tu cuenta no se borró. Inicia sesión otra vez para borrarla."
+        assertEquals(SinCuenta(aviso), app.cuenta.estado(hoy))
+        assertEquals(copiado, nube.textos.toMap())
+
+        nube.fallaDeLaSesion = null
+        assertTrue(app.entrar())
+        assertNull(app.conCuenta().problema)
+        app.cuenta.cerrarSesion()
+        assertEquals(SinCuenta("Tu avance vive solo en este teléfono."), app.cuenta.estado(hoy))
+    }
+
+    @Test
     fun borrarEsperaALaCopiaQueVaAMedias() {
         val lenta = NubeLenta(nube)
         val app = Dependencias(AlmacenEnMemoria(), ProgramadorDePrueba(), BloqueoDePrueba(), nube, lenta)
@@ -191,7 +239,7 @@ class CuentaTest {
         app.cuenta.borrar(hoy) {}
         assertTrue(app.conCuenta().borrando)
         while (lenta.responder()) { }
-        assertEquals(SinCuenta, app.cuenta.estado(hoy))
+        assertIs<SinCuenta>(app.cuenta.estado(hoy))
         assertTrue(nube.textos.isEmpty())
     }
 

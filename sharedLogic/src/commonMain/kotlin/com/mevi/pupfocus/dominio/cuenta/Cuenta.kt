@@ -9,6 +9,9 @@ enum class Acceso { GOOGLE, APPLE }
 /** Las que se ofrecen hoy en las dos apps. Apple espera a que exista la cuenta de desarrollador: aquí se prende. */
 val ACCESOS: List<Acceso> = listOf(Acceso.GOOGLE)
 
+/** Firebase pide haber entrado en los últimos 5 minutos para borrar la cuenta. Aquí se deja un minuto de margen. */
+const val ENTRADA_RECIENTE_MS = 4 * 60_000L
+
 /** Por qué no se pudo hacer algo con la cuenta o con la copia. */
 enum class Falla {
     SIN_INTERNET,
@@ -41,5 +44,8 @@ interface ServicioDeCuentas {
     fun entrarCon(acceso: Acceso, alTerminar: (Falla?) -> Unit)
     fun mandarCorreoDeContrasena(correo: String, alTerminar: (Falla?) -> Unit)
     fun cerrar()
+
+    /** Pregunta al servicio si la sesión todavía vale y hace cuántos milisegundos entró la persona. */
+    fun revisarSesion(alTerminar: (Falla?, Long) -> Unit)
     fun borrar(alTerminar: (Falla?) -> Unit)
 }

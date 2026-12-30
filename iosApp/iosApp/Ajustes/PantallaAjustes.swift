@@ -52,11 +52,12 @@ private struct SeccionDeCuenta<Destino: View>: View {
             Section { NavigationLink { destino } label: { QuienTieneLaCuenta(estado: cuenta) } }
                 .listRowBackground(Color(.hoja))
         } else {
+            let cuenta = estado as? SinCuenta
             Section {
                 VStack(alignment: .leading, spacing: 12) {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Estás sin cuenta").font(.headline)
-                        Text("Tu avance vive solo en este teléfono.").font(.subheadline)
+                        Text(cuenta?.texto ?? "").font(.subheadline)
                     }
                     .foregroundStyle(Color(.crema))
                     .accessibilityElement(children: .combine)
@@ -106,7 +107,7 @@ private struct Contador: View {
                 ],
                 empiezaSolo: true, ladridos: true, avisos: false, modoNoche: false, sigueAlTelefono: true
             ),
-            cuenta: SinCuenta.shared, alEntrar: {}, tuCuenta: EmptyView(),
+            cuenta: SinCuenta(texto: "Tu avance vive solo en este teléfono."), alEntrar: {}, tuCuenta: EmptyView(),
             alRestar: { _ in }, alSumar: { _ in }, alEmpezarSolo: { _ in }, alLadrar: { _ in }, alAvisar: { _ in },
             alPonerModoNoche: { _ in }
         )

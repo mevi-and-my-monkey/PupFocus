@@ -1,12 +1,13 @@
 package com.mevi.pupfocus.casosdeuso
 
 import com.mevi.pupfocus.dominio.copia.CopiaEnLaNube
+import com.mevi.pupfocus.dominio.cuenta.ENTRADA_RECIENTE_MS
 import com.mevi.pupfocus.dominio.cuenta.Falla
 import com.mevi.pupfocus.dominio.cuenta.ServicioDeCuentas
 
 /**
- * Borra la copia, la cuenta y lo del teléfono, en ese orden. Si algo falla se detiene ahí:
- * lo del teléfono sigue completo y la copia se vuelve a hacer sola.
+ * Revisa la sesión y borra la copia, la cuenta y lo del teléfono, en ese orden. Si algo falla se detiene ahí:
+ * lo del teléfono sigue completo y, si la copia ya se había borrado, se vuelve a subir.
  */
 class BorradoDeLaCuenta(
     private val cuentas: ServicioDeCuentas,
@@ -23,16 +24,25 @@ class BorradoDeLaCuenta(
             alTerminar(falla)
         }
         copia.detener {
-            nube.borrar(cuenta.id) { sinBorrar ->
-                if (sinBorrar != null) {
-                    terminar(sinBorrar)
-                } else {
-                    cuentas.borrar { falla ->
-                        if (falla == null) borrarElTelefono(ahora)
-                        terminar(falla)
+            cuentas.revisarSesion { sinSesion, desdeQueEntro ->
+                when {
+                    sinSesion != null -> terminar(sinSesion)
+                    desdeQueEntro > ENTRADA_RECIENTE_MS -> terminar(Falla.ENTRAR_DE_NUEVO)
+                    else -> nube.borrar(cuenta.id) { sinBorrar ->
+                        if (sinBorrar != null) terminar(sinBorrar) else borrarLaCuenta(ahora, terminar)
                     }
                 }
             }
+        }
+    }
+
+    private fun borrarLaCuenta(ahora: Long, terminar: (Falla?) -> Unit) = cuentas.borrar { falla ->
+        if (falla == null) {
+            borrarElTelefono(ahora)
+            terminar(null)
+        } else {
+            copia.reanudar()
+            copia.guardar(ahora) { terminar(falla) }
         }
     }
 

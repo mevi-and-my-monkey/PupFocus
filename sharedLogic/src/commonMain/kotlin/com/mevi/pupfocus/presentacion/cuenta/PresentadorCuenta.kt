@@ -17,7 +17,7 @@ import com.mevi.pupfocus.presentacion.texto.nombreDelDia
 
 sealed interface EstadoCuenta
 
-data object SinCuenta : EstadoCuenta
+data class SinCuenta(val texto: String) : EstadoCuenta
 
 /** nombre es el correo si la persona no dijo el suyo; entonces correo queda vacío. */
 data class ConCuenta(
@@ -55,8 +55,11 @@ class PresentadorCuenta(
     private var borrando = false
     private var problema: String? = null
 
+    /** El servicio cerró la sesión al querer borrar: la cuenta sigue ahí y hay que decirlo. */
+    private var quedoSinBorrar = false
+
     fun estado(ahora: Long): EstadoCuenta {
-        val cuenta = acceso.cuenta() ?: return SinCuenta
+        val cuenta = acceso.cuenta() ?: return SinCuenta(if (quedoSinBorrar) SIN_BORRAR else SOLO_EN_EL_TELEFONO)
         val nombre = encuentro.nombre()
         return ConCuenta(
             nombre = nombre.ifEmpty { cuenta.correo },
@@ -73,6 +76,7 @@ class PresentadorCuenta(
 
     fun cerrarSesion() {
         problema = null
+        quedoSinBorrar = false
         acceso.cerrar()
     }
 
@@ -81,9 +85,11 @@ class PresentadorCuenta(
         if (borrando) return
         borrando = true
         problema = null
+        quedoSinBorrar = false
         borrado.borrar(ahora) { falla ->
             borrando = false
-            problema = falla?.alBorrar()
+            quedoSinBorrar = falla != null && acceso.cuenta() == null
+            problema = falla?.takeUnless { quedoSinBorrar }?.alBorrar()
             alTerminar()
         }
     }
@@ -131,6 +137,9 @@ class PresentadorCuenta(
         )
     }
 }
+
+private const val SOLO_EN_EL_TELEFONO = "Tu avance vive solo en este teléfono."
+private const val SIN_BORRAR = "Tu sesión se cerró y tu cuenta no se borró. Inicia sesión otra vez para borrarla."
 
 private fun Falla.alBorrar(): String = when (this) {
     Falla.SIN_INTERNET -> "Para borrar tu cuenta necesitas internet."

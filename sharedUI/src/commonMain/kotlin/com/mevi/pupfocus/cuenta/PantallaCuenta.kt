@@ -140,17 +140,17 @@ private fun Botones(
         )
     }
     if (estado.copia.sinInternet) return@Column
+    estado.problema?.let {
+        Letras(
+            it, Modifier.padding(bottom = 6.dp).semantics { liveRegion = LiveRegionMode.Polite },
+            peso = FontWeight.ExtraBold, color = Tema.colores.alerta,
+        )
+    }
     BotonDeOrilla("Cerrar sesión", alCerrarSesion, activo = !estado.borrando)
     BotonDeTexto(
         if (estado.borrando) "Borrando tu cuenta" else "Borrar mi cuenta",
         alPedirBorrar, color = Tema.colores.alerta, activo = !estado.borrando,
     )
-    estado.problema?.let {
-        Letras(
-            it, Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-            peso = FontWeight.ExtraBold, color = Tema.colores.alerta,
-        )
-    }
 }
 
 @Preview

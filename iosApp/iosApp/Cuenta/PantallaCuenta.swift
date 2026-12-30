@@ -39,9 +39,10 @@ struct PantallaCuenta: View {
                     } message: {
                         Text("Se borran tu racha, tus horas y todo lo que ganó Ramón. No se puede recuperar.")
                     }
-                } footer: {
+                } header: {
+                    // Arriba de los botones: abajo lo taparía la barra de pestañas.
                     if let problema = estado.problema {
-                        Text(problema).font(.subheadline.bold()).foregroundStyle(Color(.alerta))
+                        Text(problema).font(.subheadline.bold()).foregroundStyle(Color(.alerta)).textCase(nil)
                     }
                 }
                 .disabled(estado.borrando)
