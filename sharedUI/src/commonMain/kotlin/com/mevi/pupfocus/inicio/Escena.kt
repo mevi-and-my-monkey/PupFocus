@@ -1,4 +1,4 @@
-package com.mevi.pupfocus.concentracion
+package com.mevi.pupfocus.inicio
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -25,32 +25,47 @@ import com.mevi.pupfocus.tema.Tema
 
 private val SombraDeLuna = Color(0xFFD6C89A)
 
-/** Alto que ocupa Ramón a tamaño de diseño; con menos espacio, toda la escena se encoge. */
-private const val ALTO_DE_RAMON = 325f
+/**
+ * Medidas del diseño, en dp, desde el centro de abajo.
+ * alto es lo que asoma Ramón: con menos espacio, toda la escena se encoge.
+ */
+enum class Encuadre(
+    internal val alto: Float,
+    internal val anchoDeRamon: Float,
+    internal val derecha: Float,
+    internal val bajoElPanel: Float,
+    internal val sillon: Float,
+    internal val conAstro: Boolean,
+) {
+    CONCENTRACION(alto = 325f, anchoDeRamon = 276f, derecha = -3f, bajoElPanel = 3f, sillon = 201f, conAstro = true),
+    ANTES_DE_EMPEZAR(alto = 212f, anchoDeRamon = 203f, derecha = 10f, bajoElPanel = 33f, sillon = 124f, conAstro = false),
+}
 
 /** El sillón sigue debajo del panel para verse en sus esquinas redondas. */
-private val BajoElPanel = 26.dp
+private val SillonBajoElPanel = 26.dp
 
 /** Sol o luna, sillón y Ramón. Todo se apoya abajo: en pantallas altas crece el espacio de arriba. */
 @Composable
-fun EscenaDeRamon(modifier: Modifier = Modifier) {
+fun EscenaDeRamon(encuadre: Encuadre, modifier: Modifier = Modifier) {
     BoxWithConstraints(modifier, contentAlignment = Alignment.BottomCenter) {
         val ancho = maxWidth
-        val escala = (maxHeight.value / ALTO_DE_RAMON).coerceIn(0f, 1f)
-        Astro(Modifier.offset(x = 113.dp * escala, y = (-210).dp * escala).requiredSize(74.dp * escala))
+        val escala = (maxHeight.value / encuadre.alto).coerceIn(0f, 1f)
+        if (encuadre.conAstro) {
+            Astro(Modifier.offset(x = 113.dp * escala, y = (-210).dp * escala).requiredSize(74.dp * escala))
+        }
         Box(
             Modifier
                 .wrapContentSize(Alignment.BottomCenter, unbounded = true)
-                .offset(y = BajoElPanel)
+                .offset(y = SillonBajoElPanel)
                 .width(ancho)
-                .height(201.dp * escala + BajoElPanel)
+                .height(encuadre.sillon.dp * escala + SillonBajoElPanel)
                 .background(Tema.colores.verdeOscuro, RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp)),
         )
         RamonSentado(
             Modifier
                 .wrapContentSize(Alignment.BottomCenter, unbounded = true)
-                .offset(x = (-3).dp * escala, y = 3.dp * escala)
-                .width(276.dp * escala),
+                .offset(x = encuadre.derecha.dp * escala, y = encuadre.bajoElPanel.dp * escala)
+                .width(encuadre.anchoDeRamon.dp * escala),
         )
     }
 }

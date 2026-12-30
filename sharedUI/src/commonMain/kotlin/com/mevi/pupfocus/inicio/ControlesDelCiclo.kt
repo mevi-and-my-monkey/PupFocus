@@ -1,25 +1,16 @@
-package com.mevi.pupfocus.concentracion
+package com.mevi.pupfocus.inicio
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -30,58 +21,42 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.mevi.pupfocus.navegacion.Destino
-import com.mevi.pupfocus.navegacion.MenuInferior
 import com.mevi.pupfocus.tema.Crema
 import com.mevi.pupfocus.tema.Durazno
 import com.mevi.pupfocus.tema.Naranja
-import com.mevi.pupfocus.tema.Tema
 import com.mevi.pupfocus.tema.Tinta
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import pupfocus.sharedui.generated.resources.Res
+import pupfocus.sharedui.generated.resources.ic_continuar
 import pupfocus.sharedui.generated.resources.ic_pausar
 import pupfocus.sharedui.generated.resources.ic_reiniciar
 import pupfocus.sharedui.generated.resources.ic_saltar
 
 private val PuntoVerde = Color(0xFF9DBB92)
-private val EnMenu = Color(0xFFC9DDD0)
 
 @Composable
-fun PanelDeControles(
+fun ControlesDelCiclo(
+    enPausa: Boolean,
     alReiniciar: () -> Unit,
-    alPausar: () -> Unit,
+    alPausarOContinuar: () -> Unit,
     alSaltar: () -> Unit,
-    alElegir: (Destino) -> Unit,
 ) {
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp))
-            .background(Tema.colores.verde)
-            .windowInsetsPadding(
-                WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal),
-            ),
+    Row(
+        modifier = Modifier.fillMaxWidth().drawBehind { puntos() }.padding(vertical = 18.dp),
+        horizontalArrangement = Arrangement.spacedBy(20.dp, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .drawBehind { puntos() }
-                .padding(vertical = 18.dp),
-            horizontalArrangement = Arrangement.spacedBy(20.dp, Alignment.CenterHorizontally),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            BotonRedondo(Res.drawable.ic_reiniciar, "Reiniciar", 50.dp, 22.dp, Crema, alReiniciar)
-            BotonRedondo(Res.drawable.ic_pausar, "Pausar", 72.dp, 30.dp, Durazno, alPausar)
-            BotonRedondo(Res.drawable.ic_saltar, "Saltar", 50.dp, 22.dp, Crema, alSaltar)
-        }
-        MenuInferior(
-            actual = Destino.INICIO,
-            alElegir = alElegir,
-            colorActual = Color.White,
-            colorNormal = EnMenu,
-            modifier = Modifier.padding(top = 4.dp, bottom = 8.dp),
+        BotonRedondo(Res.drawable.ic_reiniciar, "Reiniciar", 50.dp, 22.dp, Crema, alReiniciar)
+        BotonRedondo(
+            icono = if (enPausa) Res.drawable.ic_continuar else Res.drawable.ic_pausar,
+            nombre = if (enPausa) "Continuar" else "Pausar",
+            tamano = 72.dp,
+            tamanoIcono = 30.dp,
+            fondo = Durazno,
+            alTocar = alPausarOContinuar,
         )
+        BotonRedondo(Res.drawable.ic_saltar, "Saltar", 50.dp, 22.dp, Crema, alSaltar)
     }
 }
 

@@ -1,4 +1,4 @@
-package com.mevi.pupfocus.concentracion
+package com.mevi.pupfocus.inicio
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -27,9 +27,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.mevi.pupfocus.componentes.PanelInferior
+import com.mevi.pupfocus.dominio.ciclo.Fase
 import com.mevi.pupfocus.navegacion.Destino
-import com.mevi.pupfocus.presentacion.concentracion.EstadoConcentracion
-import com.mevi.pupfocus.presentacion.concentracion.ejemploConcentracion
+import com.mevi.pupfocus.presentacion.inicio.EstadoConcentracion
+import com.mevi.pupfocus.presentacion.inicio.estadoConcentracion
 import com.mevi.pupfocus.tema.PupFocusTema
 import com.mevi.pupfocus.tema.Tema
 
@@ -37,7 +39,7 @@ import com.mevi.pupfocus.tema.Tema
 fun PantallaConcentracion(
     estado: EstadoConcentracion,
     alReiniciar: () -> Unit,
-    alPausar: () -> Unit,
+    alPausarOContinuar: () -> Unit,
     alSaltar: () -> Unit,
     alElegir: (Destino) -> Unit,
 ) {
@@ -52,8 +54,10 @@ fun PantallaConcentracion(
                 Encabezado(estado)
                 Temporizador(estado)
             }
-            EscenaDeRamon(Modifier.weight(1f).fillMaxWidth())
-            PanelDeControles(alReiniciar, alPausar, alSaltar, alElegir)
+            EscenaDeRamon(Encuadre.CONCENTRACION, Modifier.weight(1f).fillMaxWidth())
+            PanelInferior(Destino.INICIO, alElegir) {
+                ControlesDelCiclo(estado.enPausa, alReiniciar, alPausarOContinuar, alSaltar)
+            }
         }
     }
 }
@@ -87,6 +91,8 @@ private fun Temporizador(estado: EstadoConcentracion) {
             color = Tema.colores.texto,
             fontFamily = Tema.letras.titulo,
             textAlign = TextAlign.Center,
+            // Números del mismo ancho, para que el reloj no brinque al cambiar.
+            fontFeatureSettings = "tnum",
         ),
         maxLines = 1,
         autoSize = TextAutoSize.StepBased(minFontSize = 40.sp, maxFontSize = 88.sp),
@@ -103,5 +109,5 @@ private fun DeNoche() = Muestra(deNoche = true)
 
 @Composable
 private fun Muestra(deNoche: Boolean) = PupFocusTema(deNoche) {
-    PantallaConcentracion(ejemploConcentracion(), {}, {}, {}, {})
+    PantallaConcentracion(estadoConcentracion("Sam", 5, Fase.FOCO, 1_067_000), {}, {}, {}, {})
 }

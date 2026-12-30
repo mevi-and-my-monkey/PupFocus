@@ -1,0 +1,22 @@
+package com.mevi.pupfocus.presentacion.inicio
+
+import com.mevi.pupfocus.dominio.ciclo.Actividad
+
+/** Lo que muestra Inicio: antes de empezar, o el momento del ciclo en curso. */
+sealed interface EstadoInicio
+
+data class EstadoAntesDeEmpezar(
+    val actividades: List<OpcionDeActividad>,
+    val minutos: Int,
+    val puedeRestar: Boolean,
+    val puedeSumar: Boolean,
+    val resumen: String,
+    /** Hora en milisegundos; cada teléfono la escribe con su formato de 12 o 24 horas. */
+    val terminaEn: Long,
+) : EstadoInicio
+
+/** Va antes de la hora ya escrita por el teléfono: "a la 1:00", pero "a las 11:36". */
+fun terminasA(hora: String): String =
+    if (hora.substringBefore(':').toIntOrNull() == 1) "Terminas a la " else "Terminas a las "
+
+data class OpcionDeActividad(val actividad: Actividad, val nombre: String, val elegida: Boolean)

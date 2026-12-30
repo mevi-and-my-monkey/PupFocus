@@ -4,7 +4,7 @@ import SwiftUI
 struct PantallaConcentracion: View {
     let estado: EstadoConcentracion
     let alReiniciar: () -> Void
-    let alPausar: () -> Void
+    let alPausarOContinuar: () -> Void
     let alSaltar: () -> Void
 
     @Environment(\.colorScheme) private var modo
@@ -13,7 +13,7 @@ struct PantallaConcentracion: View {
         VStack(spacing: 0) {
             encabezado
             temporizador
-            EscenaDeRamon()
+            EscenaDeRamon(encuadre: .concentracion)
             controles
         }
         .background {
@@ -50,6 +50,8 @@ struct PantallaConcentracion: View {
     private var temporizador: some View {
         Text(estado.tiempo)
             .font(.custom("YoungSerif-Regular", size: 88, relativeTo: .largeTitle))
+            // Números del mismo ancho, para que el reloj no brinque al cambiar.
+            .monospacedDigit()
             .lineLimit(1)
             .minimumScaleFactor(0.4)
             .foregroundStyle(Color(.texto))
@@ -60,19 +62,16 @@ struct PantallaConcentracion: View {
     private var controles: some View {
         HStack(spacing: 20) {
             BotonRedondo(nombre: "Reiniciar", icono: "arrow.counterclockwise", color: Color(.crema), accion: alReiniciar)
-            BotonRedondo(nombre: "Pausar", icono: "pause.fill", color: Color(.durazno), grande: true, accion: alPausar)
+            BotonRedondo(
+                nombre: estado.enPausa ? "Continuar" : "Pausar",
+                icono: estado.enPausa ? "play.fill" : "pause.fill",
+                color: Color(.durazno), grande: true, accion: alPausarOContinuar
+            )
             BotonRedondo(nombre: "Saltar", icono: "forward.end.fill", color: Color(.crema), accion: alSaltar)
         }
         .padding(.vertical, 18)
         .frame(maxWidth: .infinity)
-        .background {
-            ZStack {
-                Color(.verde)
-                TelaDePuntos()
-            }
-            .clipShape(.rect(topLeadingRadius: 26, topTrailingRadius: 26))
-            .ignoresSafeArea()
-        }
+        .panelInferior { TelaDePuntos() }
     }
 }
 
@@ -99,14 +98,17 @@ private struct BotonRedondo: View {
 }
 
 #Preview("Día") {
-    PantallaConcentracion(
-        estado: EstadoConcentracionKt.ejemploConcentracion(), alReiniciar: {}, alPausar: {}, alSaltar: {}
-    )
+    PantallaConcentracion(estado: .muestra, alReiniciar: {}, alPausarOContinuar: {}, alSaltar: {})
 }
 
 #Preview("Noche") {
-    PantallaConcentracion(
-        estado: EstadoConcentracionKt.ejemploConcentracion(), alReiniciar: {}, alPausar: {}, alSaltar: {}
+    PantallaConcentracion(estado: .muestra, alReiniciar: {}, alPausarOContinuar: {}, alSaltar: {})
+        .preferredColorScheme(.dark)
+}
+
+private extension EstadoConcentracion {
+    static let muestra = EstadoConcentracion(
+        saludo: "A concentrarse, Sam", racha: "5 días", tiempo: "17:47",
+        tiempoHablado: "Faltan 17 minutos y 47 segundos", enPausa: false
     )
-    .preferredColorScheme(.dark)
 }

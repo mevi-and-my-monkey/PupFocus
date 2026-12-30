@@ -1,14 +1,12 @@
-import SharedLogic
 import SwiftUI
 
 struct PantallaPrincipal: View {
-    private let concentracion = EstadoConcentracionKt.ejemploConcentracion()
+    let inicio: ModeloInicio
 
     var body: some View {
         TabView {
             Tab("Inicio", systemImage: "house.fill") {
-                // Los botones cobran vida en la fase 2, junto con el ciclo.
-                PantallaConcentracion(estado: concentracion, alReiniciar: {}, alPausar: {}, alSaltar: {})
+                Inicio(modelo: inicio)
             }
             Tab("Rincón", systemImage: "lamp.table.fill") { PantallaPendiente(titulo: "Rincón") }
             Tab("Progreso", systemImage: "chart.bar.fill") { PantallaPendiente(titulo: "Progreso") }
@@ -29,8 +27,4 @@ private struct PantallaPendiente: View {
                 .navigationTitle(titulo)
         }
     }
-}
-
-#Preview {
-    PantallaPrincipal()
 }

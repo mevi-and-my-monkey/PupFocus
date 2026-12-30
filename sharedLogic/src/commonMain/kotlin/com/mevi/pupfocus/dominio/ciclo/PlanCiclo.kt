@@ -33,3 +33,6 @@ fun recorrer(plan: List<Tramo>, pausadoEn: Long, ahora: Long): List<Tramo> {
 /** Sesiones que terminaron mientras la app no se abrió. Si son 2 o más, Ramón pregunta. */
 fun sesionesTerminadas(plan: List<Tramo>, desde: Long, ahora: Long): List<Tramo> =
     plan.filter { it.fase == Fase.FOCO && it.fin > desde && it.fin <= ahora }
+
+/** A qué hora acaba la última sesión, sin contar el descanso largo. */
+fun finDeLasSesiones(plan: List<Tramo>): Long? = plan.lastOrNull { it.fase == Fase.FOCO }?.fin

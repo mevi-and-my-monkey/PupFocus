@@ -2,25 +2,47 @@ import SwiftUI
 
 /// Sol o luna, sillón y Ramón. Todo se apoya abajo: en pantallas altas crece el espacio de arriba.
 struct EscenaDeRamon: View {
-    /// Alto que ocupa Ramón a tamaño de diseño; con menos espacio, toda la escena se encoge.
-    private let altoDeRamon: CGFloat = 325
+    /// Medidas del diseño desde el centro de abajo.
+    struct Encuadre {
+        /// Lo que asoma Ramón; con menos espacio, toda la escena se encoge.
+        let alto: CGFloat
+        let anchoDeRamon: CGFloat
+        let derecha: CGFloat
+        let bajoElPanel: CGFloat
+        let sillon: CGFloat
+        let conAstro: Bool
+
+        static let concentracion = Encuadre(
+            alto: 325, anchoDeRamon: 276, derecha: -3, bajoElPanel: 3, sillon: 201, conAstro: true
+        )
+        static let antesDeEmpezar = Encuadre(
+            alto: 212, anchoDeRamon: 203, derecha: 10, bajoElPanel: 33, sillon: 124, conAstro: false
+        )
+    }
+
+    let encuadre: Encuadre
     /// El sillón sigue debajo del panel para verse en sus esquinas redondas.
-    private let bajoElPanel: CGFloat = 26
+    private let sillonBajoElPanel: CGFloat = 44
 
     var body: some View {
         GeometryReader { espacio in
-            let escala = min(1, espacio.size.height / altoDeRamon)
+            let escala = min(1, espacio.size.height / encuadre.alto)
             ZStack(alignment: .bottom) {
-                Astro()
-                    .frame(width: 74 * escala, height: 74 * escala)
-                    .offset(x: 113 * escala, y: -210 * escala)
+                if encuadre.conAstro {
+                    Astro()
+                        .frame(width: 74 * escala, height: 74 * escala)
+                        .offset(x: 113 * escala, y: -210 * escala)
+                }
                 Color(.verdeOscuro)
                     .clipShape(.rect(topLeadingRadius: 26, topTrailingRadius: 26))
-                    .frame(height: 201 * escala + bajoElPanel)
-                    .offset(y: bajoElPanel)
+                    .frame(height: encuadre.sillon * escala + sillonBajoElPanel)
+                    .offset(y: sillonBajoElPanel)
                 RamonSentado()
-                    .frame(width: 276 * escala, height: 276 * escala / RamonSentado.proporcion)
-                    .offset(x: -3 * escala, y: 3 * escala)
+                    .frame(
+                        width: encuadre.anchoDeRamon * escala,
+                        height: encuadre.anchoDeRamon * escala / RamonSentado.proporcion
+                    )
+                    .offset(x: encuadre.derecha * escala, y: encuadre.bajoElPanel * escala)
             }
             .frame(width: espacio.size.width, height: espacio.size.height, alignment: .bottom)
         }
