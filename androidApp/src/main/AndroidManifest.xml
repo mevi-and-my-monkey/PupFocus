@@ -36,6 +36,9 @@
             android:name=".avisos.AlTocarUnBoton"
             android:exported="false" />
         <receiver
+            android:name=".avisos.AlTocarElTiempo"
+            android:exported="false" />
+        <receiver
             android:name=".avisos.AlReiniciar"
             android:exported="false">
             <intent-filter>

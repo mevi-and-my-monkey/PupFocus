@@ -9,9 +9,11 @@ final class BotonesDeAviso: NSObject, UNUserNotificationCenterDelegate {
     /// Con Inicio a la vista, el aviso solo suena: la pantalla ya cuenta lo mismo.
     @MainActor var inicioALaVista = false
     private let control: ControlDelCiclo
+    private let bloqueo: ActividadDelTiempo
 
-    init(control: ControlDelCiclo) {
+    init(control: ControlDelCiclo, bloqueo: ActividadDelTiempo) {
         self.control = control
+        self.bloqueo = bloqueo
     }
 
     /// Hay que llamarlo antes de que la app termine de abrir, para no perder el botón que la despertó.
@@ -34,6 +36,7 @@ final class BotonesDeAviso: NSObject, UNUserNotificationCenterDelegate {
         let cuando = response.notification.request.content.userInfo[Self.cuando] as? Int64
         guard let accion, let cuando else { return }
         control.responder(accion: accion, avisoDe: cuando, ahora: RelojKt.horaDelTelefono())
+        await bloqueo.terminarCambios()
     }
 
     /// Con la app abierta, el aviso aparece arriba y la pantalla no cambia sola.

@@ -19,7 +19,7 @@ class RegistroDeSesionesTest {
     private val ciclos = CicloEnAlmacen(almacen)
     private val sesiones = SesionesEnAlmacen(almacen)
     private val registro = RegistroDeSesiones(ciclos, sesiones, RachaEnAlmacen(almacen)) { it / (1_000 * MINUTO_MS) }
-    private val control = ControlDelCiclo(ciclos, AjustesEnAlmacen(almacen), registro, ProgramadorDePrueba())
+    private val control = ControlDelCiclo(ciclos, AjustesEnAlmacen(almacen), registro, ProgramadorDePrueba(), BloqueoDePrueba())
 
     private fun empezar(minuto: Int = 0) = control.empezar(Actividad.LEER, minuto * MINUTO_MS)
     private fun mirar(minuto: Int) = registro.ponerAlDia(minuto * MINUTO_MS)

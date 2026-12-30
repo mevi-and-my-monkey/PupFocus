@@ -21,7 +21,7 @@ import kotlin.test.assertTrue
 class AvisosDelCicloTest {
     private val almacen = AlmacenEnMemoria()
     private val programador = ProgramadorDePrueba()
-    private val control = Dependencias(almacen, programador).control
+    private val control = Dependencias(almacen, programador, BloqueoDePrueba()).control
 
     init {
         AjustesEnAlmacen(almacen).guardar(Ajustes(avisos = true))

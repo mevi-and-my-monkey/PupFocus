@@ -6,7 +6,36 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		7E1A0000000000000000000A /* TiempoEnCurso.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 7E1A00000000000000000001 /* TiempoEnCurso.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		7E1A0000000000000000000C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 90555A40FA14F80424A7951C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7E1A00000000000000000002;
+			remoteInfo = TiempoEnCurso;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		7E1A00000000000000000009 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				7E1A0000000000000000000A /* TiempoEnCurso.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		7E1A00000000000000000001 /* TiempoEnCurso.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = TiempoEnCurso.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		1161F4DB68CABB8EA99408F6 /* PupFocus.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PupFocus.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -18,6 +47,24 @@
 			);
 			target = A204E35753DDC840E558A542 /* iosApp */;
 		};
+		7E1A00000000000000000005 /* Exceptions for "iosApp" folder in "TiempoEnCurso" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Bloqueo/AtributosDelTiempo.swift,
+				Bloqueo/TocarElTiempo.swift,
+				Componentes/ColorHexadecimal.swift,
+				Fonts/young_serif.ttf,
+				Retratos.xcassets,
+			);
+			target = 7E1A00000000000000000002 /* TiempoEnCurso */;
+		};
+		7E1A00000000000000000004 /* Exceptions for "TiempoEnCurso" folder in "TiempoEnCurso" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 7E1A00000000000000000002 /* TiempoEnCurso */;
+		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -25,8 +72,17 @@
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				2FFFE6431C990B4C291FD3D8 /* Exceptions for "iosApp" folder in "iosApp" target */,
+				7E1A00000000000000000005 /* Exceptions for "iosApp" folder in "TiempoEnCurso" target */,
 			);
 			path = iosApp;
+			sourceTree = "<group>";
+		};
+		7E1A00000000000000000003 /* TiempoEnCurso */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				7E1A00000000000000000004 /* Exceptions for "TiempoEnCurso" folder in "TiempoEnCurso" target */,
+			);
+			path = TiempoEnCurso;
 			sourceTree = "<group>";
 		};
 		03010993407D8C4DFE9AA8E9 /* Configuration */ = {
@@ -44,6 +100,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		7E1A00000000000000000007 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -52,6 +115,7 @@
 			children = (
 				03010993407D8C4DFE9AA8E9 /* Configuration */,
 				93EE5EBF2B537D0FD6375450 /* iosApp */,
+				7E1A00000000000000000003 /* TiempoEnCurso */,
 				5F752A2AF807818F2477695B /* Products */,
 			);
 			sourceTree = "<group>";
@@ -60,6 +124,7 @@
 			isa = PBXGroup;
 			children = (
 				1161F4DB68CABB8EA99408F6 /* PupFocus.app */,
+				7E1A00000000000000000001 /* TiempoEnCurso.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -75,10 +140,12 @@
 				A89BCB1EDBCF2C3FCF607798 /* Sources */,
 				D7D3F762AFF7C7BC9B134D39 /* Frameworks */,
 				6287E3F0A1D1CA75F51984A3 /* Resources */,
+				7E1A00000000000000000009 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				7E1A0000000000000000000B /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				93EE5EBF2B537D0FD6375450 /* iosApp */,
@@ -89,6 +156,28 @@
 			productName = iosApp;
 			productReference = 1161F4DB68CABB8EA99408F6 /* PupFocus.app */;
 			productType = "com.apple.product-type.application";
+		};
+		7E1A00000000000000000002 /* TiempoEnCurso */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7E1A0000000000000000000F /* Build configuration list for PBXNativeTarget "TiempoEnCurso" */;
+			buildPhases = (
+				7E1A00000000000000000006 /* Sources */,
+				7E1A00000000000000000007 /* Frameworks */,
+				7E1A00000000000000000008 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				7E1A00000000000000000003 /* TiempoEnCurso */,
+			);
+			name = TiempoEnCurso;
+			packageProductDependencies = (
+			);
+			productName = TiempoEnCurso;
+			productReference = 7E1A00000000000000000001 /* TiempoEnCurso.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -102,6 +191,9 @@
 				TargetAttributes = {
 					A204E35753DDC840E558A542 = {
 						CreatedOnToolsVersion = 16.2;
+					};
+					7E1A00000000000000000002 = {
+						CreatedOnToolsVersion = 27.3;
 					};
 				};
 			};
@@ -120,12 +212,20 @@
 			projectRoot = "";
 			targets = (
 				A204E35753DDC840E558A542 /* iosApp */,
+				7E1A00000000000000000002 /* TiempoEnCurso */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		6287E3F0A1D1CA75F51984A3 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7E1A00000000000000000008 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -164,7 +264,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		7E1A00000000000000000006 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		7E1A0000000000000000000B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 7E1A00000000000000000002 /* TiempoEnCurso */;
+			targetProxy = 7E1A0000000000000000000C /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		D0DB861E773E2203B1D92394 /* Debug */ = {
@@ -346,6 +461,56 @@
 			};
 			name = Release;
 		};
+		7E1A0000000000000000000D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				ARCHS = arm64;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "${TEAM_ID}";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = TiempoEnCurso/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = PupFocus;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(inherited).TiempoEnCurso";
+				PRODUCT_NAME = TiempoEnCurso;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		7E1A0000000000000000000E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				ARCHS = arm64;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "${TEAM_ID}";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = TiempoEnCurso/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = PupFocus;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(inherited).TiempoEnCurso";
+				PRODUCT_NAME = TiempoEnCurso;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -363,6 +528,15 @@
 			buildConfigurations = (
 				A8CDA0CB28D7157FC4DECFC3 /* Debug */,
 				0D1B6FFA5F76718883CADE59 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7E1A0000000000000000000F /* Build configuration list for PBXNativeTarget "TiempoEnCurso" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7E1A0000000000000000000D /* Debug */,
+				7E1A0000000000000000000E /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

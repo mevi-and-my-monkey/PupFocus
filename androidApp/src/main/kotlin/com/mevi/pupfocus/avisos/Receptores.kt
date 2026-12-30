@@ -7,6 +7,7 @@ import com.mevi.pupfocus.PupFocusApp
 import com.mevi.pupfocus.casosdeuso.ControlDelCiclo
 import com.mevi.pupfocus.datos.horaDelTelefono
 import com.mevi.pupfocus.dominio.avisos.Sonido
+import com.mevi.pupfocus.dominio.bloqueo.AccionDeBloqueo
 
 class AlLlegarElAviso : BroadcastReceiver() {
     override fun onReceive(contexto: Context, intent: Intent) {
@@ -15,6 +16,7 @@ class AlLlegarElAviso : BroadcastReceiver() {
             !contexto.app.inicioALaVista -> mostrarAviso(contexto, aviso)
             aviso.sonido != Sonido.NINGUNO -> sonar(contexto)
         }
+        contexto.control.actualizarBloqueo(horaDelTelefono())
     }
 }
 
@@ -24,6 +26,13 @@ class AlTocarUnBoton : BroadcastReceiver() {
         contexto.control.responder(accion, intent.avisoDe, horaDelTelefono())
         // Un aviso viejo no cambia el plan, pero al tocarlo también se quita.
         contexto.quitarAviso(intent.avisoDe)
+    }
+}
+
+class AlTocarElTiempo : BroadcastReceiver() {
+    override fun onReceive(contexto: Context, intent: Intent) {
+        val accion = AccionDeBloqueo.entries.find { it.name == intent.action } ?: return
+        contexto.control.responder(accion, horaDelTelefono())
     }
 }
 

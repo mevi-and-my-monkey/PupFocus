@@ -6,6 +6,8 @@ import com.mevi.pupfocus.dominio.avisos.AccionDeAviso
 import com.mevi.pupfocus.dominio.avisos.ProgramadorDeAvisos
 import com.mevi.pupfocus.dominio.avisos.Sonido
 import com.mevi.pupfocus.dominio.avisos.avisosDe
+import com.mevi.pupfocus.dominio.bloqueo.AccionDeBloqueo
+import com.mevi.pupfocus.dominio.bloqueo.PantallaDeBloqueo
 import com.mevi.pupfocus.dominio.ciclo.Actividad
 import com.mevi.pupfocus.dominio.ciclo.Ciclo
 import com.mevi.pupfocus.dominio.ciclo.Fase
@@ -21,7 +23,8 @@ import com.mevi.pupfocus.dominio.ciclo.tramoEn
 import com.mevi.pupfocus.dominio.ciclo.volverAlDescanso
 
 /**
- * Lo que la persona puede hacer con el ciclo. Cada cambio se guarda y vuelve a programar los avisos.
+ * Lo que la persona puede hacer con el ciclo. Cada cambio se guarda, vuelve a programar los avisos
+ * y actualiza la pantalla de bloqueo.
  * Antes de cambiar el plan se anotan las sesiones que ya terminaron, para no perderlas.
  */
 class ControlDelCiclo(
@@ -29,6 +32,7 @@ class ControlDelCiclo(
     private val ajustes: RepositorioDeAjustes,
     private val registro: RegistroDeSesiones,
     private val programador: ProgramadorDeAvisos,
+    private val bloqueo: PantallaDeBloqueo,
 ) {
     /** null si no hay ciclo o si ya terminó. */
     fun enCurso(ahora: Long): Ciclo? = ciclos.leer()?.alDia(ahora)?.takeIf { it.tramoEn(ahora) != null }
@@ -80,6 +84,20 @@ class ControlDelCiclo(
         AccionDeAviso.HOY_YA_NO -> terminar(ahora)
     }
 
+    /** Los botones de la pantalla de bloqueo. Uno que ya no corresponde al momento solo la pone al día. */
+    fun responder(accion: AccionDeBloqueo, ahora: Long) {
+        when (accion) {
+            AccionDeBloqueo.PAUSAR -> cambiarSesion(ahora) { if (it.enPausa) it else it.pausar(ahora) }
+            AccionDeBloqueo.CONTINUAR -> cambiarSesion(ahora) { it.continuar(ahora) }
+            AccionDeBloqueo.SALTAR_DESCANSO, AccionDeBloqueo.OTRO_CICLO -> saltarDescanso(ahora)
+            AccionDeBloqueo.TERMINAR -> terminar(ahora)
+        }
+        actualizarBloqueo(ahora)
+    }
+
+    /** Se llama al cambiar de tramo con la app cerrada, si el teléfono lo permite. */
+    fun actualizarBloqueo(ahora: Long) = mostrarEnBloqueo(enCurso(ahora), ahora)
+
     /** Los teléfonos borran los avisos al reiniciarse o al forzar el cierre: aquí se vuelven a poner. */
     fun reprogramarAvisos(ahora: Long) = programarAvisos(enCurso(ahora), ahora)
 
@@ -107,7 +125,12 @@ class ControlDelCiclo(
         val valores = ajustes.leer()
         val avisos = if (ciclo != null && valores.avisos == true) avisosDe(ciclo, ahora) else emptyList()
         programador.programar(if (valores.ladridos) avisos else avisos.map { it.copy(sonido = Sonido.NINGUNO) })
+        mostrarEnBloqueo(ciclo, ahora)
     }
+
+    /** "Notificaciones" también decide si el tiempo se ve fuera de la app. */
+    private fun mostrarEnBloqueo(ciclo: Ciclo?, ahora: Long) =
+        bloqueo.mostrar(ciclo.takeIf { ajustes.leer().avisos == true }, ahora)
 
     private companion object {
         const val MINUTOS_EXTRA = 5

@@ -1,7 +1,6 @@
 package com.mevi.pupfocus.avisos
 
 import android.app.AlarmManager
-import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
@@ -18,7 +17,7 @@ class ProgramadorDeAlarmas(private val contexto: Context) : ProgramadorDeAvisos 
 
     override fun programar(avisos: List<Aviso>) {
         // Los que ya se mostraron hablan del plan anterior.
-        contexto.getSystemService(NotificationManager::class.java).cancelAll()
+        contexto.quitarAvisos()
         cancelarLasAnteriores()
         avisos.forEachIndexed { numero, aviso ->
             val alLlegar = PendingIntent.getBroadcast(

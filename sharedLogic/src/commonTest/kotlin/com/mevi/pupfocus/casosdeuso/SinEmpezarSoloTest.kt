@@ -19,7 +19,7 @@ import kotlin.test.assertNull
 class SinEmpezarSoloTest {
     private val almacen = AlmacenEnMemoria()
     private val programador = ProgramadorDePrueba()
-    private val app = Dependencias(almacen, programador)
+    private val app = Dependencias(almacen, programador, BloqueoDePrueba())
     private val control = app.control
 
     init {

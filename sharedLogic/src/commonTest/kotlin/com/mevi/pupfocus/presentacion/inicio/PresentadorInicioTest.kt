@@ -1,6 +1,7 @@
 package com.mevi.pupfocus.presentacion.inicio
 
 import com.mevi.pupfocus.Dependencias
+import com.mevi.pupfocus.casosdeuso.BloqueoDePrueba
 import com.mevi.pupfocus.casosdeuso.ProgramadorDePrueba
 import com.mevi.pupfocus.datos.AjustesEnAlmacen
 import com.mevi.pupfocus.datos.AlmacenEnMemoria
@@ -16,7 +17,7 @@ import kotlin.test.assertTrue
 class PresentadorInicioTest {
     private val almacen = AlmacenEnMemoria()
     private val programador = ProgramadorDePrueba()
-    private var inicio = Dependencias(almacen, programador).inicio
+    private var inicio = Dependencias(almacen, programador, BloqueoDePrueba()).inicio
 
     init {
         responderAntes(avisos = false)
@@ -26,7 +27,7 @@ class PresentadorInicioTest {
 
     /** Como abrir la app otra vez: todo se arma de nuevo con lo guardado. */
     private fun cerrarYAbrir() {
-        inicio = Dependencias(almacen, programador).inicio
+        inicio = Dependencias(almacen, programador, BloqueoDePrueba()).inicio
     }
 
     private fun antes(ahora: Long) = assertIs<EstadoAntesDeEmpezar>(inicio.estado(ahora))

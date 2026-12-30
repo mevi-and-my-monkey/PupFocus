@@ -14,6 +14,7 @@ import com.mevi.pupfocus.datos.RachaEnAlmacen
 import com.mevi.pupfocus.datos.RinconEnAlmacen
 import com.mevi.pupfocus.datos.SesionesEnAlmacen
 import com.mevi.pupfocus.dominio.avisos.ProgramadorDeAvisos
+import com.mevi.pupfocus.dominio.bloqueo.PantallaDeBloqueo
 import com.mevi.pupfocus.presentacion.ajustes.PresentadorAjustes
 import com.mevi.pupfocus.presentacion.inicio.PresentadorInicio
 import com.mevi.pupfocus.presentacion.pasos.PresentadorPasos
@@ -23,7 +24,7 @@ import com.mevi.pupfocus.presentacion.rincon.PresentadorRincon
 import com.mevi.pupfocus.presentacion.rincon.PresentadorRopa
 
 /** Aquí se arma todo. Cada app crea una sola, con lo que es propio de su teléfono. */
-class Dependencias(almacen: Almacen, programador: ProgramadorDeAvisos) {
+class Dependencias(almacen: Almacen, programador: ProgramadorDeAvisos, bloqueo: PantallaDeBloqueo) {
     private val repositorioDeAjustes = AjustesEnAlmacen(almacen)
     private val ciclos = CicloEnAlmacen(almacen)
     private val calendario = CalendarioDelTelefono()
@@ -31,7 +32,7 @@ class Dependencias(almacen: Almacen, programador: ProgramadorDeAvisos) {
         RegistroDeSesiones(ciclos, SesionesEnAlmacen(almacen), RachaEnAlmacen(almacen), calendario)
     private val arreglo = ArregloDelRincon(RinconEnAlmacen(almacen), registro)
 
-    val control = ControlDelCiclo(ciclos, repositorioDeAjustes, registro, programador)
+    val control = ControlDelCiclo(ciclos, repositorioDeAjustes, registro, programador, bloqueo)
     private val cambio = CambioDeAjustes(repositorioDeAjustes, control)
     private val encuentro = PrimerEncuentro(PerfilEnAlmacen(almacen))
 

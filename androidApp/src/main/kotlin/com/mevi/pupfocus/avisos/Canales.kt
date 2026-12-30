@@ -26,6 +26,9 @@ private val Sonido.nombreDelCanal: String
         Sonido.NINGUNO -> "Sin ladridos"
     }
 
+/** Suena el aviso, no el contador. Con importancia normal, el teléfono lo muestra también bloqueado. */
+const val CANAL_DEL_TIEMPO = "tiempo"
+
 fun crearCanales(contexto: Context) {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
     contexto.getSystemService(NotificationManager::class.java).createNotificationChannels(
@@ -33,6 +36,9 @@ fun crearCanales(contexto: Context) {
             NotificationChannel(it.canal, it.nombreDelCanal, NotificationManager.IMPORTANCE_HIGH).apply {
                 if (it == Sonido.NINGUNO) setSound(null, null)
             }
+        } + NotificationChannel(CANAL_DEL_TIEMPO, "Tiempo en curso", NotificationManager.IMPORTANCE_DEFAULT).apply {
+            setSound(null, null)
+            setShowBadge(false)
         },
     )
 }

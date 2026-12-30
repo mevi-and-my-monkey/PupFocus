@@ -39,6 +39,9 @@ class PresentadorInicio(
     /** La sesión que acaba de terminar con la app abierta. */
     private var celebrada: SesionHecha? = null
 
+    /** El tramo que ya se mostró en la pantalla de bloqueo. */
+    private var tramoEnBloqueo: Tramo? = null
+
     fun estado(ahora: Long): EstadoInicio {
         val porConfirmar = registro.porConfirmar()
         val ciclo = control.enCurso(ahora)
@@ -57,7 +60,8 @@ class PresentadorInicio(
         val alSiguienteMinuto = MINUTO_MS - ahora.mod(MINUTO_MS)
         return when {
             ciclo == null -> alSiguienteMinuto
-            ciclo.enPausa -> minOf(alSiguienteMinuto, (ciclo.pausaHasta ?: Long.MAX_VALUE) - ahora)
+            // Se puede continuar desde la pantalla de bloqueo: por eso se vuelve a ver pronto.
+            ciclo.enPausa -> minOf(SEGUNDO_MS, (ciclo.pausaHasta ?: Long.MAX_VALUE) - ahora)
             else -> (ciclo.faltaEn(ahora) - 1).mod(SEGUNDO_MS) + 1
         }
     }
@@ -65,8 +69,12 @@ class PresentadorInicio(
     /**
      * Se llama cada vez que la pantalla consulta el reloj: anota la sesión que acaba de terminar.
      * Dice si anotó algo, porque entonces también cambian el rincón y el progreso.
+     * Si empezó otro tramo, también cambia la pantalla de bloqueo.
      */
     fun alPasarElTiempo(ahora: Long): Boolean {
+        val tramo = control.enCurso(ahora)?.tramoEn(ahora)
+        if (tramo != tramoEnBloqueo) control.actualizarBloqueo(ahora)
+        tramoEnBloqueo = tramo
         val nuevas = registro.ponerAlDia(ahora)
         // Si terminó hace más, la app estaba cerrada y no se celebra.
         nuevas.singleOrNull()?.takeIf { ahora - it.fin < RECIEN_MS }?.let { celebrada = it }

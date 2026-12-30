@@ -1,6 +1,7 @@
 package com.mevi.pupfocus.presentacion.inicio
 
 import com.mevi.pupfocus.Dependencias
+import com.mevi.pupfocus.casosdeuso.BloqueoDePrueba
 import com.mevi.pupfocus.casosdeuso.ProgramadorDePrueba
 import com.mevi.pupfocus.datos.AjustesEnAlmacen
 import com.mevi.pupfocus.datos.AlmacenEnMemoria
@@ -14,7 +15,7 @@ import kotlin.test.assertTrue
 
 class MomentosTest {
     private val almacen = AlmacenEnMemoria().also { AjustesEnAlmacen(it).guardar(Ajustes(avisos = false)) }
-    private val inicio = Dependencias(almacen, ProgramadorDePrueba()).inicio
+    private val inicio = Dependencias(almacen, ProgramadorDePrueba(), BloqueoDePrueba()).inicio
 
     /** Como la pantalla: primero anota lo que terminó y después pide el estado. */
     private fun ver(minuto: Int, segundo: Int = 0): EstadoInicio {
@@ -102,7 +103,9 @@ class MomentosTest {
         inicio.empezar(0)
         inicio.pausarUnRato(10 * MINUTO_MS + 20_000)
         assertTrue(assertIs<EstadoConcentracion>(ver(15)).enPausa)
-        assertEquals(20_000, inicio.esperaHastaElCambio(15 * MINUTO_MS))
+        // En pausa se vuelve a ver cada segundo, por si se continuó desde la pantalla de bloqueo.
+        assertEquals(1_000, inicio.esperaHastaElCambio(15 * MINUTO_MS))
+        assertEquals(500, inicio.esperaHastaElCambio(15 * MINUTO_MS + 19_500))
         assertEquals(false, assertIs<EstadoConcentracion>(ver(15, 20)).enPausa)
     }
 

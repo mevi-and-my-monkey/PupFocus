@@ -1,3 +1,4 @@
+import AppIntents
 import SharedLogic
 import SwiftUI
 
@@ -9,11 +10,19 @@ struct iOSApp: App {
     private let permiso = PermisoDeAvisos()
 
     init() {
-        let dependencias = Dependencias(almacen: AlmacenIos(), programador: ProgramadorDeNotificaciones())
+        let bloqueo = ActividadDelTiempo()
+        let dependencias = Dependencias(
+            almacen: AlmacenIos(), programador: ProgramadorDeNotificaciones(), bloqueo: bloqueo
+        )
         self.dependencias = dependencias
         _inicio = State(initialValue: ModeloInicio(presentador: dependencias.inicio, permiso: permiso))
-        botones = BotonesDeAviso(control: dependencias.control)
+        botones = BotonesDeAviso(control: dependencias.control, bloqueo: bloqueo)
         botones.activar()
+        AppDependencyManager.shared.add(dependency: BotonesDelTiempo { [control = dependencias.control] nombre in
+            guard let accion = AccionDeBloqueo.entries.first(where: { $0.name == nombre }) else { return }
+            control.responder(accion: accion, ahora: RelojKt.horaDelTelefono())
+            await bloqueo.terminarCambios()
+        })
     }
 
     var body: some Scene {
