@@ -4,5 +4,14 @@
 <dict>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
+	<key>UIAppFonts</key>
+	<array>
+		<string>figtree_bold.ttf</string>
+		<string>figtree_extrabold.ttf</string>
+		<string>figtree_medium.ttf</string>
+		<string>figtree_regular.ttf</string>
+		<string>figtree_semibold.ttf</string>
+		<string>young_serif.ttf</string>
+	</array>
 </dict>
 </plist>

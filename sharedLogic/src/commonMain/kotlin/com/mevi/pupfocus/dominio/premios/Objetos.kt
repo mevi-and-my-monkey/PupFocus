@@ -1,4 +1,4 @@
-package com.mevi.pupfocus
+package com.mevi.pupfocus.dominio.premios
 
 enum class Lugar { SALA, RECAMARA, COCINA, PATIO }
 
@@ -25,15 +25,3 @@ fun siguiente(sesiones: Int) = OBJETOS.firstOrNull { it.sesion > sesiones }
 
 /** Un lugar se abre cuando ya se ganaron todos los objetos de los anteriores. */
 fun abierto(lugar: Lugar, sesiones: Int) = OBJETOS.none { it.lugar < lugar && it.sesion > sesiones }
-
-data class Racha(val dias: Int, val ultimoDia: Long)
-
-/** dia = número de día local (por ejemplo, LocalDate.toEpochDays()). Se llama al completar una sesión. */
-fun Racha.conSesion(dia: Long): Racha = when (dia) {
-    ultimoDia -> this
-    ultimoDia + 1 -> Racha(dias + 1, dia)
-    else -> Racha(1, dia)
-}
-
-/** Racha que se muestra hoy: si ayer no hubo sesión, es 0. */
-fun Racha.visible(hoy: Long) = if (hoy - ultimoDia <= 1) dias else 0

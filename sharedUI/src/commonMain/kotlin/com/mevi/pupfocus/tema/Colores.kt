@@ -1,4 +1,4 @@
-package com.mevi.pupfocus
+package com.mevi.pupfocus.tema
 
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
