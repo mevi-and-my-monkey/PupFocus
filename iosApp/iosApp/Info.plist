@@ -13,5 +13,10 @@
 		<string>figtree_semibold.ttf</string>
 		<string>young_serif.ttf</string>
 	</array>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>pared</string>
+	</dict>
 </dict>
 </plist>

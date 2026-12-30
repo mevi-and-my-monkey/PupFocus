@@ -1,35 +1,31 @@
 package com.mevi.pupfocus
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.sp
-import com.mevi.pupfocus.tema.Dia
-import com.mevi.pupfocus.tema.Noche
-import org.jetbrains.compose.resources.Font
-import pupfocus.sharedui.generated.resources.Res
-import pupfocus.sharedui.generated.resources.young_serif
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import com.mevi.pupfocus.concentracion.PantallaConcentracion
+import com.mevi.pupfocus.navegacion.Destino
+import com.mevi.pupfocus.navegacion.PantallaPendiente
+import com.mevi.pupfocus.presentacion.concentracion.ejemploConcentracion
+import com.mevi.pupfocus.tema.PupFocusTema
 
 @Composable
-@Preview
 fun App() {
-    val colores = if (isSystemInDarkTheme()) Noche else Dia
-    Box(
-        modifier = Modifier.fillMaxSize().background(colores.pared),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            text = "PupFocus",
-            color = colores.texto,
-            fontFamily = FontFamily(Font(Res.font.young_serif)),
-            fontSize = 47.sp,
-        )
+    PupFocusTema {
+        var destino by rememberSaveable { mutableStateOf(Destino.INICIO) }
+        when (destino) {
+            // Los botones cobran vida en la fase 2, junto con el ciclo.
+            Destino.INICIO -> PantallaConcentracion(
+                estado = remember { ejemploConcentracion() },
+                alReiniciar = {},
+                alPausar = {},
+                alSaltar = {},
+                alElegir = { destino = it },
+            )
+            else -> PantallaPendiente(destino, alElegir = { destino = it })
+        }
     }
 }
