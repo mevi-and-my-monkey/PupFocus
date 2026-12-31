@@ -1,0 +1,28 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Animaciones de Ramón</title><style>
+body{margin:0;padding:32px;background:#F4C9A3;color:#2B1D18;font:16px/1.4 system-ui}main{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-end}figure{margin:0;width:220px}figure>div{position:relative}img{position:absolute;inset:0;width:100%;height:100%}figcaption{margin-top:14px;font-weight:600}
+.ramon{pointer-events:none;transform-origin:50% 100%}
+.cola-mira{transform-origin:69% 76.6%;animation:cola 1.9s ease-in-out infinite alternate}
+.cola-feliz{transform-origin:69% 76.6%;animation:cola .16s ease-in-out infinite alternate}
+.parpados{opacity:0;animation:parpadeo 4.6s linear infinite}
+.respira{animation:respira 3.8s ease-in-out infinite}
+.saluda{animation:saluda 4.5s ease-in-out infinite}
+.duerme{transform-origin:50% 100%;animation:duerme 4.8s ease-in-out infinite}
+.celebra{animation:celebra 3s ease-in-out infinite}
+.rie{animation:rie 2.6s ease-in-out infinite}
+@keyframes cola{from{transform:rotate(4deg)}to{transform:rotate(-13deg)}}
+@keyframes parpadeo{0%,93%,97.5%,100%{opacity:0}94.2%,96.4%{opacity:1}}
+@keyframes respira{0%,100%{transform:scale(1)}50%{transform:scale(1.008,1.018)}}
+@keyframes saluda{0%,20%,80%,100%{transform:rotate(0)}32%,46%{transform:rotate(-6deg)}58%,70%{transform:rotate(5deg)}}
+@keyframes duerme{0%,100%{transform:scale(1)}50%{transform:scale(1.012,1.03)}}
+@keyframes celebra{0%,44%,100%{transform:translateY(0) scale(1)}5%,25%{transform:scale(1.04,.95)}13%,33%{transform:translateY(-22px) scale(.98,1.03)}20%,40%{transform:translateY(0) scale(1.03,.97)}}
+@keyframes rie{0%,45%,100%{transform:rotate(0)}5%,17%,29%{transform:translateY(-4px) rotate(-1.8deg)}11%,23%,35%{transform:translateY(0) rotate(1.8deg)}}
+
+@keyframes cola{from{transform:rotate(4deg)}to{transform:rotate(-13deg)}}
+@keyframes parpadeo{0%,93%,97.5%,100%{opacity:0}94.2%,96.4%{opacity:1}}
+@keyframes respira{0%,100%{transform:scale(1)}50%{transform:scale(1.008,1.018)}}
+@keyframes saluda{0%,20%,80%,100%{transform:rotate(0)}32%,46%{transform:rotate(-6deg)}58%,70%{transform:rotate(5deg)}}
+@keyframes duerme{0%,100%{transform:scale(1)}50%{transform:scale(1.012,1.03)}}
+@keyframes celebra{0%,44%,100%{transform:translateY(0) scale(1)}5%,25%{transform:scale(1.04,.95)}13%,33%{transform:translateY(-22px) scale(.98,1.03)}20%,40%{transform:translateY(0) scale(1.03,.97)}}
+@keyframes rie{0%,45%,100%{transform:rotate(0)}5%,17%,29%{transform:translateY(-4px) rotate(-1.8deg)}11%,23%,35%{transform:translateY(0) rotate(1.8deg)}}
+@media(prefers-reduced-motion:reduce){.ramon,.ramon *{animation:none!important}}
+</style><h1>Animaciones de Ramón</h1><main><figure><div class="ramon respira" style="aspect-ratio:596/1000"><img src="../sharedUI/src/commonMain/composeResources/drawable/ramon_cola_sentado.png" class="cola-mira" alt=""><img src="../sharedUI/src/commonMain/composeResources/drawable/ramon_cuerpo_sentado.png" class="" alt=""><img src="../sharedUI/src/commonMain/composeResources/drawable/ramon_parpados.png" class="parpados" alt=""></div><figcaption>Concentración: respira, mueve la cola y parpadea</figcaption></figure><figure><div class="ramon respira" style="aspect-ratio:596/1000"><img src="../sharedUI/src/commonMain/composeResources/drawable/ramon_cola_sentado.png" class="cola-mira" alt=""><img src="../sharedUI/src/commonMain/composeResources/drawable/ramon_ropa_torso.png" class="" alt=""><img src="../sharedUI/src/commonMain/composeResources/drawable/ramon_ropa_capa.png" class="" alt=""><img src="../sharedUI/src/commonMain/composeResources/drawable/ramon_ropa_cabeza.png" class="" alt=""><img src="../sharedUI/src/commonMain/composeResources/drawable/ramon_parpados.png" class="parpados" alt=""><img src="../sharedUI/src/commonMain/composeResources/drawable/ramon_ropa_lentes.png" class="" alt=""><img src="../sharedUI/src/commonMain/composeResources/drawable/ramon_ropa_gorro.png" class="" alt=""></div><figcaption>Con ropa: mismas capas, misma animación</figcaption></figure><figure><div class="ramon saluda" style="aspect-ratio:596/1000"><img src="../sharedUI/src/commonMain/composeResources/drawable/ramon_saluda.png" class="" alt=""></div><figcaption>Bienvenida: saluda</figcaption></figure><figure><div class="ramon duerme" style="aspect-ratio:1000/687"><img src="../sharedUI/src/commonMain/composeResources/drawable/ramon_duerme.png" class="" alt=""></div><figcaption>Descanso: duerme</figcaption></figure><figure><div class="ramon celebra" style="aspect-ratio:596/1000"><img src="../sharedUI/src/commonMain/composeResources/drawable/ramon_cola_celebra.png" class="cola-feliz" alt=""><img src="../sharedUI/src/commonMain/composeResources/drawable/ramon_cuerpo_celebra.png" class="" alt=""></div><figcaption>Sesión completa: celebra</figcaption></figure></main></html>

@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "lugar_cocina_dia.png",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

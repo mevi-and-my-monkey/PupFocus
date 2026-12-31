@@ -4,22 +4,19 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.tooling.preview.Preview
+import com.mevi.pupfocus.datos.horaDelTelefono
 
 class MainActivity : ComponentActivity() {
+    private val app get() = application as PupFocusApp
+
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-
-        setContent {
-            App()
-        }
+        setContent { App(app.dependencias, alVerInicio = { app.inicioALaVista = it }) }
     }
-}
 
-@Preview
-@Composable
-fun AppAndroidPreview() {
-    App()
+    override fun onStart() {
+        super.onStart()
+        app.dependencias.inicio.alAbrirLaApp(horaDelTelefono())
+    }
 }

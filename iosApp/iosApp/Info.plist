@@ -4,5 +4,32 @@
 <dict>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>$(ENLACE_DE_GOOGLE)</string>
+			</array>
+		</dict>
+	</array>
+	<key>FirebaseAppDelegateProxyEnabled</key>
+	<false/>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
+	<key>UIAppFonts</key>
+	<array>
+		<string>figtree_bold.ttf</string>
+		<string>figtree_extrabold.ttf</string>
+		<string>figtree_medium.ttf</string>
+		<string>figtree_regular.ttf</string>
+		<string>figtree_semibold.ttf</string>
+		<string>young_serif.ttf</string>
+	</array>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>pared</string>
+	</dict>
 </dict>
 </plist>

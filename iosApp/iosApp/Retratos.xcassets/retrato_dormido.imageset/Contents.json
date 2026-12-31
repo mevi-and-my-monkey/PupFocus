@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "retrato_dormido.png",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

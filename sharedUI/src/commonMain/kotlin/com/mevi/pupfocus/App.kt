@@ -1,48 +1,65 @@
 package com.mevi.pupfocus
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.safeContentPadding
-import androidx.compose.material3.Button
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import org.jetbrains.compose.resources.painterResource
-
-import pupfocus.sharedui.generated.resources.Res
-import pupfocus.sharedui.generated.resources.compose_multiplatform
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.compose.LifecycleStartEffect
+import com.mevi.pupfocus.ajustes.Ajustes
+import com.mevi.pupfocus.ajustes.recordarAjustes
+import com.mevi.pupfocus.componentes.BarraDelTelefono
+import com.mevi.pupfocus.datos.horaDelTelefono
+import com.mevi.pupfocus.inicio.Inicio
+import com.mevi.pupfocus.inicio.recordarInicio
+import com.mevi.pupfocus.navegacion.Destino
+import com.mevi.pupfocus.navegacion.recordarModelo
+import com.mevi.pupfocus.pasos.PrimerosPasos
+import com.mevi.pupfocus.progreso.Progreso
+import com.mevi.pupfocus.ramon.LocalAtuendo
+import com.mevi.pupfocus.rincon.Rincon
+import com.mevi.pupfocus.tema.PupFocusTema
 
 @Composable
-@Preview
-fun App() {
-    MaterialTheme {
-        var showContent by remember { mutableStateOf(false) }
-        Column(
-            modifier = Modifier
-                .background(MaterialTheme.colorScheme.primaryContainer)
-                .safeContentPadding()
-                .fillMaxSize(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Button(onClick = { showContent = !showContent }) {
-                Text("Click me!")
-            }
-            AnimatedVisibility(showContent) {
-                val greeting = remember { Greeting().greet() }
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Image(painterResource(Res.drawable.compose_multiplatform), null)
-                    Text("Compose: $greeting")
-                }
+fun App(dependencias: Dependencias, alVerInicio: (Boolean) -> Unit = {}) {
+    val inicio = recordarInicio(dependencias.inicio)
+    val ajustes = recordarAjustes(dependencias.ajustes, inicio.acciones)
+    val pasos = recordarModelo(dependencias.pasos, inicio.novedades) { estado() }
+    val cuenta = recordarModelo(dependencias.cuenta, inicio.novedades) { estado(it) }
+    LifecycleStartEffect(cuenta, inicio.anotadas) {
+        cuenta.hacer { guardarCopia(horaDelTelefono(), inicio::volverALeer) }
+        onStopOrDispose {}
+    }
+    PupFocusTema(deNoche = ajustes.estado.modoNoche) {
+        BarraDelTelefono()
+        if (!pasos.estado.terminados) {
+            PrimerosPasos(pasos, dependencias.acceso, alEntrar = inicio::volverALeer)
+            return@PupFocusTema
+        }
+        var destino by rememberSaveable { mutableStateOf(Destino.INICIO) }
+        LifecycleStartEffect(destino) {
+            alVerInicio(destino == Destino.INICIO)
+            onStopOrDispose { alVerInicio(false) }
+        }
+        val ropa = recordarModelo(dependencias.ropa, inicio.novedades) { estado() }
+        CompositionLocalProvider(LocalAtuendo provides ropa.estado.atuendo) {
+            when (destino) {
+                Destino.INICIO -> Inicio(inicio, alElegir = { destino = it })
+                Destino.RINCON -> Rincon(dependencias.rincon, ropa, inicio.novedades, alElegir = { destino = it })
+                Destino.PROGRESO -> Progreso(
+                    dependencias.progreso, dependencias.historial, inicio.novedades, alElegir = { destino = it },
+                )
+                Destino.AJUSTES -> Ajustes(
+                    ajustes, cuenta, dependencias.acceso,
+                    alCambiar = { inicio.hacer {} },
+                    alCambiarTodo = inicio::volverALeer,
+                    alBorrar = {
+                        dependencias.pasos.volverAEmpezar()
+                        inicio.volverALeer()
+                    },
+                    alElegir = { destino = it },
+                )
             }
         }
     }

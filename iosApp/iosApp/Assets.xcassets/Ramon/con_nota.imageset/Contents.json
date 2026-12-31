@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "con_nota.png",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

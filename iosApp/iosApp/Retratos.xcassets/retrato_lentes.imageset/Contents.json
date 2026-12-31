@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "retrato_lentes.png",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}
